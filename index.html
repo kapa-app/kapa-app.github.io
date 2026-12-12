@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de color paso a paso</title>
+<meta name="claude:search" content="Guía para el celular que acompaña a un barbero durante una decoloración, paso a paso, con botones Siguiente y Atrás. Primero se elige mechas o global, y la guía muestra preparación, elección de agua oxigenada, calculadora de mezcla, cronómetro de espera con charla teórica, control con foto del pelo contra el amarillo pálido, segunda deco, matiz y cierre técnico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f8,#120e24);--card:light-dark(#fff,#1d1838);--ink:light-dark(#17132b,#f1eff8);--soft:light-dark(#5b5674,#b7b1d2);--vio:#2b1f63;--vio2:#4a3bb0;--yel:#f5ea9e;--line:light-dark(#e3e0ee,#2e2852)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--vio);color:#fff;padding:14px 18px 16px}
+header .row{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:640px;margin:auto}
+header b{font:800 18px Archivo,sans-serif}
+header button{background:transparent;color:#d9d3ff;border:1px solid #6b5fc4;border-radius:10px;padding:8px 12px;font:600 14px Inter,sans-serif;min-height:40px}
+.bar{max-width:640px;margin:12px auto 0;height:6px;background:#ffffff26;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+main{max-width:640px;margin:auto;padding:18px 16px 120px}
+.kick{color:var(--vio2);font:700 14px Archivo,sans-serif;margin:0 0 4px}
+:root[data-theme=dark] .kick{color:#a89cff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kick{color:#a89cff}}
+h1{font:800 clamp(30px,8vw,42px)/1.05 Archivo,sans-serif;margin:0 0 14px}
+h2{font:700 20px/1.2 Archivo,sans-serif;margin:0 0 6px}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:0;list-style:none}
+li{padding:10px 0 10px 34px;border-bottom:1px solid var(--line);position:relative}
+li:last-child{border:0}
+li::before{content:"";position:absolute;left:4px;top:13px;width:18px;height:18px;border-radius:50%;border:2px solid var(--vio2)}
+li.on::before{background:var(--vio2);box-shadow:inset 0 0 0 3px var(--card)}
+li{cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.big{display:grid;gap:12px}
+.pick{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:18px;font:inherit;cursor:pointer}
+.pick b{display:block;font:800 24px Archivo,sans-serif;margin-bottom:2px}
+.pick:hover,.pick:focus-visible{border-color:var(--vio2);outline:none}
+.hero{background:var(--vio);color:#fff;border-radius:20px;padding:22px 18px;margin-bottom:16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.hero h1{color:#fff;margin:0}
+.hero p{color:#d9d3ff;margin:8px 0 0}
+.strand{width:70px;height:130px;border-radius:35px;background:linear-gradient(#3a2418,#7a3a1a 25%,#c9561c 45%,#e8a030 62%,#f5ea9e 82%,#f7f6f1)}
+.waters{display:grid;gap:10px}
+.water{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+.water[aria-pressed=true]{border-color:var(--vio2);background:light-dark(#efecff,#2a2356)}
+.water b{font:800 22px Archivo,sans-serif;margin-right:8px}
+.tag{display:inline-block;background:var(--yel);color:#2b1f63;font:700 13px Inter,sans-serif;border-radius:20px;padding:2px 10px;vertical-align:3px}
+.calc{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+label{font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
+input[type=number]{width:100%;font:700 26px Archivo,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.out{font:800 34px Archivo,sans-serif;padding:8px 0;color:var(--vio2)}
+:root[data-theme=dark] .out{color:#a89cff}
+.eq{font:800 26px Archivo,sans-serif;padding-bottom:14px}
+.stages{display:flex;border-radius:12px;overflow:hidden;margin:8px 0 6px}
+.stages div{flex:1;height:44px}
+.slabel{display:flex;font-size:13px;color:var(--soft)}.slabel span{flex:1;text-align:center}
+.goal{outline:3px solid var(--vio2);outline-offset:-3px}
+.timer{font:800 56px/1 Archivo,sans-serif;text-align:center;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.tbtns{display:flex;gap:10px;justify-content:center}
+.btn{min-height:48px;padding:0 20px;border-radius:14px;border:0;font:700 16px Inter,sans-serif;cursor:pointer}
+.pri{background:var(--vio2);color:#fff}
+.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.yes{background:#1f8a4c;color:#fff}.no{background:#c9561c;color:#fff}
+.btn:focus-visible,.pick:focus-visible,.water:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:first-of-type{border-top:0}
+summary{font:700 17px Archivo,sans-serif;cursor:pointer;min-height:32px}
+details p{margin-top:8px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cmp div{border-radius:12px;aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;padding:8px;font:600 13px Inter,sans-serif;overflow:hidden;position:relative}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp span{position:relative;background:#000a;color:#fff;border-radius:8px;padding:2px 8px}
+.ref{background:linear-gradient(160deg,#f7efb8,#efe08a 60%,#f8f3d0)}
+.empty{background:var(--bg);border:2px dashed var(--line)}
+.file{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:14px;background:var(--vio2);color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+.file input{display:none}
+.small{font-size:13px;color:var(--soft)}
+.tint{display:flex;align-items:center;justify-content:center;gap:4px;font:800 64px/1 Archivo,sans-serif;margin:6px 0 10px}
+.tint span:nth-child(3){color:var(--vio2)}
+.tint+div{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+nav .row{max-width:640px;margin:auto;display:grid;grid-template-columns:auto 1fr;gap:10px}
+nav .pri{width:100%;font-size:18px}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="row"><b>Guía de color</b><button id="reset" type="button">Empezar de nuevo</button></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
+<main id="app"><h1>Cargando…</h1></main>
+<nav id="nav"><div class="row"><button class="btn sec" id="back" type="button">Atrás</button><button class="btn pri" id="next" type="button">Siguiente</button></div></nav>
+<script>
+{
+const S={tipo:null,i:0,agua:null,polvo:20,checks:{},foto:null,t0:null,tAcc:0,vuelta:1};
+try{Object.assign(S,JSON.parse(localStorage.getItem('guiaColor')||'{}'));}catch(e){}
+const save=()=>{try{const c={...S};delete c.foto;localStorage.setItem('guiaColor',JSON.stringify(c))}catch(e){}};
+const app=document.getElementById('app');
+
+const lista=(id,items)=>'<ul>'+items.map((t,k)=>`<li data-c="${id}-${k}" class="${S.checks[id+'-'+k]?'on':''}">${t}</li>`).join('')+'</ul><p class="small">Tocá cada ítem para tildarlo.</p>';
+
+const aguas=[
+ ['20','Aclara 2 tonos','Pelo fino, dañado o cuando querés aclarar poco.'],
+ ['30','Aclara 3 tonos','La que vas a usar en la mayoría de los casos.'],
+ ['40','Aclara 4 tonos','Pelo resistente y muy oscuro. Ojo: daña más, así que después hacé un cierre técnico más completo.']
+];
+const etapas=[['#3a2418','Oscuro'],['#a33a1e','Rojo'],['#d9661e','Naranja'],['#eab43a','Amarillo'],['#f5ea9e','Amarillo pálido']];
+const barra=()=>'<div class="stages">'+etapas.map((e,k)=>`<div style="background:${e[0]}" class="${k==4?'goal':''}"></div>`).join('')+'</div><div class="slabel">'+etapas.map(e=>`<span>${e[1]}</span>`).join('')+'</div>';
+
+const P={
+ prepM:()=>`<p class="kick">Preparación</p><h1>Prepará al cliente y las mechas</h1><div class="card">${lista('pm',['Capa y toalla al cliente.','Ponete los guantes.','Colocá el gorro bien ajustado.','Sacá las mechas con la aguja: parejas y con la misma separación.'])}</div>`,
+ prepG:()=>`<p class="kick">Preparación</p><h1>Prepará al cliente y la cabeza</h1><div class="card">${lista('pg',['Capa y toalla al cliente.','Ponete los guantes.','Colocá aceite para evitar irritaciones.','Ensuciá el cuero cabelludo con talco.','Dividí la cabeza en secciones.'])}</div>`,
+ agua:()=>`<p class="kick">Elegí el agua oxigenada</p><h1>¿Cómo es el pelo del cliente?</h1><div class="waters">${aguas.map(a=>`<button class="water" type="button" data-agua="${a[0]}" aria-pressed="${S.agua==a[0]}"><b>${a[0]} vol</b><span class="tag">${a[1]}</span><p style="margin:6px 0 0">${a[2]}</p></button>`).join('')}</div>`,
+ mezcla:()=>{const r=S.tipo=='mechas'?1:1.5;return `<p class="kick">Mezcla</p><h1>Mezclá ${S.tipo=='mechas'?'mitad y mitad':'1 de polvo y 1,5 de agua'}</h1>
+ <div class="card"><div class="calc"><div><label for="polvo">Polvo (g)</label><input type="number" id="polvo" inputmode="decimal" min="0" value="${S.polvo}"></div><div class="eq">→</div><div><label>Agua ${S.agua?S.agua+' vol ':''}(g)</label><div class="out" id="aguaG">${fmt(S.polvo*r)}</div></div></div>
+ <p class="small" style="margin:8px 0 0">${S.tipo=='mechas'?'Mechas: misma cantidad de polvo y de agua (1 a 1).':'Global: por cada 10 g de polvo, 15 g de agua (1 a 1,5).'}</p></div>
+ <div class="card"><h2>Textura</h2><p>Tiene que quedar como un yogur: ni líquida ni dura.</p></div>`},
+ aplic:()=>`<p class="kick">Aplicación</p><h1>Aplicá rápido y parejo</h1><div class="card">${lista('ap',['Trabajá rápido, sin dejar la mezcla esperando.','Aplicá parejo, sin zonas con menos producto.','Usá buena cantidad: que el pelo quede bien cubierto.','Cuando terminás, arrancá el cronómetro del paso siguiente.'])}</div>`,
+ espera:()=>`<p class="kick">Hora de espera</p><h1>Mientras actúa, aprendé por qué</h1>
+ <div class="card"><div class="timer" id="clock">00:00</div><div class="tbtns"><button class="btn pri" id="tgo" type="button">${S.t0?'Pausar':'Arrancar'}</button><button class="btn sec" id="tzero" type="button">A cero</button></div><p class="small" style="text-align:center;margin:10px 0 0">El tiempo de exposición lo marca la marca de tu polvo. Controlá el color seguido.</p></div>
+ <div class="card">
+ <details open><summary>¿Qué hace la deco?</summary><p>La cutícula es el <b>caparazón del pelo</b>, con escamas como las de un pez. El agua oxigenada abre esas escamas y el polvo entra y "se come" la melanina, que es el color natural. Por eso el pelo se va aclarando.</p></details>
+ <details><summary>¿Por qué se pone naranja y amarillo?</summary><p>El pelo no pasa de oscuro a blanco de una. Va bajando por etapas:</p>${barra()}<p style="margin-top:10px">Para blanco, gris o platinado hay que llegar al <b>amarillo pálido</b>, como la cáscara de banana por dentro.</p></details>
+ <details><summary>¿Qué agua usé y por qué?</summary>${aguas.map(a=>`<p><b>${a[0]} vol:</b> ${a[1].toLowerCase()}. ${a[2]}</p>`).join('')}</details>
+ <details><summary>¿Qué es el cierre técnico?</summary><p>La deco deja el pelo abierto y castigado. El cierre vuelve a cerrar las escamas del caparazón, protege el pelo y hace que el color dure más.</p></details>
+ </div>`,
+ control:()=>`<p class="kick">Control${S.vuelta>1?' · después de la segunda deco':''}</p><h1>¿Llegó al amarillo pálido?</h1>
+ <div class="card"><p>Revisá varias mechas con buena luz. Si querés, sacale una foto y comparala con la referencia.</p>
+ <div class="cmp"><div class="ref"><span>Referencia</span></div><div class="${S.foto?'':'empty'}">${S.foto?`<img src="${S.foto}" alt="Foto del pelo">`:''}<span>Tu foto</span></div></div>
+ <label class="file">Sacar o subir foto<input type="file" id="foto" accept="image/*" capture="environment"></label>
+ <p class="small" style="margin-top:8px">La foto queda solo en tu celular, no se manda a ningún lado.</p></div>
+ <div class="card">${barra()}</div>
+ <div class="ask"><button class="btn yes" type="button" data-go="retiro">Sí, llegó</button><button class="btn no" type="button" data-go="segunda">No, todavía</button></div>`,
+ segunda:()=>`<p class="kick">Segunda deco</p><h1>Hacé una segunda aplicación</h1>
+ <div class="card">${lista('sd'+S.vuelta,['Retirá el producto.','Prepará mezcla nueva (no reutilices la anterior).','Volvé a aplicar rápido y parejo.','Esperá y volvé a controlar.'])}</div>
+ <div class="card"><h2>Mientras tanto: ¿cómo leo una tintura?</h2><div class="tint"><span>10</span><span>.</span><span>1</span></div><div><p><b>Antes del punto:</b> qué tan clara es. Es igual al tono base, del 1 al 10.</p><p><b>Después del punto:</b> el reflejo. El 1 es ceniza.</p></div><p>Un <b>10.1</b> es un rubio muy claro ceniza: el que usamos para blanco y gris.</p></div>`,
+ retiro:()=>`<p class="kick">Retiro</p><h1>Retirá bien el producto</h1><div class="card">${lista('re',['Enjuagá con abundante agua tibia hasta sacar todo.','Lavá con shampoo neutro.','No frotes fuerte.'])}</div>`,
+ matiz:()=>`<p class="kick">Matiz y cierre técnico</p><h1>Sacá el amarillo y cerrá el pelo</h1><div class="card">${lista('ma',['Aplicá el matizador para lograr blanco, gris o platinado.','Respetá el tiempo que indica la marca.','Terminá con el cierre técnico.'+(S.agua=='40'?' <span class="tag">Usaste 40 vol: hacelo más completo</span>':'')])}</div>`,
+ detalles:()=>`<p class="kick">Último paso</p><h1>Corregí los detalles</h1><div class="card">${lista('de',['Revisá toda la cabeza con buena luz.','Retocá las zonas que quedaron más amarillas.','Retocá las zonas desparejas.'])}</div>`,
+ fin:()=>`<div class="hero"><div><h1>¡Listo!</h1><p>Terminaste el ${S.tipo=='mechas'?'trabajo de mechas':'global'}. Sacale una buena foto al resultado.</p></div><div class="strand"></div></div><button class="btn pri" style="width:100%" id="otro" type="button">Empezar otro color</button>`
+};
+const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
+const pasos=()=>S.tipo=='mechas'
+ ?['prepM','agua','mezcla','aplic','espera','control','retiro','matiz','detalles','fin']
+ :['prepG','agua','mezcla','aplic','espera','control','retiro','matiz','detalles','fin'];
+let ruta=[];
+
+function inicio(){
+ app.innerHTML=`<div class="hero"><div><h1>¿Estás por hacer un color?</h1><p>Te guío paso a paso, de la preparación al cierre técnico.</p></div><div class="strand"></div></div>
+ <h2 style="margin-bottom:12px">¿Qué vas a hacer?</h2>
+ <div class="big"><button class="pick" type="button" data-tipo="mechas"><b>Mechas</b>Con gorro y aguja</button><button class="pick" type="button" data-tipo="global"><b>Global</b>Toda la cabeza: blanco, gris o platinado</button></div>`;
+ document.getElementById('nav').classList.add('hide');
+ document.getElementById('prog').style.width='0';
+}
+function cur(){return S.paso||pasos()[0]}
+function render(){
+ if(!S.tipo){inicio();return}
+ document.getElementById('nav').classList.remove('hide');
+ const p=cur(),L=pasos();
+ app.innerHTML=P[p]();
+ const ix=p=='segunda'?L.indexOf('control'):L.indexOf(p);
+ document.getElementById('prog').style.width=((ix+1)/L.length*100)+'%';
+ const nx=document.getElementById('next');
+ nx.textContent=p=='agua'&&!S.agua?'Elegí un agua':'Siguiente';
+ nx.disabled=p=='agua'&&!S.agua;
+ nx.style.opacity=nx.disabled?.5:1;
+ document.getElementById('nav').classList.toggle('hide',p=='fin');nx.classList.toggle('hide',p=='control');
+ if(p=='espera')tick();
+ window.scrollTo(0,0);save();
+}
+function ir(p){(S.hist=S.hist||[]).push(cur());S.paso=p;render()}
+function siguiente(){
+ const p=cur(),L=pasos();
+ if(p=='segunda'){S.vuelta++;ir('control');return}
+ ir(L[L.indexOf(p)+1]);
+}
+function atras(){
+ if(S.hist&&S.hist.length){S.paso=S.hist.pop();render()}else{S.tipo=null;S.paso=null;render()}
+}
+function reset(){
+ Object.assign(S,{tipo:null,paso:null,hist:[],agua:null,checks:{},foto:null,t0:null,tAcc:0,vuelta:1});render();
+}
+function ms(){return S.tAcc+(S.t0?Date.now()-S.t0:0)}
+let tm;
+function tick(){
+ const c=document.getElementById('clock');if(!c)return;
+ const s=Math.floor(ms()/1000);c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+}
+setInterval(tick,1000);
+
+app.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tipo],[data-agua],[data-go],li[data-c],#tgo,#tzero,#otro');if(!t)return;
+ if(t.dataset.tipo){reset();S.tipo=t.dataset.tipo;S.paso=pasos()[0];render()}
+ else if(t.dataset.agua){S.agua=t.dataset.agua;render()}
+ else if(t.dataset.go){ir(t.dataset.go)}
+ else if(t.dataset.c){S.checks[t.dataset.c]=!S.checks[t.dataset.c];t.classList.toggle('on');save()}
+ else if(t.id=='tgo'){if(S.t0){S.tAcc+=Date.now()-S.t0;S.t0=null}else S.t0=Date.now();t.textContent=S.t0?'Pausar':'Arrancar';save();tick()}
+ else if(t.id=='tzero'){S.t0=null;S.tAcc=0;save();render()}
+ else if(t.id=='otro'){reset()}
+});
+app.addEventListener('input',e=>{
+ if(e.target.id=='polvo'){S.polvo=parseFloat(e.target.value)||0;document.getElementById('aguaG').textContent=fmt(S.polvo*(S.tipo=='mechas'?1:1.5));save()}
+});
+app.addEventListener('change',e=>{
+ if(e.target.id=='foto'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{S.foto=r.result;render()};r.readAsDataURL(e.target.files[0])}
+});
+document.getElementById('next').addEventListener('click',siguiente);
+document.getElementById('back').addEventListener('click',atras);
+document.getElementById('reset').addEventListener('click',reset);
+render();
+}
+</script>
+</body></html>
