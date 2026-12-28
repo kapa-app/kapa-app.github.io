@@ -85,15 +85,24 @@ nav .row{max-width:640px;margin:auto;display:grid;grid-template-columns:auto 1fr
 nav .pri{width:100%;font-size:18px}
 .warn{background:var(--yel);color:#2b1f63;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px}
 .warn b{font-weight:700}
-#glos{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:#0009;z-index:9;display:flex;align-items:flex-end}
-#glos .sheet{background:var(--card);color:var(--ink);width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+#glos,#cuenta{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:#0009;z-index:9;display:flex;align-items:flex-end}
+#glos .sheet,#cuenta .sheet{background:var(--card);color:var(--ink);width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
 #glos dt{font:700 17px Archivo,sans-serif;margin-top:12px}#glos dd{margin:2px 0 0}
 .hbtns{display:flex;gap:8px}
 footer{text-align:center;font-size:13px;color:var(--soft);padding:10px 16px 0}
+.save{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.save input[type=text],.acc input{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+.msg{font-size:14px;margin:8px 0 0;color:var(--acc)}
+.works{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.works figure{margin:0;background:var(--bg);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.works img{display:block;width:100%;height:150px;object-fit:cover}
+.works figcaption{padding:8px;font-size:13px}
+.works button{background:none;border:0;color:#c9561c;font:600 13px Inter,sans-serif;padding:4px 0;cursor:pointer}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="row"><b>Guía de color · prueba</b><span class="hbtns"><button id="glosBtn" type="button">¿Qué significa?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
+<header><div class="row"><b>Guía de color · prueba</b><span class="hbtns"><button id="cuentaBtn" type="button">Mis trabajos</button><button id="glosBtn" type="button">¿Qué significa?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
 <main id="app"><h1>Cargando…</h1></main>
 <div id="glos" class="hide"><div class="sheet"><h2>¿Qué significa cada palabra?</h2><dl>
 <dt>Deco</dt><dd>Decoloración. Mezcla de polvo decolorante y agua oxigenada que le saca el color al pelo.</dd>
@@ -105,12 +114,15 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:10px 16px 0}
 <dt>Matizador</dt><dd>Producto que neutraliza el amarillo que queda después de la deco.</dd>
 <dt>Cierre técnico</dt><dd>Tratamiento final que cierra la cutícula, protege el pelo y hace durar el color.</dd>
 </dl><button class="btn pri" id="glosOk" type="button" style="width:100%;margin-top:16px">Entendido</button></div></div>
+<div id="cuenta" class="hide"><div class="sheet acc" id="cuentaIn"></div></div>
 <nav id="nav"><div class="row"><button class="btn sec" id="back" type="button">Atrás</button><button class="btn pri" id="next" type="button">Siguiente</button></div></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
+const SB_URL="",SB_KEY="";
 const S={tipo:null,i:0,agua:null,polvo:20,checks:{},foto:null,t0:null,tAcc:0,vuelta:1};
 try{Object.assign(S,JSON.parse(localStorage.getItem('guiaColor')||'{}'));}catch(e){}
-const save=()=>{try{const c={...S};delete c.foto;localStorage.setItem('guiaColor',JSON.stringify(c))}catch(e){}};
+const save=()=>{try{const c={...S};delete c.foto;delete c.fotoFin;localStorage.setItem('guiaColor',JSON.stringify(c))}catch(e){}};
 const app=document.getElementById('app');
 
 const lista=(id,items)=>'<ul>'+items.map((t,k)=>`<li data-c="${id}-${k}" class="${S.checks[id+'-'+k]?'on':''}">${t}</li>`).join('')+'</ul><p class="small">Tocá cada ítem para tildarlo.</p>';
@@ -145,7 +157,7 @@ const P={
  <div class="card"><p>Revisá varias mechas con buena luz. Si querés, sacale una foto y comparala con la referencia.</p>
  <div class="cmp"><div class="ref"><span>Referencia</span></div><div class="${S.foto?'':'empty'}">${S.foto?`<img src="${S.foto}" alt="Foto del pelo">`:''}<span>Tu foto</span></div></div>
  <label class="file">Sacar o subir foto<input type="file" id="foto" accept="image/*" capture="environment"></label>
- <p class="small" style="margin-top:8px">La foto queda solo en tu celular, no se manda a ningún lado.</p></div>
+ <p class="small" style="margin-top:8px">La foto queda en tu celular, salvo que la guardes en Mis trabajos.</p>${guardar('foto')}</div>
  <div class="card">${barra()}</div>
  <div class="ask"><button class="btn yes" type="button" data-go="retiro">Sí, llegó</button><button class="btn no" type="button" data-go="segunda">No, todavía</button></div>`,
  segunda:()=>`<p class="kick">Segunda deco</p><h1>Hacé una segunda aplicación</h1>
@@ -154,8 +166,11 @@ const P={
  retiro:()=>`<p class="kick">Retiro</p><h1>Retirá bien el producto</h1><div class="card">${lista('re',['Enjuagá con abundante agua tibia hasta sacar todo.','Lavá con shampoo neutro.','No frotes fuerte.'])}</div>`,
  matiz:()=>`<p class="kick">Matiz y cierre técnico</p><h1>Sacá el amarillo y cerrá el pelo</h1><div class="card">${lista('ma',['Aplicá el matizador para lograr blanco, gris o platinado.','Respetá el tiempo que indica la marca.','Terminá con el cierre técnico.'+(S.agua=='40'?' <span class="tag">Usaste 40 vol: hacelo más completo</span>':'')])}</div>`,
  detalles:()=>`<p class="kick">Último paso</p><h1>Corregí los detalles</h1><div class="card">${lista('de',['Revisá toda la cabeza con buena luz.','Retocá las zonas que quedaron más amarillas.','Retocá las zonas desparejas.'])}</div>`,
- fin:()=>`<div class="hero"><div><h1>¡Listo!</h1><p>Terminaste el ${S.tipo=='mechas'?'trabajo de mechas':'global'}. Sacale una buena foto al resultado.</p></div><div class="strand"></div></div><button class="btn pri" style="width:100%" id="otro" type="button">Empezar otro color</button>`
+ fin:()=>`<div class="hero"><div><h1>¡Listo!</h1><p>Terminaste el ${S.tipo=='mechas'?'trabajo de mechas':'global'}. Sacale una buena foto al resultado.</p></div><div class="strand"></div></div><div class="card"><h2>Guardá el resultado</h2><div class="cmp"><div class="${S.fotoFin?'':'empty'}">${S.fotoFin?`<img src="${S.fotoFin}" alt="Foto del resultado">`:''}<span>Resultado</span></div><div class="${S.foto?'':'empty'}">${S.foto?`<img src="${S.foto}" alt="Foto del control">`:''}<span>Control</span></div></div><label class="file">Sacar o subir foto<input type="file" id="fotoFin" accept="image/*" capture="environment"></label>${guardar('fotoFin')}</div>
+ <button class="btn pri" style="width:100%" id="otro" type="button">Empezar otro color</button>`
 };
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const guardar=k=>`<div class="save"><label for="nota">Nota (opcional)</label><input type="text" id="nota" maxlength="200" placeholder="Ej.: cliente tono 4, agua 30, dos decos"><button class="btn pri" type="button" data-save="${k}" style="width:100%">Guardar en Mis trabajos</button><p class="msg" id="smsg"></p></div>`;
 const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
 const pasos=()=>S.tipo=='mechas'
  ?['antes','prepM','agua','mezcla','aplic','espera','control','retiro','matiz','detalles','fin']
@@ -196,7 +211,7 @@ function atras(){
  if(S.hist&&S.hist.length){S.paso=S.hist.pop();render()}else{S.tipo=null;S.paso=null;render()}
 }
 function reset(){
- Object.assign(S,{tipo:null,paso:null,hist:[],agua:null,checks:{},foto:null,t0:null,tAcc:0,vuelta:1});render();
+ Object.assign(S,{tipo:null,paso:null,hist:[],agua:null,checks:{},foto:null,fotoFin:null,t0:null,tAcc:0,vuelta:1});render();
 }
 function ms(){return S.tAcc+(S.t0?Date.now()-S.t0:0)}
 let tm;
@@ -207,7 +222,8 @@ function tick(){
 setInterval(tick,1000);
 
 app.addEventListener('click',e=>{
- const t=e.target.closest('[data-tipo],[data-agua],[data-go],li[data-c],#tgo,#tzero,#otro');if(!t)return;
+ const t=e.target.closest('[data-tipo],[data-agua],[data-go],li[data-c],#tgo,#tzero,#otro,[data-save]');if(!t)return;
+ if(t.dataset.save){subir(t.dataset.save);return}
  if(t.dataset.tipo){reset();S.tipo=t.dataset.tipo;S.paso=pasos()[0];render()}
  else if(t.dataset.agua){S.agua=t.dataset.agua;render()}
  else if(t.dataset.go){ir(t.dataset.go)}
@@ -220,7 +236,7 @@ app.addEventListener('input',e=>{
  if(e.target.id=='polvo'){S.polvo=parseFloat(e.target.value)||0;document.getElementById('aguaG').textContent=fmt(S.polvo*(S.tipo=='mechas'?1:1.5));save()}
 });
 app.addEventListener('change',e=>{
- if(e.target.id=='foto'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{S.foto=r.result;render()};r.readAsDataURL(e.target.files[0])}
+ if((e.target.id=='foto'||e.target.id=='fotoFin')&&e.target.files[0]){const id=e.target.id;achicar(e.target.files[0]).then(u=>{S[id]=u;render()})}
 });
 document.getElementById('next').addEventListener('click',siguiente);
 document.getElementById('back').addEventListener('click',atras);
@@ -229,6 +245,62 @@ const G=document.getElementById('glos');
 document.getElementById('glosBtn').addEventListener('click',()=>G.classList.remove('hide'));
 document.getElementById('glosOk').addEventListener('click',()=>G.classList.add('hide'));
 G.addEventListener('click',e=>{if(e.target===G)G.classList.add('hide')});
+
+// ---- Cuentas y Mis trabajos (Supabase) ----
+const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
+const C=document.getElementById('cuenta'),CI=document.getElementById('cuentaIn');
+let user=null;
+function achicar(f){return new Promise(ok=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1280,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.75))};im.onerror=()=>ok(r.result);im.src=r.result};r.readAsDataURL(f)})}
+function aBlob(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}
+const cerrar='<button class="btn sec" type="button" data-x="1" style="width:100%;margin-top:14px">Cerrar</button>';
+function vistaCuenta(m){
+ if(!sb){CI.innerHTML='<h2>Mis trabajos</h2><p>Muy pronto vas a poder crear tu cuenta y guardar las fotos de tus trabajos.</p>'+cerrar;return}
+ if(!user){CI.innerHTML=`<h2>Mis trabajos</h2><p>Creá tu cuenta gratis para guardar las fotos de tus trabajos. La guía se puede usar igual sin cuenta.</p>
+ <label for="em">Email</label><input id="em" type="email" autocomplete="email">
+ <label for="pw">Contraseña (mínimo 6 letras o números)</label><input id="pw" type="password" autocomplete="current-password">
+ <div class="row2"><button class="btn pri" type="button" data-a="in">Entrar</button><button class="btn sec" type="button" data-a="up">Crear cuenta</button></div>
+ <p class="msg">${esc(m||'')}</p>${cerrar}`;return}
+ CI.innerHTML=`<h2>Mis trabajos</h2><p class="small">${esc(user.email)} · <button class="btn sec" type="button" data-a="out" style="min-height:36px;padding:0 12px">Salir</button></p><p class="msg">${esc(m||'Cargando…')}</p><div class="works" id="works"></div>${cerrar}`;
+ listar();
+}
+async function listar(){
+ const {data,error}=await sb.from('trabajos').select('*').order('created_at',{ascending:false});
+ const w=document.getElementById('works'),mg=CI.querySelector('.msg');if(!w)return;
+ if(error){mg.textContent='No se pudieron cargar tus trabajos. Probá de nuevo.';return}
+ mg.textContent=data.length?'':'Todavía no guardaste trabajos. Al final de cada color vas a ver el botón "Guardar en Mis trabajos".';
+ const paths=data.map(d=>d.foto).filter(Boolean);let urls={};
+ if(paths.length){const r=await sb.storage.from('trabajos').createSignedUrls(paths,3600);(r.data||[]).forEach(x=>urls[x.path]=x.signedUrl)}
+ w.innerHTML=data.map(d=>`<figure>${urls[d.foto]?`<img src="${esc(urls[d.foto])}" alt="Trabajo">`:''}<figcaption><b>${d.tipo=='mechas'?'Mechas':'Global'}</b> · ${esc(new Date(d.created_at).toLocaleDateString('es-AR'))}<br>${esc(d.nota)}<br><button type="button" data-del="${esc(d.id)}" data-p="${esc(d.foto)}">Borrar</button></figcaption></figure>`).join('');
+}
+function abrirCuenta(m){C.classList.remove('hide');vistaCuenta(m)}
+document.getElementById('cuentaBtn').addEventListener('click',()=>abrirCuenta());
+C.addEventListener('click',async e=>{
+ if(e.target===C||e.target.dataset.x){C.classList.add('hide');return}
+ const a=e.target.dataset.a,d=e.target.dataset.del;
+ if(a=='in'||a=='up'){
+  const em=document.getElementById('em').value.trim(),pw=document.getElementById('pw').value;
+  if(!em||pw.length<6){vistaCuenta('Completá el email y una contraseña de 6 o más.');return}
+  const r=a=='in'?await sb.auth.signInWithPassword({email:em,password:pw}):await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.href.split('#')[0]}});
+  if(r.error){vistaCuenta(a=='in'?'Email o contraseña incorrectos, o falta confirmar el email.':'No se pudo crear la cuenta: '+r.error.message);return}
+  if(a=='up'&&!r.data.session){vistaCuenta('¡Listo! Te mandamos un email. Tocá el link que te llega para activar la cuenta y después entrá.');return}
+ }
+ if(a=='out'){await sb.auth.signOut()}
+ if(d){if(!e.target.dataset.ok){e.target.dataset.ok=1;e.target.textContent='¿Seguro? Tocá otra vez';return}
+  await sb.from('trabajos').delete().eq('id',d);if(e.target.dataset.p)await sb.storage.from('trabajos').remove([e.target.dataset.p]);listar()}
+});
+async function subir(k){
+ const mg=document.getElementById('smsg');
+ if(!sb){mg.textContent='Guardar trabajos va a estar disponible muy pronto.';return}
+ if(!user){abrirCuenta('Entrá o creá tu cuenta para guardar tus trabajos.');return}
+ if(!S[k]){mg.textContent='Primero sacá o subí una foto.';return}
+ mg.textContent='Guardando…';
+ const path=user.id+'/'+Date.now()+'.jpg';
+ const up=await sb.storage.from('trabajos').upload(path,aBlob(S[k]),{contentType:'image/jpeg'});
+ if(up.error){mg.textContent='No se pudo subir la foto. Revisá la conexión y probá de nuevo.';return}
+ const ins=await sb.from('trabajos').insert({tipo:S.tipo,nota:(document.getElementById('nota').value||'').slice(0,200),foto:path});
+ mg.textContent=ins.error?'No se pudo guardar. Probá de nuevo.':'¡Guardado en Mis trabajos!';
+}
+if(sb){sb.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null});sb.auth.onAuthStateChange((ev,ses)=>{user=ses?ses.user:null;if(!C.classList.contains('hide'))vistaCuenta()})}
 render();
 }
 </script>
