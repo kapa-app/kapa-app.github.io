@@ -2,12 +2,18 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guía de color paso a paso</title>
-<meta name="claude:search" content="Guía para el celular que acompaña a un barbero durante una decoloración, paso a paso, con botones Siguiente y Atrás. Primero se elige mechas o global, y la guía muestra preparación, elección de agua oxigenada, calculadora de mezcla, cronómetro de espera con charla teórica, control con foto del pelo contra el amarillo pálido, segunda deco, matiz y cierre técnico.">
+<meta name="claude:search" content="Guía gratis para el celular que acompaña a un barbero durante una decoloración, paso a paso, con botones Siguiente y Atrás. Primero se elige mechas o global, y la guía muestra preparación, elección de agua oxigenada, calculadora de mezcla, cronómetro de espera con charla teórica, control con foto del pelo contra el amarillo pálido, segunda deco, matiz y cierre técnico.">
+<meta name="description" content="Guía gratis paso a paso para hacer mechas y globales blancos, grises o platinados.">
+<meta property="og:title" content="Guía de color paso a paso">
+<meta property="og:description" content="Guía gratis para barberos: mechas y globales blancos, grises o platinados, paso a paso desde el celular.">
+<meta name="theme-color" content="#2b1f63">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f3f8,#120e24);--card:light-dark(#fff,#1d1838);--ink:light-dark(#17132b,#f1eff8);--soft:light-dark(#5b5674,#b7b1d2);--vio:#2b1f63;--vio2:#4a3bb0;--yel:#f5ea9e;--line:light-dark(#e3e0ee,#2e2852)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#f4f3f8;--card:#fff;--ink:#17132b;--soft:#5b5674;--vio:#2b1f63;--vio2:#4a3bb0;--yel:#f5ea9e;--line:#e3e0ee;--sel:#efecff;--acc:#4a3bb0}
+@media(prefers-color-scheme:dark){:root{--bg:#120e24;--card:#1d1838;--ink:#f1eff8;--soft:#b7b1d2;--line:#2e2852;--sel:#2a2356;--acc:#a89cff}}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f3f8;--card:#fff;--ink:#17132b;--soft:#5b5674;--line:#e3e0ee;--sel:#efecff;--acc:#4a3bb0}
+:root[data-theme=dark]{color-scheme:dark;--bg:#120e24;--card:#1d1838;--ink:#f1eff8;--soft:#b7b1d2;--line:#2e2852;--sel:#2a2356;--acc:#a89cff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 header{background:var(--vio);color:#fff;padding:14px 18px 16px}
@@ -17,9 +23,7 @@ header button{background:transparent;color:#d9d3ff;border:1px solid #6b5fc4;bord
 .bar{max-width:640px;margin:12px auto 0;height:6px;background:#ffffff26;border-radius:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
 main{max-width:640px;margin:auto;padding:18px 16px 120px}
-.kick{color:var(--vio2);font:700 14px Archivo,sans-serif;margin:0 0 4px}
-:root[data-theme=dark] .kick{color:#a89cff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kick{color:#a89cff}}
+.kick{color:var(--acc);font:700 14px Archivo,sans-serif;margin:0 0 4px}
 h1{font:800 clamp(30px,8vw,42px)/1.05 Archivo,sans-serif;margin:0 0 14px}
 h2{font:700 20px/1.2 Archivo,sans-serif;margin:0 0 6px}
 p{margin:0 0 12px}
@@ -40,14 +44,13 @@ li{cursor:pointer}
 .strand{width:70px;height:130px;border-radius:35px;background:linear-gradient(#3a2418,#7a3a1a 25%,#c9561c 45%,#e8a030 62%,#f5ea9e 82%,#f7f6f1)}
 .waters{display:grid;gap:10px}
 .water{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
-.water[aria-pressed=true]{border-color:var(--vio2);background:light-dark(#efecff,#2a2356)}
+.water[aria-pressed=true]{border-color:var(--vio2);background:var(--sel)}
 .water b{font:800 22px Archivo,sans-serif;margin-right:8px}
 .tag{display:inline-block;background:var(--yel);color:#2b1f63;font:700 13px Inter,sans-serif;border-radius:20px;padding:2px 10px;vertical-align:3px}
 .calc{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
 label{font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
 input[type=number]{width:100%;font:700 26px Archivo,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.out{font:800 34px Archivo,sans-serif;padding:8px 0;color:var(--vio2)}
-:root[data-theme=dark] .out{color:#a89cff}
+.out{font:800 34px Archivo,sans-serif;padding:8px 0;color:var(--acc)}
 .eq{font:800 26px Archivo,sans-serif;padding-bottom:14px}
 .stages{display:flex;border-radius:12px;overflow:hidden;margin:8px 0 6px}
 .stages div{flex:1;height:44px}
@@ -65,8 +68,8 @@ details:first-of-type{border-top:0}
 summary{font:700 17px Archivo,sans-serif;cursor:pointer;min-height:32px}
 details p{margin-top:8px}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.cmp div{border-radius:12px;aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;padding:8px;font:600 13px Inter,sans-serif;overflow:hidden;position:relative}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp div{border-radius:12px;height:200px;display:flex;align-items:flex-end;justify-content:center;padding:8px;font:600 13px Inter,sans-serif;overflow:hidden;position:relative}
+.cmp img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
 .cmp span{position:relative;background:#000a;color:#fff;border-radius:8px;padding:2px 8px}
 .ref{background:linear-gradient(160deg,#f7efb8,#efe08a 60%,#f8f3d0)}
 .empty{background:var(--bg);border:2px dashed var(--line)}
@@ -74,17 +77,34 @@ details p{margin-top:8px}
 .file input{display:none}
 .small{font-size:13px;color:var(--soft)}
 .tint{display:flex;align-items:center;justify-content:center;gap:4px;font:800 64px/1 Archivo,sans-serif;margin:6px 0 10px}
-.tint span:nth-child(3){color:var(--vio2)}
+.tint span:nth-child(3){color:var(--acc)}
 .tint+div{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
 .ask{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 nav .row{max-width:640px;margin:auto;display:grid;grid-template-columns:auto 1fr;gap:10px}
 nav .pri{width:100%;font-size:18px}
+.warn{background:var(--yel);color:#2b1f63;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.warn b{font-weight:700}
+#glos{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:#0009;z-index:9;display:flex;align-items:flex-end}
+#glos .sheet{background:var(--card);color:var(--ink);width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+#glos dt{font:700 17px Archivo,sans-serif;margin-top:12px}#glos dd{margin:2px 0 0}
+.hbtns{display:flex;gap:8px}
+footer{text-align:center;font-size:13px;color:var(--soft);padding:10px 16px 0}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="row"><b>Guía de color</b><button id="reset" type="button">Empezar de nuevo</button></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
+<header><div class="row"><b>Guía de color</b><span class="hbtns"><button id="glosBtn" type="button">¿Qué significa?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
 <main id="app"><h1>Cargando…</h1></main>
+<div id="glos" class="hide"><div class="sheet"><h2>¿Qué significa cada palabra?</h2><dl>
+<dt>Deco</dt><dd>Decoloración. Mezcla de polvo decolorante y agua oxigenada que le saca el color al pelo.</dd>
+<dt>Agua oxigenada (oxidante)</dt><dd>El líquido que se mezcla con el polvo. Los "volúmenes" (20, 30, 40) indican cuánto aclara.</dd>
+<dt>Cutícula</dt><dd>El caparazón del pelo, con escamas como las de un pez.</dd>
+<dt>Melanina</dt><dd>El color natural del pelo. Más melanina, pelo más oscuro.</dd>
+<dt>Tono base</dt><dd>Qué tan claro u oscuro es el pelo natural, del 1 (negro) al 10 (rubio muy claro).</dd>
+<dt>Amarillo pálido</dt><dd>El punto al que tiene que llegar la deco para lograr blanco, gris o platinado. Como la cáscara de banana por dentro.</dd>
+<dt>Matizador</dt><dd>Producto que neutraliza el amarillo que queda después de la deco.</dd>
+<dt>Cierre técnico</dt><dd>Tratamiento final que cierra la cutícula, protege el pelo y hace durar el color.</dd>
+</dl><button class="btn pri" id="glosOk" type="button" style="width:100%;margin-top:16px">Entendido</button></div></div>
 <nav id="nav"><div class="row"><button class="btn sec" id="back" type="button">Atrás</button><button class="btn pri" id="next" type="button">Siguiente</button></div></nav>
 <script>
 {
@@ -104,6 +124,7 @@ const etapas=[['#3a2418','Oscuro'],['#a33a1e','Rojo'],['#d9661e','Naranja'],['#e
 const barra=()=>'<div class="stages">'+etapas.map((e,k)=>`<div style="background:${e[0]}" class="${k==4?'goal':''}"></div>`).join('')+'</div><div class="slabel">'+etapas.map(e=>`<span>${e[1]}</span>`).join('')+'</div>';
 
 const P={
+ antes:()=>`<p class="kick">Antes de empezar</p><h1>Chequeá que se pueda hacer</h1><div class="card">${lista('an',['Hacé una prueba de sensibilidad 48 horas antes, en una zona chica de la piel.','Mirá el cuero cabelludo: si hay heridas, granitos abiertos o irritación, no decolores.','Trabajá en un lugar ventilado.','Leé las indicaciones de la marca de tu polvo y tu agua oxigenada.'])}</div><div class="warn">Si al cliente le arde fuerte o le pica durante la deco, <b>retirá el producto enseguida con mucha agua</b>.</div>`,
  prepM:()=>`<p class="kick">Preparación</p><h1>Prepará al cliente y las mechas</h1><div class="card">${lista('pm',['Capa y toalla al cliente.','Ponete los guantes.','Colocá el gorro bien ajustado.','Sacá las mechas con la aguja: parejas y con la misma separación.'])}</div>`,
  prepG:()=>`<p class="kick">Preparación</p><h1>Prepará al cliente y la cabeza</h1><div class="card">${lista('pg',['Capa y toalla al cliente.','Ponete los guantes.','Colocá aceite para evitar irritaciones.','Ensuciá el cuero cabelludo con talco.','Dividí la cabeza en secciones.'])}</div>`,
  agua:()=>`<p class="kick">Elegí el agua oxigenada</p><h1>¿Cómo es el pelo del cliente?</h1><div class="waters">${aguas.map(a=>`<button class="water" type="button" data-agua="${a[0]}" aria-pressed="${S.agua==a[0]}"><b>${a[0]} vol</b><span class="tag">${a[1]}</span><p style="margin:6px 0 0">${a[2]}</p></button>`).join('')}</div>`,
@@ -137,14 +158,15 @@ const P={
 };
 const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
 const pasos=()=>S.tipo=='mechas'
- ?['prepM','agua','mezcla','aplic','espera','control','retiro','matiz','detalles','fin']
- :['prepG','agua','mezcla','aplic','espera','control','retiro','matiz','detalles','fin'];
+ ?['antes','prepM','agua','mezcla','aplic','espera','control','retiro','matiz','detalles','fin']
+ :['antes','prepG','agua','mezcla','aplic','espera','control','retiro','matiz','detalles','fin'];
 let ruta=[];
 
 function inicio(){
  app.innerHTML=`<div class="hero"><div><h1>¿Estás por hacer un color?</h1><p>Te guío paso a paso, de la preparación al cierre técnico.</p></div><div class="strand"></div></div>
  <h2 style="margin-bottom:12px">¿Qué vas a hacer?</h2>
- <div class="big"><button class="pick" type="button" data-tipo="mechas"><b>Mechas</b>Con gorro y aguja</button><button class="pick" type="button" data-tipo="global"><b>Global</b>Toda la cabeza: blanco, gris o platinado</button></div>`;
+ <div class="big"><button class="pick" type="button" data-tipo="mechas"><b>Mechas</b>Con gorro y aguja</button><button class="pick" type="button" data-tipo="global"><b>Global</b>Toda la cabeza: blanco, gris o platinado</button></div>
+ <footer>Guía orientativa. Siempre seguí las indicaciones del fabricante de tus productos.<br>¿No entendés una palabra? Tocá "¿Qué significa?" arriba.</footer>`;
  document.getElementById('nav').classList.add('hide');
  document.getElementById('prog').style.width='0';
 }
@@ -203,6 +225,10 @@ app.addEventListener('change',e=>{
 document.getElementById('next').addEventListener('click',siguiente);
 document.getElementById('back').addEventListener('click',atras);
 document.getElementById('reset').addEventListener('click',reset);
+const G=document.getElementById('glos');
+document.getElementById('glosBtn').addEventListener('click',()=>G.classList.remove('hide'));
+document.getElementById('glosOk').addEventListener('click',()=>G.classList.add('hide'));
+G.addEventListener('click',e=>{if(e.target===G)G.classList.add('hide')});
 render();
 }
 </script>
