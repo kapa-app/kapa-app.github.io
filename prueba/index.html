@@ -280,7 +280,7 @@ async function listar(){
  if(tab=='mios')q=q.eq('user_id',user.id);
  const {data,error}=await q;
  const w=document.getElementById('works'),mg=CI.querySelector('.msg');if(!w)return;
- if(error){mg.textContent='No se pudieron cargar los trabajos. Probá de nuevo.';return}
+ if(error){mg.textContent='No se pudieron cargar los trabajos. Probá de nuevo. (Detalle: '+error.message+')';return}
  mg.textContent=data.length?'':(tab=='mios'?'Todavía no publicaste trabajos. Al final de cada color vas a ver el botón "Publicar en la comunidad".':'Todavía no hay trabajos publicados. ¡Sé el primero!');
  const paths=data.map(d=>d.foto).filter(Boolean);let urls={};
  if(paths.length){const r=await sb.storage.from('trabajos').createSignedUrls(paths,3600);(r.data||[]).forEach(x=>urls[x.path]=x.signedUrl)}
@@ -317,9 +317,10 @@ async function subir(k){
  if(autor!==nombre())sb.auth.updateUser({data:{nombre:autor}});
  const path=user.id+'/'+Date.now()+'.jpg';
  const up=await sb.storage.from('trabajos').upload(path,aBlob(S[k]),{contentType:'image/jpeg'});
- if(up.error){mg.textContent='No se pudo subir la foto. Revisá la conexión y probá de nuevo.';return}
+ if(up.error){mg.textContent='No se pudo subir la foto. Revisá la conexión y probá de nuevo. (Detalle: '+(up.error.message||up.error)+')';return}
  const ins=await sb.from('trabajos').insert({autor,tipo:S.tipo,nota:(document.getElementById('nota').value||'').slice(0,200),foto:path});
- mg.textContent=ins.error?'No se pudo publicar. Probá de nuevo.':'¡Publicado! Lo ves en Trabajos.';
+ if(ins.error){sb.storage.from('trabajos').remove([path]);mg.textContent='No se pudo publicar. Probá de nuevo. (Detalle: '+(ins.error.message||ins.error.code)+')';return}
+ mg.textContent='¡Publicado! Lo ves en Trabajos.';
 }
 if(sb){sb.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null;listo=true;render();chkAdmin()}).catch(()=>{listo=true;render()});sb.auth.onAuthStateChange((ev,ses)=>{const antes=user&&user.id;user=ses?ses.user:null;if(listo&&antes!==(user&&user.id)){render();chkAdmin()}if(!C.classList.contains('hide'))vistaCuenta()})}
 render();
