@@ -105,6 +105,9 @@ textarea{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;b
 .tip{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}.tip p{margin:0 0 6px;white-space:pre-wrap}.tip button{background:none;border:0;color:#c9561c;font:600 13px Inter,sans-serif;cursor:pointer;padding:0}
 .ctit{font:800 28px/1.1 Archivo,sans-serif;margin:34px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
 .fhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.fhead h1{margin:0}
+.avb{background:none;border:0;padding:0;cursor:pointer;align-self:start}.nm{background:none;border:0;padding:0;font:700 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
+img.av{object-fit:cover;padding:0}.av.big{width:96px;height:96px;font-size:40px}
+.prof{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}.prof h1{margin:8px 0 0}.prof p{margin:0}.prof a{color:var(--acc);font-weight:600}
 .av{width:42px;height:42px;border-radius:50%;background:var(--vio);color:#fff;display:flex;align-items:center;justify-content:center;font:800 18px Archivo,sans-serif;flex:none}
 .comp,.post{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px}
 .comp input[type=text]{width:100%;font:16px Inter,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:8px}
@@ -236,7 +239,9 @@ function render(){
  if(sb&&!user){cb.classList.add('hide');gate();return}
  cb.classList.remove('hide');
  cb.textContent=vista=='com'?'Guía':'Comunidad';
+ if(vista!='perfil')pid=null;
  if(vista=='com'){feed();return}
+ if(vista=='perfil'){verPerfil();return}
  if(!S.tipo){inicio();return}
  document.getElementById('nav').classList.remove('hide');
  const p=cur(),L=pasos();
@@ -315,13 +320,14 @@ G.addEventListener('click',e=>{if(e.target===G)G.classList.add('hide')});
 // ---- Cuentas y Mis trabajos (Supabase) ----
 const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
 const SOLO_ADMIN_TEXTO=false; // true: solo los administradores pueden publicar textos sin foto
+let pid=null,editando=false,PF={},AV={},afoto=null,vistaPrev='guia';
 let vista='guia',filtro='todo',esAdmin=false,off=0,fin=false,cargando=false,cfoto=null,obs=null;
 const nombre=()=>(user&&user.user_metadata&&user.user_metadata.nombre)||'';
 function achicar(f){return new Promise(ok=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1280,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.75))};im.onerror=()=>ok(r.result);im.src=r.result};r.readAsDataURL(f)})}
 function aBlob(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}
 const hace=d=>{const m=Math.floor((Date.now()-new Date(d))/60000);if(m<1)return 'recién';if(m<60)return 'hace '+m+' min';const h=Math.floor(m/60);if(h<24)return 'hace '+h+' h';const dd=Math.floor(h/24);if(dd<7)return 'hace '+dd+' d';return new Date(d).toLocaleDateString('es-AR')};
 const ini=t=>esc((t||'?').trim().charAt(0).toUpperCase()||'?');
-const comHTML=()=>{const yo=nombre();return `<div class="card comp"><div class="av">${ini(yo||user.email)}</div><div>
+const comHTML=()=>{const yo=nombre();return `<div class="card comp"><button class="avb" type="button" data-perfil="${esc(user.id)}" aria-label="Mi perfil">${avatar(user.id,yo||user.email)}</button><div>
  ${yo?'':'<input type="text" id="autor" maxlength="60" placeholder="Tu nombre o el de tu barbería">'}
  <textarea id="ctx" maxlength="600" rows="2" placeholder="Compartí un trabajo, un consejo o un tip…"></textarea>
  <div class="cprev ${cfoto?'':'hide'}" id="cprev">${cfoto?`<img src="${cfoto}" alt="Foto a publicar"><button type="button" id="cquitar">Quitar foto</button>`:''}</div>
@@ -329,12 +335,59 @@ const comHTML=()=>{const yo=nombre();return `<div class="card comp"><div class="
  <p class="small" style="margin:8px 0 0">Lo que publicás lo ve toda la comunidad. Si se le ve la cara al cliente, pedile permiso.</p><p class="msg" id="cmsg"></p></div></div>
  <div class="chips">${[['todo','Todo'],['trab','Trabajos'],['tips','Consejos'],['mios','Míos']].map(f=>`<button type="button" class="chip ${filtro==f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
  <div id="feed"></div><p class="small" id="mas" style="text-align:center;padding:16px 0">Cargando…</p>
- <p class="small" style="text-align:center">${esc(yo||user.email)} · <button class="lnk" type="button" id="salir">Salir de la cuenta</button></p>`};
+ <p class="small" style="text-align:center"><button class="lnk" type="button" data-perfil="${esc(user.id)}">Mi perfil</button> · <button class="lnk" type="button" id="salir">Salir de la cuenta</button></p>`};
 function initFeed(){
  off=0;fin=false;cargando=false;cargar();
  if(obs)obs.disconnect();
  if('IntersectionObserver' in window){obs=new IntersectionObserver(es=>{if(es[0].isIntersecting)cargar()},{rootMargin:'400px'});obs.observe(document.getElementById('mas'))}
 }
+async function perfilesDe(ids){
+ const f=[...new Set(ids)].filter(i=>i&&!(i in PF));if(!f.length)return;
+ f.forEach(i=>PF[i]=null);
+ const r=await sb.from('perfiles').select('*').in('user_id',f);
+ (r.data||[]).forEach(p=>PF[p.user_id]=p);
+ const fp=(r.data||[]).map(p=>p.foto).filter(Boolean);
+ if(fp.length){const u=await sb.storage.from('trabajos').createSignedUrls(fp,3600);(u.data||[]).forEach(x=>AV[x.path]=x.signedUrl)}
+}
+const nom=(uid,fb)=>(PF[uid]&&PF[uid].nombre)||fb||'Anónimo';
+const avatar=(uid,fb,big)=>{const p=PF[uid],u=p&&p.foto&&AV[p.foto];return u?`<img class="av${big?' big':''}" src="${esc(u)}" alt="">`:`<span class="av${big?' big':''}">${ini(nom(uid,fb))}</span>`};
+const igH=t=>String(t||'').trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/[^A-Za-z0-9._]/g,'').slice(0,30);
+async function verPerfil(){
+ document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
+ app.innerHTML='<p class="small">Cargando perfil…</p>';
+ delete PF[pid];await perfilesDe([pid]);
+ const p=PF[pid]||{},mio=pid===user.id,ig=igH(p.instagram);
+ if(mio&&editando){
+  app.innerHTML=`<div class="fhead"><h1>Editar perfil</h1><button class="btn sec" type="button" id="pcancel" style="min-height:40px;padding:0 14px">Cancelar</button></div>
+  <div class="card acc"><div style="display:flex;gap:14px;align-items:center;margin-bottom:14px"><span id="pavp">${afoto?`<img class="av big" src="${afoto}" alt="">`:avatar(pid,nombre(),1)}</span><label class="btn sec cfile">Cambiar foto<input type="file" id="pfoto" accept="image/*"></label></div>
+  <label for="pn">Nombre</label><input id="pn" type="text" maxlength="60" value="${esc(p.nombre||nombre())}">
+  <label for="pb">Barbería</label><input id="pb" type="text" maxlength="60" value="${esc(p.barberia||'')}">
+  <label for="pc">Ciudad</label><input id="pc" type="text" maxlength="60" value="${esc(p.ciudad||'')}">
+  <label for="pd">Sobre vos (opcional)</label><textarea id="pd" maxlength="200" rows="3">${esc(p.bio||'')}</textarea>
+  <label for="pi">Instagram (opcional)</label><input id="pi" type="text" maxlength="60" placeholder="@tuusuario" value="${esc(p.instagram||'')}">
+  <button class="btn pri" type="button" id="pguardar" style="width:100%">Guardar perfil</button><p class="msg" id="pmsg"></p></div>`;return}
+ app.innerHTML=`<div class="fhead"><span></span><button class="btn sec" type="button" id="pvolver" style="min-height:40px;padding:0 14px">Volver</button></div>
+ <div class="prof">${avatar(pid,'',1)}<h1>${esc(nom(pid,''))}</h1>
+ ${p.barberia||p.ciudad?`<p class="small">${esc([p.barberia,p.ciudad].filter(Boolean).join(' · '))}</p>`:''}
+ ${p.bio?`<p>${esc(p.bio)}</p>`:''}
+ ${ig?`<p><a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">@${esc(ig)} en Instagram</a></p>`:''}
+ ${mio?`<button class="btn sec" type="button" id="peditar">Editar perfil</button>`:''}</div>
+ <h2 style="margin:18px 0 0">Publicaciones</h2><div id="feed"></div><p class="small" id="mas" style="text-align:center;padding:16px 0">Cargando…</p>`;
+ initFeed();
+}
+async function guardarPerfil(){
+ const mg=document.getElementById('pmsg'),v=i=>(document.getElementById(i).value||'').trim();
+ const n=v('pn').slice(0,60);if(!n){mg.textContent='Poné tu nombre.';return}
+ mg.textContent='Guardando…';
+ const row={user_id:user.id,nombre:n,barberia:v('pb').slice(0,60),ciudad:v('pc').slice(0,60),bio:v('pd').slice(0,200),instagram:igH(v('pi')),updated_at:new Date().toISOString()};
+ if(afoto){const path=user.id+'/perfil-'+Date.now()+'.jpg';const up=await sb.storage.from('trabajos').upload(path,aBlob(afoto),{contentType:'image/jpeg'});if(up.error){mg.textContent='No se pudo subir la foto. (Detalle: '+up.error.message+')';return}row.foto=path}
+ else if(PF[user.id]&&PF[user.id].foto)row.foto=PF[user.id].foto;
+ const r=await sb.from('perfiles').upsert(row);
+ if(r.error){mg.textContent='No se pudo guardar. (Detalle: '+r.error.message+')';return}
+ if(n!==nombre())sb.auth.updateUser({data:{nombre:n}});
+ afoto=null;editando=false;delete PF[user.id];verPerfil();
+}
+function abrirPerfil(id){if(vista!='perfil')vistaPrev=vista;pid=id;editando=false;afoto=null;vista='perfil';render();window.scrollTo(0,0)}
 function refreshFeed(){document.getElementById('feed').innerHTML='';const m=document.getElementById('mas');m.textContent='Cargando…';initFeed()}
 function feed(){
  document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
@@ -345,18 +398,19 @@ async function cargar(){
  if(cargando||fin||!document.getElementById('feed'))return;cargando=true;
  const mas=document.getElementById('mas');
  let q=sb.from('trabajos').select('*').order('created_at',{ascending:false}).range(off,off+9);
- if(filtro=='trab')q=q.not('foto','is',null);if(filtro=='tips')q=q.is('foto',null);if(filtro=='mios')q=q.eq('user_id',user.id);
+ if(pid)q=q.eq('user_id',pid);else{if(filtro=='trab')q=q.not('foto','is',null);if(filtro=='tips')q=q.is('foto',null);if(filtro=='mios')q=q.eq('user_id',user.id)}
  const {data,error}=await q;cargando=false;
  if(!document.getElementById('feed'))return;
  if(error){mas.textContent='No se pudo cargar. (Detalle: '+error.message+')';return}
+ await perfilesDe(data.map(d=>d.user_id));
  const paths=data.map(d=>d.foto).filter(Boolean);let urls={};
  if(paths.length){const r=await sb.storage.from('trabajos').createSignedUrls(paths,3600);(r.data||[]).forEach(x=>urls[x.path]=x.signedUrl)}
- document.getElementById('feed').insertAdjacentHTML('beforeend',data.map(d=>`<article class="post"><div class="av">${ini(d.autor)}</div><div>
- <p class="ph"><b>${esc(d.autor||'Anónimo')}</b> <span>· ${esc(hace(d.created_at))}</span>${d.tipo?` <span class="tg">${d.tipo=='mechas'?'Mechas':'Global'}</span>`:''}</p>
+ document.getElementById('feed').insertAdjacentHTML('beforeend',data.map(d=>`<article class="post"><button class="avb" type="button" data-perfil="${esc(d.user_id)}" aria-label="Ver perfil">${avatar(d.user_id,d.autor)}</button><div>
+ <p class="ph"><button class="nm" type="button" data-perfil="${esc(d.user_id)}">${esc(nom(d.user_id,d.autor))}</button> <span>· ${esc(hace(d.created_at))}</span>${d.tipo?` <span class="tg">${d.tipo=='mechas'?'Mechas':'Global'}</span>`:''}</p>
  ${d.nota?`<p class="pt">${esc(d.nota)}</p>`:''}${urls[d.foto]?`<img class="pimg" src="${esc(urls[d.foto])}" alt="Trabajo de ${esc(d.autor||'')}" loading="lazy">`:''}
  ${(d.user_id===user.id||esAdmin)?`<button class="lnk del" type="button" data-del="${esc(d.id)}" data-p="${esc(d.foto||'')}">Borrar</button>`:''}</div></article>`).join(''));
  off+=data.length;
- if(data.length<10){fin=true;mas.textContent=off?'No hay más publicaciones.':(filtro=='mios'?'Todavía no publicaste nada.':'Todavía no hay publicaciones. ¡Sé el primero!')}
+ if(data.length<10){fin=true;mas.textContent=off?'No hay más publicaciones.':(pid?'Todavía no publicó nada.':filtro=='mios'?'Todavía no publicaste nada.':'Todavía no hay publicaciones. ¡Sé el primero!')}
  else{mas.innerHTML='<button class="lnk" type="button" id="vermas">Ver más</button>'}
 }
 async function publicar(){
@@ -380,6 +434,11 @@ app.addEventListener('click',async e=>{
  if(t.closest('#irCom')){irCom();return}
  if(!document.getElementById('feed'))return;
  if(t.id=='volver'){vista='guia';render();return}
+ const pf=t.closest('[data-perfil]');if(pf){abrirPerfil(pf.dataset.perfil);return}
+ if(t.id=='pvolver'){vista=vistaPrev;pid=null;render();return}
+ if(t.id=='peditar'){editando=true;verPerfil();return}
+ if(t.id=='pcancel'){editando=false;afoto=null;verPerfil();return}
+ if(t.id=='pguardar'){guardarPerfil();return}
  if(t.id=='salir'){vista='guia';await sb.auth.signOut();return}
  if(t.id=='cpub'){publicar();return}
  if(t.id=='vermas'){cargar();return}
@@ -389,7 +448,8 @@ app.addEventListener('click',async e=>{
  if(d){if(!t.dataset.ok){t.dataset.ok=1;t.textContent='¿Seguro? Tocá otra vez';return}
   const r=await sb.from('trabajos').delete().eq('id',d);if(!r.error&&t.dataset.p)await sb.storage.from('trabajos').remove([t.dataset.p]);t.closest('.post').remove()}
 });
-app.addEventListener('change',e=>{if(e.target.id=='cfoto'&&e.target.files[0]){achicar(e.target.files[0]).then(u=>{cfoto=u;const pv=document.getElementById('cprev');pv.innerHTML=`<img src="${u}" alt="Foto a publicar"><button type="button" id="cquitar">Quitar foto</button>`;pv.classList.remove('hide')})}});
+app.addEventListener('change',e=>{if(e.target.id=='pfoto'&&e.target.files[0]){achicar(e.target.files[0]).then(u=>{afoto=u;document.getElementById('pavp').innerHTML=`<img class="av big" src="${u}" alt="">`})}
+ if(e.target.id=='cfoto'&&e.target.files[0]){achicar(e.target.files[0]).then(u=>{cfoto=u;const pv=document.getElementById('cprev');pv.innerHTML=`<img src="${u}" alt="Foto a publicar"><button type="button" id="cquitar">Quitar foto</button>`;pv.classList.remove('hide')})}});
 async function acceder(a,show){
  const em=document.getElementById('em').value.trim(),pw=document.getElementById('pw').value;
  if(!em||pw.length<6){show('Completá el email y una contraseña de 6 o más.');return}

@@ -43,5 +43,20 @@ create policy "borrar mis fotos" on storage.objects for delete to authenticated
   using (bucket_id = 'trabajos' and ((storage.foldername(name))[1] = auth.uid()::text
          or exists (select 1 from public.admins a where a.user_id = auth.uid())));
 
+-- Perfiles: todos los ven; cada uno edita el suyo
+create table if not exists public.perfiles (
+  user_id uuid primary key default auth.uid() references auth.users on delete cascade,
+  nombre text, barberia text, ciudad text, bio text, instagram text, foto text,
+  updated_at timestamptz not null default now()
+);
+alter table public.perfiles enable row level security;
+grant select, insert, update on public.perfiles to authenticated;
+drop policy if exists "ver perfiles" on public.perfiles;
+create policy "ver perfiles" on public.perfiles for select to authenticated using (true);
+drop policy if exists "crear mi perfil" on public.perfiles;
+create policy "crear mi perfil" on public.perfiles for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists "editar mi perfil" on public.perfiles;
+create policy "editar mi perfil" on public.perfiles for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
 -- Hacerte administrador: cambiá TU_EMAIL por el email con el que creaste tu cuenta en la guía
 insert into public.admins (user_id) select id from auth.users where email = 'TU_EMAIL' on conflict do nothing;
