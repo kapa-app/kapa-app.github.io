@@ -121,6 +121,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:10px 16px 0}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
+let user=null,listo=false;
 const SB_URL="https://bziyezvrbkaypwwklhfw.supabase.co",SB_KEY="sb_publishable_BdAIJJ_uBotSXdrlvop6rQ_RN8Y9KYd";
 const S={tipo:null,i:0,agua:null,polvo:20,checks:{},foto:null,t0:null,tAcc:0,vuelta:1};
 try{Object.assign(S,JSON.parse(localStorage.getItem('guiaColor')||'{}'));}catch(e){}
@@ -138,7 +139,7 @@ const etapas=[['#3a2418','Oscuro'],['#a33a1e','Rojo'],['#d9661e','Naranja'],['#e
 const barra=()=>'<div class="stages">'+etapas.map((e,k)=>`<div style="background:${e[0]}" class="${k==4?'goal':''}"></div>`).join('')+'</div><div class="slabel">'+etapas.map(e=>`<span>${e[1]}</span>`).join('')+'</div>';
 
 const P={
- antes:()=>`<p class="kick">Antes de empezar</p><h1>Chequeá que se pueda hacer</h1><div class="card">${lista('an',['Preguntale al cliente si se tiñó de negro en los últimos 8 meses.','Mirá el cuero cabelludo: si hay heridas, granitos abiertos o irritación, no decolores.','Trabajá en un lugar ventilado.'])}</div><div class="warn">Si al cliente le arde fuerte o le pica durante la deco, <b>retirá el producto enseguida con mucha agua</b>.</div>`,
+ antes:()=>`<p class="kick">Antes de empezar</p><h1>Chequeá que se pueda hacer</h1><div class="card">${lista('an',['Preguntale al cliente si se tiñó de negro en los últimos 8 meses. <b>Si dice que sí, no hagas el trabajo</b>: el pelo va a quedar naranja y nunca va a llegar al blanco.','Mirá el cuero cabelludo: si hay heridas, granitos abiertos o irritación, no decolores.','Trabajá en un lugar ventilado.'])}</div><div class="warn">Si al cliente le arde fuerte o le pica durante la deco, <b>retirá el producto enseguida con mucha agua</b>.</div>`,
  prepM:()=>`<p class="kick">Preparación</p><h1>Prepará al cliente y las mechas</h1><div class="card">${lista('pm',['Capa y toalla al cliente.','Ponete los guantes.','Colocá el gorro bien ajustado.','Sacá las mechas con la aguja: parejas y con la misma separación.'])}</div>`,
  prepG:()=>`<p class="kick">Preparación</p><h1>Prepará al cliente y la cabeza</h1><div class="card">${lista('pg',['Capa y toalla al cliente.','Ponete los guantes.','Colocá aceite para evitar irritaciones.','Ensuciá el cuero cabelludo con talco.','Dividí la cabeza en secciones.'])}</div>`,
  agua:()=>`<p class="kick">Elegí el agua oxigenada</p><h1>¿Cómo es el pelo del cliente?</h1><div class="waters">${aguas.map(a=>`<button class="water" type="button" data-agua="${a[0]}" aria-pressed="${S.agua==a[0]}"><b>${a[0]} vol</b><span class="tag">${a[1]}</span><p style="margin:6px 0 0">${a[2]}</p></button>`).join('')}</div>`,
@@ -188,7 +189,20 @@ function inicio(){
  document.getElementById('prog').style.width='0';
 }
 function cur(){return S.paso||pasos()[0]}
+function gate(m){
+ app.innerHTML=`<div class="hero"><div><h1>Guía de color</h1><p>Entrá con tu cuenta para usar la guía y guardar tus trabajos.</p></div><img class="logo" src="logo.png" alt="Kairos, equipo de barberos"></div>
+ <div class="card acc"><label for="em">Email</label><input id="em" type="email" autocomplete="email">
+ <label for="pw">Contraseña (mínimo 6 letras o números)</label><input id="pw" type="password" autocomplete="current-password">
+ <div class="row2"><button class="btn pri" type="button" data-a="in">Entrar</button><button class="btn sec" type="button" data-a="up">Crear cuenta</button></div>
+ <p class="msg" id="gmsg">${esc(m||'¿Es tu primera vez? Escribí tu email, inventá una contraseña y tocá Crear cuenta.')}</p></div>`;
+ document.getElementById('nav').classList.add('hide');
+ document.getElementById('prog').style.width='0';
+}
 function render(){
+ const cb=document.getElementById('cuentaBtn');
+ if(sb&&!listo){app.innerHTML='<h1>Cargando…</h1>';document.getElementById('nav').classList.add('hide');return}
+ if(sb&&!user){cb.classList.add('hide');gate();return}
+ cb.classList.remove('hide');
  if(!S.tipo){inicio();return}
  document.getElementById('nav').classList.remove('hide');
  const p=cur(),L=pasos();
@@ -251,13 +265,12 @@ G.addEventListener('click',e=>{if(e.target===G)G.classList.add('hide')});
 // ---- Cuentas y Mis trabajos (Supabase) ----
 const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
 const C=document.getElementById('cuenta'),CI=document.getElementById('cuentaIn');
-let user=null;
 function achicar(f){return new Promise(ok=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1280,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.75))};im.onerror=()=>ok(r.result);im.src=r.result};r.readAsDataURL(f)})}
 function aBlob(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}
 const cerrar='<button class="btn sec" type="button" data-x="1" style="width:100%;margin-top:14px">Cerrar</button>';
 function vistaCuenta(m){
  if(!sb){CI.innerHTML='<h2>Mis trabajos</h2><p>Muy pronto vas a poder crear tu cuenta y guardar las fotos de tus trabajos.</p>'+cerrar;return}
- if(!user){CI.innerHTML=`<h2>Mis trabajos</h2><p>Creá tu cuenta gratis para guardar las fotos de tus trabajos. La guía se puede usar igual sin cuenta.</p>
+ if(!user){CI.innerHTML=`<h2>Mis trabajos</h2><p>Entrá con tu cuenta para ver tus trabajos.</p>
  <label for="em">Email</label><input id="em" type="email" autocomplete="email">
  <label for="pw">Contraseña (mínimo 6 letras o números)</label><input id="pw" type="password" autocomplete="current-password">
  <div class="row2"><button class="btn pri" type="button" data-a="in">Entrar</button><button class="btn sec" type="button" data-a="up">Crear cuenta</button></div>
@@ -279,21 +292,22 @@ document.getElementById('cuentaBtn').addEventListener('click',()=>abrirCuenta())
 C.addEventListener('click',async e=>{
  if(e.target===C||e.target.dataset.x){C.classList.add('hide');return}
  const a=e.target.dataset.a,d=e.target.dataset.del;
- if(a=='in'||a=='up'){
-  const em=document.getElementById('em').value.trim(),pw=document.getElementById('pw').value;
-  if(!em||pw.length<6){vistaCuenta('Completá el email y una contraseña de 6 o más.');return}
-  const r=a=='in'?await sb.auth.signInWithPassword({email:em,password:pw}):await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.href.split('#')[0]}});
-  if(r.error){vistaCuenta(a=='in'?'Email o contraseña incorrectos, o falta confirmar el email.':'No se pudo crear la cuenta: '+r.error.message);return}
-  if(a=='up'&&!r.data.session){vistaCuenta('¡Listo! Te mandamos un email. Tocá el link que te llega para activar la cuenta y después entrá.');return}
- }
- if(a=='out'){await sb.auth.signOut()}
+ if(a=='in'||a=='up'){acceder(a,vistaCuenta);return}
+ if(a=='out'){await sb.auth.signOut();C.classList.add('hide');return}
  if(d){if(!e.target.dataset.ok){e.target.dataset.ok=1;e.target.textContent='¿Seguro? Tocá otra vez';return}
   await sb.from('trabajos').delete().eq('id',d);if(e.target.dataset.p)await sb.storage.from('trabajos').remove([e.target.dataset.p]);listar()}
 });
+async function acceder(a,show){
+ const em=document.getElementById('em').value.trim(),pw=document.getElementById('pw').value;
+ if(!em||pw.length<6){show('Completá el email y una contraseña de 6 o más.');return}
+ const r=a=='in'?await sb.auth.signInWithPassword({email:em,password:pw}):await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.href.split('#')[0]}});
+ if(r.error){const t=(r.error.message||'').toLowerCase();show(a=='in'?'Email o contraseña incorrectos.':t.includes('registered')?'Ese email ya tiene cuenta: tocá Entrar.':t.includes('valid')?'Revisá que el email esté bien escrito.':'No se pudo crear la cuenta. Probá de nuevo en un rato.');return}
+ if(a=='up'&&!r.data.session){show('Te mandamos un email. Tocá el link que te llega para activar la cuenta y después entrá.');return}
+}
+app.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a=='in'||a=='up')acceder(a,gate)});
 async function subir(k){
  const mg=document.getElementById('smsg');
  if(!sb){mg.textContent='Guardar trabajos va a estar disponible muy pronto.';return}
- if(!user){abrirCuenta('Entrá o creá tu cuenta para guardar tus trabajos.');return}
  if(!S[k]){mg.textContent='Primero sacá o subí una foto.';return}
  mg.textContent='Guardando…';
  const path=user.id+'/'+Date.now()+'.jpg';
@@ -302,7 +316,7 @@ async function subir(k){
  const ins=await sb.from('trabajos').insert({tipo:S.tipo,nota:(document.getElementById('nota').value||'').slice(0,200),foto:path});
  mg.textContent=ins.error?'No se pudo guardar. Probá de nuevo.':'¡Guardado en Mis trabajos!';
 }
-if(sb){sb.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null});sb.auth.onAuthStateChange((ev,ses)=>{user=ses?ses.user:null;if(!C.classList.contains('hide'))vistaCuenta()})}
+if(sb){sb.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null;listo=true;render()}).catch(()=>{listo=true;render()});sb.auth.onAuthStateChange((ev,ses)=>{const antes=user&&user.id;user=ses?ses.user:null;if(listo&&antes!==(user&&user.id))render();if(!C.classList.contains('hide'))vistaCuenta()})}
 render();
 }
 </script>
