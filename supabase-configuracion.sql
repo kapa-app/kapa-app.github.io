@@ -34,6 +34,8 @@ create table if not exists public.perfiles (
   updated_at timestamptz not null default now()
 );
 alter table public.perfiles add column if not exists foto_pendiente text;
+-- El primer video de cada usuario también lo aprueba un administrador, aunque ya tenga fotos aprobadas
+alter table public.usuarios add column if not exists video_aprobado boolean not null default false;
 
 create table if not exists public.denuncias (
   trabajo_id uuid not null references public.trabajos on delete cascade,
@@ -111,8 +113,9 @@ begin
   if new.foto is not null and split_part(new.foto, '/', 1) <> auth.uid()::text then
     raise exception 'FOTO_INVALIDA';
   end if;
-  if new.foto is not null and not public.es_aprobado(auth.uid()) then
-    new.estado := 'pendiente';   -- primera foto: la aprueba un administrador
+  if new.foto is not null and (not public.es_aprobado(auth.uid())
+     or (new.foto ~* '\.(mp4|mov|webm)$' and not exists (select 1 from public.usuarios where user_id = auth.uid() and video_aprobado))) then
+    new.estado := 'pendiente';   -- primera foto o primer video: lo aprueba un administrador
   else
     new.estado := 'visible';
   end if;
@@ -158,15 +161,18 @@ create trigger denuncias_despues after insert on public.denuncias for each row e
 -- ---------- Acciones del administrador ----------
 create or replace function public.moderar_trabajo(p_id uuid, p_accion text) returns void
 language plpgsql security definer set search_path = public as $$
-declare autor_id uuid;
+declare autor_id uuid; v_foto text;
 begin
   if not public.es_admin() then raise exception 'SOLO_ADMIN'; end if;
-  select user_id into autor_id from public.trabajos where id = p_id;
+  select user_id, foto into autor_id, v_foto from public.trabajos where id = p_id;
   if p_accion = 'mostrar' then
     update public.trabajos set estado = 'visible' where id = p_id;
     delete from public.denuncias where trabajo_id = p_id;
     insert into public.usuarios (user_id, aprobado) values (autor_id, true)
     on conflict (user_id) do update set aprobado = true;
+    if v_foto ~* '\.(mp4|mov|webm)$' then
+      update public.usuarios set video_aprobado = true where user_id = autor_id;
+    end if;
   elsif p_accion = 'ocultar' then
     update public.trabajos set estado = 'oculto' where id = p_id;
   elsif p_accion = 'borrar' then
@@ -353,3 +359,4 @@ insert into public.admins (user_id) select id from auth.users where email = 'TU_
 insert into public.usuarios (user_id, reglas_at, aprobado)
   select id, now(), true from auth.users where email = 'TU_EMAIL'
   on conflict (user_id) do update set aprobado = true, reglas_at = coalesce(public.usuarios.reglas_at, now());
+update public.usuarios set video_aprobado = true where user_id in (select id from auth.users where email = 'TU_EMAIL');
