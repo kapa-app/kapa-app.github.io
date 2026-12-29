@@ -236,6 +236,9 @@ create policy "denunciar" on public.denuncias for insert to authenticated with c
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('trabajos', 'trabajos', false, 5242880, array['image/jpeg'])
 on conflict (id) do nothing;
+-- Videos cortos (hasta 15 segundos y 25 MB) además de fotos
+update storage.buckets set file_size_limit = 26214400,
+  allowed_mime_types = array['image/jpeg','video/mp4','video/quicktime','video/webm'] where id = 'trabajos';
 drop policy if exists "ver mis fotos" on storage.objects;
 drop policy if exists "ver fotos de la comunidad" on storage.objects;
 create policy "ver fotos de la comunidad" on storage.objects for select to authenticated
