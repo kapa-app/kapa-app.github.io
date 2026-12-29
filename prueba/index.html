@@ -104,7 +104,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:10px 16px 0}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="row"><b>Guía de color · prueba</b><span class="hbtns"><button id="cuentaBtn" type="button">Mis trabajos</button><button id="glosBtn" type="button">¿Qué significa?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
+<header><div class="row"><b>Guía de color · prueba</b><span class="hbtns"><button id="cuentaBtn" type="button">Trabajos</button><button id="glosBtn" type="button">¿Qué significa?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
 <main id="app"><h1>Cargando…</h1></main>
 <div id="glos" class="hide"><div class="sheet"><h2>¿Qué significa cada palabra?</h2><dl>
 <dt>Deco</dt><dd>Decoloración. Mezcla de polvo decolorante y agua oxigenada que le saca el color al pelo.</dd>
@@ -160,7 +160,7 @@ const P={
  <div class="card"><p>Revisá varias mechas con buena luz. Si querés, sacale una foto y comparala con la referencia.</p>
  <div class="cmp"><div class="ref"><span>Referencia</span></div><div class="${S.foto?'':'empty'}">${S.foto?`<img src="${S.foto}" alt="Foto del pelo">`:''}<span>Tu foto</span></div></div>
  <label class="file">Sacar o subir foto<input type="file" id="foto" accept="image/*" capture="environment"></label>
- <p class="small" style="margin-top:8px">La foto queda en tu celular, salvo que la guardes en Mis trabajos.</p>${guardar('foto')}</div>
+ <p class="small" style="margin-top:8px">La foto queda en tu celular, salvo que la publiques.</p>${guardar('foto')}</div>
  <div class="card">${barra()}</div>
  <div class="ask"><button class="btn yes" type="button" data-go="retiro">Sí, llegó</button><button class="btn no" type="button" data-go="segunda">No, todavía</button></div>`,
  segunda:()=>`<p class="kick">Segunda deco</p><h1>Hacé una segunda aplicación</h1>
@@ -173,7 +173,7 @@ const P={
  <button class="btn pri" style="width:100%" id="otro" type="button">Empezar otro color</button>`
 };
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const guardar=k=>`<div class="save"><label for="nota">Nota (opcional)</label><input type="text" id="nota" maxlength="200" placeholder="Ej.: cliente tono 4, agua 30, dos decos"><button class="btn pri" type="button" data-save="${k}" style="width:100%">Guardar en Mis trabajos</button><p class="msg" id="smsg"></p></div>`;
+const guardar=k=>`<div class="save"><label for="autor">Tu nombre o el de tu barbería</label><input type="text" id="autor" maxlength="60" value="${esc(nombre())}"><label for="nota">Nota (opcional)</label><input type="text" id="nota" maxlength="200" placeholder="Ej.: cliente tono 4, agua 30, dos decos"><p class="small" style="margin:0 0 10px">La foto la va a ver toda la comunidad. Si se le ve la cara al cliente, pedile permiso antes de publicarla.</p><button class="btn pri" type="button" data-save="${k}" style="width:100%">Publicar en la comunidad</button><p class="msg" id="smsg"></p></div>`;
 const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
 const pasos=()=>S.tipo=='mechas'
  ?['antes','prepM','agua','mezcla','aplic','espera','control','retiro','matiz','detalles','fin']
@@ -268,31 +268,32 @@ const C=document.getElementById('cuenta'),CI=document.getElementById('cuentaIn')
 function achicar(f){return new Promise(ok=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1280,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.75))};im.onerror=()=>ok(r.result);im.src=r.result};r.readAsDataURL(f)})}
 function aBlob(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}
 const cerrar='<button class="btn sec" type="button" data-x="1" style="width:100%;margin-top:14px">Cerrar</button>';
+let tab='com',esAdmin=false;
 function vistaCuenta(m){
- if(!sb){CI.innerHTML='<h2>Mis trabajos</h2><p>Muy pronto vas a poder crear tu cuenta y guardar las fotos de tus trabajos.</p>'+cerrar;return}
- if(!user){CI.innerHTML=`<h2>Mis trabajos</h2><p>Entrá con tu cuenta para ver tus trabajos.</p>
- <label for="em">Email</label><input id="em" type="email" autocomplete="email">
- <label for="pw">Contraseña (mínimo 6 letras o números)</label><input id="pw" type="password" autocomplete="current-password">
- <div class="row2"><button class="btn pri" type="button" data-a="in">Entrar</button><button class="btn sec" type="button" data-a="up">Crear cuenta</button></div>
- <p class="msg">${esc(m||'')}</p>${cerrar}`;return}
- CI.innerHTML=`<h2>Mis trabajos</h2><p class="small">${esc(user.email)} · <button class="btn sec" type="button" data-a="out" style="min-height:36px;padding:0 12px">Salir</button></p><p class="msg">${esc(m||'Cargando…')}</p><div class="works" id="works"></div>${cerrar}`;
+ if(!sb||!user){CI.innerHTML='<h2>Trabajos</h2><p>Entrá con tu cuenta para ver los trabajos.</p>'+cerrar;return}
+ CI.innerHTML=`<div class="row2" style="margin-bottom:12px"><button class="btn ${tab=='com'?'pri':'sec'}" type="button" data-tab="com">Comunidad</button><button class="btn ${tab=='mios'?'pri':'sec'}" type="button" data-tab="mios">Mis trabajos</button></div>
+ <p class="small">${esc(nombre()||user.email)} · <button class="btn sec" type="button" data-a="out" style="min-height:36px;padding:0 12px">Salir</button></p><p class="msg">${esc(m||'Cargando…')}</p><div class="works" id="works"></div>${cerrar}`;
  listar();
 }
 async function listar(){
- const {data,error}=await sb.from('trabajos').select('*').order('created_at',{ascending:false});
+ let q=sb.from('trabajos').select('*').order('created_at',{ascending:false}).limit(60);
+ if(tab=='mios')q=q.eq('user_id',user.id);
+ const {data,error}=await q;
  const w=document.getElementById('works'),mg=CI.querySelector('.msg');if(!w)return;
- if(error){mg.textContent='No se pudieron cargar tus trabajos. Probá de nuevo.';return}
- mg.textContent=data.length?'':'Todavía no guardaste trabajos. Al final de cada color vas a ver el botón "Guardar en Mis trabajos".';
+ if(error){mg.textContent='No se pudieron cargar los trabajos. Probá de nuevo.';return}
+ mg.textContent=data.length?'':(tab=='mios'?'Todavía no publicaste trabajos. Al final de cada color vas a ver el botón "Publicar en la comunidad".':'Todavía no hay trabajos publicados. ¡Sé el primero!');
  const paths=data.map(d=>d.foto).filter(Boolean);let urls={};
  if(paths.length){const r=await sb.storage.from('trabajos').createSignedUrls(paths,3600);(r.data||[]).forEach(x=>urls[x.path]=x.signedUrl)}
- w.innerHTML=data.map(d=>`<figure>${urls[d.foto]?`<img src="${esc(urls[d.foto])}" alt="Trabajo">`:''}<figcaption><b>${d.tipo=='mechas'?'Mechas':'Global'}</b> · ${esc(new Date(d.created_at).toLocaleDateString('es-AR'))}<br>${esc(d.nota)}<br><button type="button" data-del="${esc(d.id)}" data-p="${esc(d.foto)}">Borrar</button></figcaption></figure>`).join('');
+ w.innerHTML=data.map(d=>`<figure>${urls[d.foto]?`<img src="${esc(urls[d.foto])}" alt="Trabajo" loading="lazy">`:''}<figcaption><b>${d.tipo=='mechas'?'Mechas':'Global'}</b> · ${esc(new Date(d.created_at).toLocaleDateString('es-AR'))}${d.autor?`<br>Por ${esc(d.autor)}`:''}${d.nota?`<br>${esc(d.nota)}`:''}${(d.user_id===user.id||esAdmin)?`<br><button type="button" data-del="${esc(d.id)}" data-p="${esc(d.foto)}">Borrar</button>`:''}</figcaption></figure>`).join('');
 }
+const nombre=()=>(user&&user.user_metadata&&user.user_metadata.nombre)||'';
 function abrirCuenta(m){C.classList.remove('hide');vistaCuenta(m)}
 document.getElementById('cuentaBtn').addEventListener('click',()=>abrirCuenta());
 C.addEventListener('click',async e=>{
  if(e.target===C||e.target.dataset.x){C.classList.add('hide');return}
  const a=e.target.dataset.a,d=e.target.dataset.del;
  if(a=='in'||a=='up'){acceder(a,vistaCuenta);return}
+ if(e.target.dataset.tab){tab=e.target.dataset.tab;vistaCuenta();return}
  if(a=='out'){await sb.auth.signOut();C.classList.add('hide');return}
  if(d){if(!e.target.dataset.ok){e.target.dataset.ok=1;e.target.textContent='¿Seguro? Tocá otra vez';return}
   await sb.from('trabajos').delete().eq('id',d);if(e.target.dataset.p)await sb.storage.from('trabajos').remove([e.target.dataset.p]);listar()}
@@ -305,18 +306,22 @@ async function acceder(a,show){
  if(a=='up'&&!r.data.session){show('Te mandamos un email. Tocá el link que te llega para activar la cuenta y después entrá.');return}
 }
 app.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a=='in'||a=='up')acceder(a,gate)});
+async function chkAdmin(){esAdmin=false;if(!user)return;const r=await sb.from('admins').select('user_id').eq('user_id',user.id);esAdmin=!!(r.data&&r.data.length)}
 async function subir(k){
  const mg=document.getElementById('smsg');
  if(!sb){mg.textContent='Guardar trabajos va a estar disponible muy pronto.';return}
  if(!S[k]){mg.textContent='Primero sacá o subí una foto.';return}
- mg.textContent='Guardando…';
+ const autor=(document.getElementById('autor').value||'').trim().slice(0,60);
+ if(!autor){mg.textContent='Escribí tu nombre o el de tu barbería.';return}
+ mg.textContent='Publicando…';
+ if(autor!==nombre())sb.auth.updateUser({data:{nombre:autor}});
  const path=user.id+'/'+Date.now()+'.jpg';
  const up=await sb.storage.from('trabajos').upload(path,aBlob(S[k]),{contentType:'image/jpeg'});
  if(up.error){mg.textContent='No se pudo subir la foto. Revisá la conexión y probá de nuevo.';return}
- const ins=await sb.from('trabajos').insert({tipo:S.tipo,nota:(document.getElementById('nota').value||'').slice(0,200),foto:path});
- mg.textContent=ins.error?'No se pudo guardar. Probá de nuevo.':'¡Guardado en Mis trabajos!';
+ const ins=await sb.from('trabajos').insert({autor,tipo:S.tipo,nota:(document.getElementById('nota').value||'').slice(0,200),foto:path});
+ mg.textContent=ins.error?'No se pudo publicar. Probá de nuevo.':'¡Publicado! Lo ves en Trabajos.';
 }
-if(sb){sb.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null;listo=true;render()}).catch(()=>{listo=true;render()});sb.auth.onAuthStateChange((ev,ses)=>{const antes=user&&user.id;user=ses?ses.user:null;if(listo&&antes!==(user&&user.id))render();if(!C.classList.contains('hide'))vistaCuenta()})}
+if(sb){sb.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null;listo=true;render();chkAdmin()}).catch(()=>{listo=true;render()});sb.auth.onAuthStateChange((ev,ses)=>{const antes=user&&user.id;user=ses?ses.user:null;if(listo&&antes!==(user&&user.id)){render();chkAdmin()}if(!C.classList.contains('hide'))vistaCuenta()})}
 render();
 }
 </script>
