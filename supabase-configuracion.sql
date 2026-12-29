@@ -8,6 +8,7 @@ create table if not exists public.trabajos (
   created_at timestamptz not null default now()
 );
 alter table public.trabajos enable row level security;
+grant select, insert, delete on public.trabajos to authenticated;
 create policy "ver mis trabajos" on public.trabajos for select to authenticated using (auth.uid() = user_id);
 create policy "crear mis trabajos" on public.trabajos for insert to authenticated with check (auth.uid() = user_id);
 create policy "borrar mis trabajos" on public.trabajos for delete to authenticated using (auth.uid() = user_id);
