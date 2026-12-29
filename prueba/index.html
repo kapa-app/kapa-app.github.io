@@ -152,8 +152,8 @@ const P={
  <div class="card"><h2>Textura</h2><p>Tiene que quedar como un yogur: ni líquida ni dura.</p></div>`},
  aplic:()=>`<p class="kick">Aplicación</p><h1>Aplicá rápido y parejo</h1><div class="card">${lista('ap',['Trabajá rápido, sin dejar la mezcla esperando.','Aplicá parejo, sin zonas con menos producto.','Usá buena cantidad: que el pelo quede bien cubierto.','Cuando terminás, arrancá el cronómetro del paso siguiente.'])}</div>`,
  espera:()=>`<p class="kick">Hora de espera</p><h1>Mientras actúa, aprendé por qué</h1>
- <div class="card"><div class="timer" id="clock">45:00</div><div class="tbtns"><button class="btn pri" id="tgo" type="button">${S.t0?'Pausar':'Arrancar'}</button><button class="btn sec" id="tzero" type="button">Volver a 45</button></div><p class="small" style="text-align:center;margin:10px 0 0">Cuenta 45 minutos para abajo.</p>
- <div id="tfin" class="warn hide" style="margin:14px 0 0"><b>Acá terminó la primera decoloración.</b> Chequeá en qué tono está:<br>• Si todavía está <b>naranja o amarillo muy vivo</b>: hacé una segunda decoloración.<br>• Si ya está en <b>mantequita</b>: listo, pasamos a retirar y matizar.<div class="ask" style="margin-top:10px"><button class="btn yes" type="button" data-go="retiro">Está en mantequita</button><button class="btn no" type="button" data-go="segunda">Segunda deco</button></div></div></div>
+ <div class="card"><div class="timer" id="clock">45:00</div><div class="tbtns"><button class="btn pri" id="tgo" type="button">${S.t0?'Pausar':'Arrancar'}</button><button class="btn sec" id="tzero" type="button">Volver a 45</button></div><p class="small" style="text-align:center;margin:10px 0 0">Cuenta 45 minutos para abajo y suena una alarma al llegar a 0. Dejá la guía abierta y el volumen alto.</p>
+ <div id="tfin" class="warn hide" style="margin:14px 0 0"><button class="btn no hide" type="button" id="apagar" style="width:100%;margin-bottom:10px">Apagar alarma</button><b>Acá terminó la primera decoloración.</b> Chequeá en qué tono está:<br>• Si todavía está <b>naranja o amarillo muy vivo</b>: hacé una segunda decoloración.<br>• Si ya está en <b>mantequita</b>: listo, pasamos a retirar y matizar.<div class="ask" style="margin-top:10px"><button class="btn yes" type="button" data-go="retiro">Está en mantequita</button><button class="btn no" type="button" data-go="segunda">Segunda deco</button></div></div></div>
  <div class="card">
  <details open><summary>¿Qué hace la deco?</summary><p>La cutícula es el <b>caparazón del pelo</b>, con escamas como las de un pez. El agua oxigenada abre esas escamas y el polvo entra y "se come" la melanina, que es el color natural. Por eso el pelo se va aclarando.</p></details>
  <details><summary>¿Por qué se pone naranja y amarillo?</summary><p>El pelo no pasa de oscuro a blanco de una. Va bajando por etapas:</p>${barra()}<p style="margin-top:10px">Para blanco, gris o platinado hay que llegar al <b>amarillo pálido</b>, como la cáscara de banana por dentro.</p></details>
@@ -222,7 +222,7 @@ function render(){
  if(p=='espera')tick();
  window.scrollTo(0,0);save();
 }
-function ir(p){(S.hist=S.hist||[]).push(cur());S.paso=p;render()}
+function ir(p){apagar();(S.hist=S.hist||[]).push(cur());S.paso=p;render()}
 function siguiente(){
  const p=cur(),L=pasos();
  if(p=='segunda'){S.vuelta++;ir('control');return}
@@ -236,27 +236,35 @@ function reset(){
 }
 function ms(){return S.tAcc+(S.t0?Date.now()-S.t0:0)}
 let tm;
-const DUR=45*60*1000;let avisado=false;
+const DUR=45*60*1000;let avisado=false,actx=null,alarma=null,wl=null;
+function audioOn(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state=='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();g.gain.value=0.0001;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+0.05)}catch(e){}}
+function bip(){if(!actx)return;const t=actx.currentTime;[0,0.3,0.6].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=880;g.gain.setValueAtTime(0.25,t+d);g.gain.exponentialRampToValueAtTime(0.001,t+d+0.25);o.connect(g);g.connect(actx.destination);o.start(t+d);o.stop(t+d+0.25)})}
+function sonar(){apagar();bip();let n=0;alarma=setInterval(()=>{bip();if(++n>=60)apagar()},1500);const b=document.getElementById('apagar');if(b)b.classList.remove('hide');soltarPantalla()}
+function apagar(){if(alarma){clearInterval(alarma);alarma=null}const b=document.getElementById('apagar');if(b)b.classList.add('hide')}
+async function pantalla(){try{if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function soltarPantalla(){try{wl&&wl.release()}catch(e){}wl=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&S.t0)pantalla()});
 function tick(){
  const c=document.getElementById('clock');if(!c)return;
  const rem=Math.max(0,DUR-ms()),s=Math.ceil(rem/1000);
  c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
  const f=document.getElementById('tfin');
  if(rem<=0){if(f)f.classList.remove('hide');if(S.t0){S.tAcc=DUR;S.t0=null;save();const b=document.getElementById('tgo');if(b)b.textContent='Arrancar'}
-  if(!avisado){avisado=true;try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}}}
+  if(!avisado){avisado=true;sonar();try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}}}
  else{avisado=false;if(f)f.classList.add('hide')}
 }
 setInterval(tick,1000);
 
 app.addEventListener('click',e=>{
- const t=e.target.closest('[data-tipo],[data-agua],[data-go],li[data-c],#tgo,#tzero,#otro,[data-save]');if(!t)return;
+ const t=e.target.closest('[data-tipo],[data-agua],[data-go],li[data-c],#tgo,#tzero,#apagar,#otro,[data-save]');if(!t)return;
  if(t.dataset.save){subir(t.dataset.save);return}
  if(t.dataset.tipo){reset();S.tipo=t.dataset.tipo;S.paso=pasos()[0];render()}
  else if(t.dataset.agua){S.agua=t.dataset.agua;render()}
  else if(t.dataset.go){ir(t.dataset.go)}
  else if(t.dataset.c){S.checks[t.dataset.c]=!S.checks[t.dataset.c];t.classList.toggle('on');save()}
- else if(t.id=='tgo'){if(S.t0){S.tAcc+=Date.now()-S.t0;S.t0=null}else S.t0=Date.now();t.textContent=S.t0?'Pausar':'Arrancar';save();tick()}
- else if(t.id=='tzero'){S.t0=null;S.tAcc=0;save();render()}
+ else if(t.id=='tgo'){audioOn();if(S.t0){S.tAcc+=Date.now()-S.t0;S.t0=null;soltarPantalla()}else{if(S.tAcc>=DUR)S.tAcc=0;S.t0=Date.now();pantalla()}t.textContent=S.t0?'Pausar':'Arrancar';save();tick()}
+ else if(t.id=='tzero'){apagar();soltarPantalla();S.t0=null;S.tAcc=0;save();render()}
+ else if(t.id=='apagar'){apagar()}
  else if(t.id=='otro'){reset()}
 });
 app.addEventListener('input',e=>{
