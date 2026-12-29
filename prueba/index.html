@@ -100,11 +100,14 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:10px 16px 0}
 .works img{display:block;width:100%;height:150px;object-fit:cover}
 .works figcaption{padding:8px;font-size:13px}
 .works button{background:none;border:0;color:#c9561c;font:600 13px Inter,sans-serif;padding:4px 0;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}.tabs .btn{padding:0 6px;font-size:14px}
+textarea{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px;resize:vertical}
+.tip{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}.tip p{margin:0 0 6px;white-space:pre-wrap}.tip button{background:none;border:0;color:#c9561c;font:600 13px Inter,sans-serif;cursor:pointer;padding:0}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="row"><b>Guía de color · prueba</b><span class="hbtns"><button id="cuentaBtn" type="button">Trabajos</button><button id="glosBtn" type="button">¿Qué significa?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
+<header><div class="row"><b>Guía de color · prueba</b><span class="hbtns"><button id="cuentaBtn" type="button">Comunidad</button><button id="glosBtn" type="button">¿Qué significa?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
 <main id="app"><h1>Cargando…</h1></main>
 <div id="glos" class="hide"><div class="sheet"><h2>¿Qué significa cada palabra?</h2><dl>
 <dt>Deco</dt><dd>Decoloración. Mezcla de polvo decolorante y agua oxigenada que le saca el color al pelo.</dd>
@@ -184,6 +187,7 @@ function inicio(){
  app.innerHTML=`<div class="hero"><div><h1>¿Estás por hacer un color?</h1><p>Te guío paso a paso, de la preparación al cierre técnico.</p></div><img class="logo" src="logo.png" alt="Kairos, equipo de barberos"></div>
  <h2 style="margin-bottom:12px">¿Qué vas a hacer?</h2>
  <div class="big"><button class="pick" type="button" data-tipo="mechas"><b>Mechas</b>Con gorro y aguja</button><button class="pick" type="button" data-tipo="global"><b>Global</b>Toda la cabeza: blanco, gris o platinado</button></div>
+ <button class="pick" type="button" id="irCom" style="margin-top:22px;background:var(--vio);color:#fff;border-color:var(--vio)"><b>Navegar por la comunidad</b>Trabajos de otros barberos, consejos y tips</button>
  <footer>Guía orientativa. Siempre seguí las indicaciones del fabricante de tus productos.<br>¿No entendés una palabra? Tocá "¿Qué significa?" arriba.</footer>`;
  document.getElementById('nav').classList.add('hide');
  document.getElementById('prog').style.width='0';
@@ -268,32 +272,58 @@ const C=document.getElementById('cuenta'),CI=document.getElementById('cuentaIn')
 function achicar(f){return new Promise(ok=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1280,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.75))};im.onerror=()=>ok(r.result);im.src=r.result};r.readAsDataURL(f)})}
 function aBlob(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}
 const cerrar='<button class="btn sec" type="button" data-x="1" style="width:100%;margin-top:14px">Cerrar</button>';
+// Cambiá a true para que solo los administradores puedan escribir consejos
+const SOLO_ADMIN_CONSEJOS=false;
 let tab='com',esAdmin=false;
 function vistaCuenta(m){
  if(!sb||!user){CI.innerHTML='<h2>Trabajos</h2><p>Entrá con tu cuenta para ver los trabajos.</p>'+cerrar;return}
- CI.innerHTML=`<div class="row2" style="margin-bottom:12px"><button class="btn ${tab=='com'?'pri':'sec'}" type="button" data-tab="com">Comunidad</button><button class="btn ${tab=='mios'?'pri':'sec'}" type="button" data-tab="mios">Mis trabajos</button></div>
+ CI.innerHTML=`<h2>Comunidad</h2><div class="tabs">${[['com','Trabajos'],['tips','Consejos'],['mios','Mis trabajos']].map(t=>`<button class="btn ${tab==t[0]?'pri':'sec'}" type="button" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>
+ ${tab=='tips'&&(!SOLO_ADMIN_CONSEJOS||esAdmin)?`<div class="save" style="border:0;margin:0;padding:0 0 12px"><label for="tip">Compartí un consejo o tip</label><textarea id="tip" maxlength="600" rows="3"></textarea><button class="btn pri" type="button" data-tip="1" style="width:100%">Publicar consejo</button></div>`:''}
  <p class="small">${esc(nombre()||user.email)} · <button class="btn sec" type="button" data-a="out" style="min-height:36px;padding:0 12px">Salir</button></p><p class="msg">${esc(m||'Cargando…')}</p><div class="works" id="works"></div>${cerrar}`;
  listar();
 }
 async function listar(){
+ if(tab=='tips'){listarTips();return}
  let q=sb.from('trabajos').select('*').order('created_at',{ascending:false}).limit(60);
  if(tab=='mios')q=q.eq('user_id',user.id);
  const {data,error}=await q;
- const w=document.getElementById('works'),mg=CI.querySelector('.msg');if(!w)return;
+ const w=document.getElementById('works'),mg=CI.querySelector('.msg');if(!w)return;w.className='works';
  if(error){mg.textContent='No se pudieron cargar los trabajos. Probá de nuevo. (Detalle: '+error.message+')';return}
  mg.textContent=data.length?'':(tab=='mios'?'Todavía no publicaste trabajos. Al final de cada color vas a ver el botón "Publicar en la comunidad".':'Todavía no hay trabajos publicados. ¡Sé el primero!');
  const paths=data.map(d=>d.foto).filter(Boolean);let urls={};
  if(paths.length){const r=await sb.storage.from('trabajos').createSignedUrls(paths,3600);(r.data||[]).forEach(x=>urls[x.path]=x.signedUrl)}
  w.innerHTML=data.map(d=>`<figure>${urls[d.foto]?`<img src="${esc(urls[d.foto])}" alt="Trabajo" loading="lazy">`:''}<figcaption><b>${d.tipo=='mechas'?'Mechas':'Global'}</b> · ${esc(new Date(d.created_at).toLocaleDateString('es-AR'))}${d.autor?`<br>Por ${esc(d.autor)}`:''}${d.nota?`<br>${esc(d.nota)}`:''}${(d.user_id===user.id||esAdmin)?`<br><button type="button" data-del="${esc(d.id)}" data-p="${esc(d.foto)}">Borrar</button>`:''}</figcaption></figure>`).join('');
 }
+async function listarTips(){
+ const {data,error}=await sb.from('consejos').select('*').order('created_at',{ascending:false}).limit(100);
+ const w=document.getElementById('works'),mg=CI.querySelector('.msg');if(!w)return;
+ w.className='tips';
+ if(error){mg.textContent='No se pudieron cargar los consejos. (Detalle: '+error.message+')';return}
+ mg.textContent=data.length?'':'Todavía no hay consejos. ¡Compartí el primero!';
+ w.innerHTML=data.map(d=>`<div class="tip"><p>${esc(d.texto)}</p><p class="small">${esc(d.autor||'Anónimo')} · ${esc(new Date(d.created_at).toLocaleDateString('es-AR'))}${(d.user_id===user.id||esAdmin)?` · <button type="button" data-deltip="${esc(d.id)}">Borrar</button>`:''}</p></div>`).join('');
+}
+async function publicarTip(){
+ const t=document.getElementById('tip'),mg=CI.querySelector('.msg'),tx=(t.value||'').trim().slice(0,600);
+ if(!tx){mg.textContent='Escribí el consejo primero.';return}
+ let autor=nombre();
+ if(!autor){autor=(user.email||'').split('@')[0];}
+ mg.textContent='Publicando…';
+ const r=await sb.from('consejos').insert({texto:tx,autor});
+ if(r.error){mg.textContent='No se pudo publicar. (Detalle: '+r.error.message+')';return}
+ vistaCuenta('¡Consejo publicado!');
+}
 const nombre=()=>(user&&user.user_metadata&&user.user_metadata.nombre)||'';
 function abrirCuenta(m){C.classList.remove('hide');vistaCuenta(m)}
 document.getElementById('cuentaBtn').addEventListener('click',()=>abrirCuenta());
+app.addEventListener('click',e=>{if(e.target.closest('#irCom')){tab='com';abrirCuenta()}});
 C.addEventListener('click',async e=>{
  if(e.target===C||e.target.dataset.x){C.classList.add('hide');return}
  const a=e.target.dataset.a,d=e.target.dataset.del;
  if(a=='in'||a=='up'){acceder(a,vistaCuenta);return}
  if(e.target.dataset.tab){tab=e.target.dataset.tab;vistaCuenta();return}
+ if(e.target.dataset.tip){publicarTip();return}
+ const dt=e.target.dataset.deltip;
+ if(dt){if(!e.target.dataset.ok){e.target.dataset.ok=1;e.target.textContent='¿Seguro? Tocá otra vez';return}await sb.from('consejos').delete().eq('id',dt);listar();return}
  if(a=='out'){await sb.auth.signOut();C.classList.add('hide');return}
  if(d){if(!e.target.dataset.ok){e.target.dataset.ok=1;e.target.textContent='¿Seguro? Tocá otra vez';return}
   await sb.from('trabajos').delete().eq('id',d);if(e.target.dataset.p)await sb.storage.from('trabajos').remove([e.target.dataset.p]);listar()}
@@ -320,7 +350,7 @@ async function subir(k){
  if(up.error){mg.textContent='No se pudo subir la foto. Revisá la conexión y probá de nuevo. (Detalle: '+(up.error.message||up.error)+')';return}
  const ins=await sb.from('trabajos').insert({autor,tipo:S.tipo,nota:(document.getElementById('nota').value||'').slice(0,200),foto:path});
  if(ins.error){sb.storage.from('trabajos').remove([path]);mg.textContent='No se pudo publicar. Probá de nuevo. (Detalle: '+(ins.error.message||ins.error.code)+')';return}
- mg.textContent='¡Publicado! Lo ves en Trabajos.';
+ mg.textContent='¡Publicado! Lo ves en Comunidad.';
 }
 if(sb){sb.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null;listo=true;render();chkAdmin()}).catch(()=>{listo=true;render()});sb.auth.onAuthStateChange((ev,ses)=>{const antes=user&&user.id;user=ses?ses.user:null;if(listo&&antes!==(user&&user.id)){render();chkAdmin()}if(!C.classList.contains('hide'))vistaCuenta()})}
 render();
