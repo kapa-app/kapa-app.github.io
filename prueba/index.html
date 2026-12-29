@@ -103,6 +103,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:10px 16px 0}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}.tabs .btn{padding:0 6px;font-size:14px}
 textarea{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px;resize:vertical}
 .tip{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}.tip p{margin:0 0 6px;white-space:pre-wrap}.tip button{background:none;border:0;color:#c9561c;font:600 13px Inter,sans-serif;cursor:pointer;padding:0}
+.ctit{font:800 28px/1.1 Archivo,sans-serif;margin:34px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
 .fhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.fhead h1{margin:0}
 .av{width:42px;height:42px;border-radius:50%;background:var(--vio);color:#fff;display:flex;align-items:center;justify-content:center;font:800 18px Archivo,sans-serif;flex:none}
 .comp,.post{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px}
@@ -213,8 +214,9 @@ function inicio(){
  app.innerHTML=`<div class="hero"><div><h1>¿Estás por hacer un color?</h1><p>Te guío paso a paso, de la preparación al cierre técnico.</p></div><img class="logo" src="logo.png" alt="Kairos, equipo de barberos"></div>
  <h2 style="margin-bottom:12px">¿Qué vas a hacer?</h2>
  <div class="big"><button class="pick" type="button" data-tipo="mechas"><b>Mechas</b>Con gorro y aguja</button><button class="pick" type="button" data-tipo="global"><b>Global</b>Toda la cabeza: blanco, gris o platinado</button></div>
- <button class="pick" type="button" id="irCom" style="margin-top:22px;background:var(--vio);color:#fff;border-color:var(--vio)"><b>Navegar por la comunidad</b>Trabajos de otros barberos, consejos y tips</button>
- <footer>Guía orientativa. Siempre seguí las indicaciones del fabricante de tus productos.<br>¿No entendés una palabra? Tocá "¿Qué significa?" arriba.</footer>`;
+ <footer style="padding-bottom:8px">Guía orientativa. Siempre seguí las indicaciones del fabricante de tus productos.<br>¿No entendés una palabra? Tocá "¿Qué significa?" arriba.</footer>
+ ${sb&&user?`<section id="comunidad"><h2 class="ctit">¿Querés participar en la comunidad?</h2><p class="small" style="margin:-4px 0 12px">Mirá los trabajos de otros barberos, compartí los tuyos y dejá consejos.</p>${comHTML()}</section>`:''}`;
+ if(sb&&user)initFeed();
  document.getElementById('nav').classList.add('hide');
  document.getElementById('prog').style.width='0';
 }
@@ -319,11 +321,7 @@ function achicar(f){return new Promise(ok=>{const r=new FileReader();r.onload=()
 function aBlob(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}
 const hace=d=>{const m=Math.floor((Date.now()-new Date(d))/60000);if(m<1)return 'recién';if(m<60)return 'hace '+m+' min';const h=Math.floor(m/60);if(h<24)return 'hace '+h+' h';const dd=Math.floor(h/24);if(dd<7)return 'hace '+dd+' d';return new Date(d).toLocaleDateString('es-AR')};
 const ini=t=>esc((t||'?').trim().charAt(0).toUpperCase()||'?');
-function feed(){
- document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
- const yo=nombre();
- app.innerHTML=`<div class="fhead"><h1>Comunidad</h1><button class="btn sec" type="button" id="volver" style="min-height:40px;padding:0 14px">Volver</button></div>
- <div class="card comp"><div class="av">${ini(yo||user.email)}</div><div>
+const comHTML=()=>{const yo=nombre();return `<div class="card comp"><div class="av">${ini(yo||user.email)}</div><div>
  ${yo?'':'<input type="text" id="autor" maxlength="60" placeholder="Tu nombre o el de tu barbería">'}
  <textarea id="ctx" maxlength="600" rows="2" placeholder="Compartí un trabajo, un consejo o un tip…"></textarea>
  <div class="cprev ${cfoto?'':'hide'}" id="cprev">${cfoto?`<img src="${cfoto}" alt="Foto a publicar"><button type="button" id="cquitar">Quitar foto</button>`:''}</div>
@@ -331,13 +329,20 @@ function feed(){
  <p class="small" style="margin:8px 0 0">Lo que publicás lo ve toda la comunidad. Si se le ve la cara al cliente, pedile permiso.</p><p class="msg" id="cmsg"></p></div></div>
  <div class="chips">${[['todo','Todo'],['trab','Trabajos'],['tips','Consejos'],['mios','Míos']].map(f=>`<button type="button" class="chip ${filtro==f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
  <div id="feed"></div><p class="small" id="mas" style="text-align:center;padding:16px 0">Cargando…</p>
- <p class="small" style="text-align:center">${esc(yo||user.email)} · <button class="lnk" type="button" id="salir">Salir de la cuenta</button></p>`;
+ <p class="small" style="text-align:center">${esc(yo||user.email)} · <button class="lnk" type="button" id="salir">Salir de la cuenta</button></p>`};
+function initFeed(){
  off=0;fin=false;cargando=false;cargar();
  if(obs)obs.disconnect();
  if('IntersectionObserver' in window){obs=new IntersectionObserver(es=>{if(es[0].isIntersecting)cargar()},{rootMargin:'400px'});obs.observe(document.getElementById('mas'))}
 }
+function refreshFeed(){document.getElementById('feed').innerHTML='';const m=document.getElementById('mas');m.textContent='Cargando…';initFeed()}
+function feed(){
+ document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
+ app.innerHTML=`<div class="fhead"><h1>Comunidad</h1><button class="btn sec" type="button" id="volver" style="min-height:40px;padding:0 14px">Volver</button></div>`+comHTML();
+ initFeed();
+}
 async function cargar(){
- if(cargando||fin||vista!='com')return;cargando=true;
+ if(cargando||fin||!document.getElementById('feed'))return;cargando=true;
  const mas=document.getElementById('mas');
  let q=sb.from('trabajos').select('*').order('created_at',{ascending:false}).range(off,off+9);
  if(filtro=='trab')q=q.not('foto','is',null);if(filtro=='tips')q=q.is('foto',null);if(filtro=='mios')q=q.eq('user_id',user.id);
@@ -366,20 +371,20 @@ async function publicar(){
  if(cfoto){path=user.id+'/'+Date.now()+'.jpg';const up=await sb.storage.from('trabajos').upload(path,aBlob(cfoto),{contentType:'image/jpeg'});if(up.error){mg.textContent='No se pudo subir la foto. (Detalle: '+(up.error.message||up.error)+')';return}}
  const ins=await sb.from('trabajos').insert({autor,nota:tx,foto:path});
  if(ins.error){if(path)sb.storage.from('trabajos').remove([path]);mg.textContent='No se pudo publicar. (Detalle: '+(ins.error.message||ins.error.code)+')';return}
- cfoto=null;feed();
+ cfoto=null;document.getElementById('ctx').value='';const pv=document.getElementById('cprev');pv.innerHTML='';pv.classList.add('hide');mg.textContent='¡Publicado!';const ai2=document.getElementById('autor');if(ai2)ai2.remove();refreshFeed();
 }
-function irCom(){vista='com';render();window.scrollTo(0,0)}
+function irCom(){const c=document.getElementById('comunidad');if(c&&vista=='guia'&&!S.tipo){c.scrollIntoView({behavior:'smooth'});return}vista='com';render();window.scrollTo(0,0)}
 document.getElementById('cuentaBtn').addEventListener('click',()=>{if(vista=='com'){vista='guia';render()}else irCom()});
 app.addEventListener('click',async e=>{
  const t=e.target;
  if(t.closest('#irCom')){irCom();return}
- if(vista!='com')return;
+ if(!document.getElementById('feed'))return;
  if(t.id=='volver'){vista='guia';render();return}
  if(t.id=='salir'){vista='guia';await sb.auth.signOut();return}
  if(t.id=='cpub'){publicar();return}
  if(t.id=='vermas'){cargar();return}
  if(t.id=='cquitar'){cfoto=null;document.getElementById('cprev').classList.add('hide');return}
- if(t.dataset.f){filtro=t.dataset.f;feed();return}
+ if(t.dataset.f){filtro=t.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.f==filtro));refreshFeed();return}
  const d=t.dataset.del;
  if(d){if(!t.dataset.ok){t.dataset.ok=1;t.textContent='¿Seguro? Tocá otra vez';return}
   const r=await sb.from('trabajos').delete().eq('id',d);if(!r.error&&t.dataset.p)await sb.storage.from('trabajos').remove([t.dataset.p]);t.closest('.post').remove()}
