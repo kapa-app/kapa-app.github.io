@@ -252,6 +252,56 @@ drop policy if exists "borrar mis fotos" on storage.objects;
 create policy "borrar mis fotos" on storage.objects for delete to authenticated
   using (bucket_id = 'trabajos' and ((storage.foldername(name))[1] = auth.uid()::text or public.es_admin()));
 
+-- ---------- Me gusta y comentarios ----------
+create table if not exists public.likes (
+  trabajo_id uuid not null references public.trabajos on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (trabajo_id, user_id)
+);
+create table if not exists public.comentarios (
+  id uuid primary key default gen_random_uuid(),
+  trabajo_id uuid not null references public.trabajos on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  autor text,
+  texto text not null check (char_length(texto) between 1 and 300),
+  created_at timestamptz not null default now()
+);
+alter table public.likes enable row level security;
+alter table public.comentarios enable row level security;
+grant select, insert, delete on public.likes to authenticated;
+grant select, insert, delete on public.comentarios to authenticated;
+
+create or replace function public.comentarios_antes() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  new.user_id := auth.uid();
+  new.created_at := now();
+  if public.tiene_prohibidas(new.texto) or public.tiene_prohibidas(new.autor) then raise exception 'PALABRA_PROHIBIDA'; end if;
+  return new;
+end $$;
+drop trigger if exists comentarios_antes on public.comentarios;
+create trigger comentarios_antes before insert on public.comentarios for each row execute function public.comentarios_antes();
+
+drop policy if exists "ver likes" on public.likes;
+create policy "ver likes" on public.likes for select to authenticated using (true);
+drop policy if exists "dar like" on public.likes;
+create policy "dar like" on public.likes for insert to authenticated
+  with check (auth.uid() = user_id and public.puede_publicar()
+              and exists (select 1 from public.trabajos t where t.id = trabajo_id and t.estado = 'visible'));
+drop policy if exists "sacar like" on public.likes;
+create policy "sacar like" on public.likes for delete to authenticated using (auth.uid() = user_id);
+
+drop policy if exists "ver comentarios" on public.comentarios;
+create policy "ver comentarios" on public.comentarios for select to authenticated
+  using (exists (select 1 from public.trabajos t where t.id = trabajo_id and (t.estado = 'visible' or t.user_id = auth.uid() or public.es_admin())));
+drop policy if exists "comentar" on public.comentarios;
+create policy "comentar" on public.comentarios for insert to authenticated
+  with check (auth.uid() = user_id and public.puede_publicar()
+              and exists (select 1 from public.trabajos t where t.id = trabajo_id and t.estado = 'visible'));
+drop policy if exists "borrar comentario" on public.comentarios;
+create policy "borrar comentario" on public.comentarios for delete to authenticated using (auth.uid() = user_id or public.es_admin());
+
 -- ---------- Hacerte administrador ----------
 -- Cambiá TU_EMAIL por el email con el que creaste tu cuenta en la guía (dejá las comillas).
 insert into public.admins (user_id) select id from auth.users where email = 'TU_EMAIL' on conflict do nothing;
