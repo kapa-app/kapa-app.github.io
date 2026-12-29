@@ -152,8 +152,7 @@ const P={
  <div class="card"><h2>Textura</h2><p>Tiene que quedar como un yogur: ni líquida ni dura.</p></div>`},
  aplic:()=>`<p class="kick">Aplicación</p><h1>Aplicá rápido y parejo</h1><div class="card">${lista('ap',['Trabajá rápido, sin dejar la mezcla esperando.','Aplicá parejo, sin zonas con menos producto.','Usá buena cantidad: que el pelo quede bien cubierto.','Cuando terminás, arrancá el cronómetro del paso siguiente.'])}</div>`,
  espera:()=>`<p class="kick">Hora de espera</p><h1>Mientras actúa, aprendé por qué</h1>
- <div class="card"><div class="timer" id="clock">45:00</div><div class="tbtns"><button class="btn pri" id="tgo" type="button">${S.t0?'Pausar':'Arrancar'}</button><button class="btn sec" id="tzero" type="button">Volver a 45</button></div><p class="small" style="text-align:center;margin:10px 0 0">Cuenta 45 minutos para abajo y suena una alarma al llegar a 0. Dejá la guía abierta y el volumen alto.</p>
- <div id="tfin" class="warn hide" style="margin:14px 0 0"><button class="btn no hide" type="button" id="apagar" style="width:100%;margin-bottom:10px">Apagar alarma</button><b>Acá terminó la primera decoloración.</b> Chequeá en qué tono está:<br>• Si todavía está <b>naranja o amarillo muy vivo</b>: hacé una segunda decoloración.<br>• Si ya está en <b>mantequita</b>: listo, pasamos a retirar y matizar.<div class="ask" style="margin-top:10px"><button class="btn yes" type="button" data-go="retiro">Está en mantequita</button><button class="btn no" type="button" data-go="segunda">Segunda deco</button></div></div></div>
+ ${reloj('primera')}
  <div class="card">
  <details open><summary>¿Qué hace la deco?</summary><p>La cutícula es el <b>caparazón del pelo</b>, con escamas como las de un pez. El agua oxigenada abre esas escamas y el polvo entra y "se come" la melanina, que es el color natural. Por eso el pelo se va aclarando.</p></details>
  <details><summary>¿Por qué se pone naranja y amarillo?</summary><p>El pelo no pasa de oscuro a blanco de una. Va bajando por etapas:</p>${barra()}<p style="margin-top:10px">Para blanco, gris o platinado hay que llegar al <b>amarillo pálido</b>, como la cáscara de banana por dentro.</p></details>
@@ -168,16 +167,27 @@ const P={
  <div class="card">${barra()}</div>
  <div class="ask"><button class="btn yes" type="button" data-go="retiro">Está en mantequita</button><button class="btn no" type="button" data-go="segunda">Sigue naranja o amarillo vivo</button></div>`,
  segunda:()=>`<p class="kick">Segunda deco</p><h1>Hacé una segunda aplicación</h1>
- <div class="card">${lista('sd'+S.vuelta,['Retirá el producto.','Prepará mezcla nueva (no reutilices la anterior).','Volvé a aplicar rápido y parejo.','Esperá y volvé a controlar.'])}</div>
+ <div class="card">${lista('sd'+S.vuelta,['Retirá el producto.','Prepará mezcla nueva, igual que la primera'+(S.agua?' (agua de '+S.agua+' vol)':'')+'. No reutilices la anterior.','Volvé a aplicar rápido y parejo.','Arrancá el cronómetro: son 45 minutos más.'])}</div>
+ <div class="card"><h2>${S.agua=='20'?'Con agua de 20 podés relajarte en la espera':S.agua=='30'?'Con agua de 30, chequeá cada 20 minutos':S.agua=='40'?'Con agua de 40, chequeá cada 10 minutos':'Chequeá seguido'}</h2>
+ <p><b>¿Qué chequeamos?</b></p><p><b>El tono:</b> mirá una mecha de prueba.</p><p><b>La elasticidad:</b> si ya está en mantequita, tirá de un mechón y fijate que todavía esté firme y no se rompa.</p>
+ <div class="warn" style="margin:12px 0 0"><b>Si el mechón se estira de más y ya está clarito:</b> listo con el color. Retirá la deco y seguí igual, pero sin tintura: matizás solo con shampoo, hidratás y hacés el cierre técnico con crema ácida.<button class="btn no" type="button" data-estira="1" style="width:100%;margin-top:10px">Se estira de más: retirar</button></div>
+ <div class="warn" style="margin:10px 0 0"><b>Si se estira o se rompe y todavía está naranja o amarillo vivo:</b> no sigas decolorando y retirá el producto.</div></div>
+ ${reloj('segunda')}
  <div class="card"><h2>Mientras tanto: ¿cómo leo una tintura?</h2><div class="tint"><span>10</span><span>.</span><span>1</span></div><div><p><b>Antes del punto:</b> qué tan clara es. Es igual al tono base, del 1 al 10.</p><p><b>Después del punto:</b> el reflejo. El 1 es ceniza.</p></div><p>Un <b>10.1</b> es un rubio muy claro ceniza: el que usamos para blanco y gris.</p></div>`,
  retiro:()=>`<p class="kick">Retiro</p><h1>Retirá bien el producto</h1><div class="card">${lista('re',['Enjuagá con abundante agua tibia hasta sacar todo.','Lavá con shampoo neutro.','No frotes fuerte.'])}</div>`,
- matiz:()=>`<p class="kick">Matiz y cierre técnico</p><h1>Sacá el amarillo y cerrá el pelo</h1><div class="card">${lista('ma',['Aplicá el matizador para lograr blanco, gris o platinado.','Respetá el tiempo que indica la marca.','Terminá con el cierre técnico.'+(S.agua=='40'?' <span class="tag">Usaste 40 vol: hacelo más completo</span>':'')])}</div>`,
+ matiz:()=>S.estirado?`<p class="kick">Matiz y cierre técnico</p><h1>Cuidá el pelo: sin tintura</h1><div class="card">${lista('mx',['Matizá solo con shampoo matizador.','Hidratá el pelo.','Hacé el cierre técnico con crema ácida.'])}</div>`:`<p class="kick">Matiz y cierre técnico</p><h1>Sacá el amarillo y cerrá el pelo</h1><div class="card">${lista('ma',['Aplicá el matizador para lograr blanco, gris o platinado.','Respetá el tiempo que indica la marca.','Terminá con el cierre técnico.'+(S.agua=='40'?' <span class="tag">Usaste 40 vol: hacelo más completo</span>':'')])}</div>`,
  detalles:()=>`<p class="kick">Último paso</p><h1>Corregí los detalles</h1><div class="card">${lista('de',['Revisá toda la cabeza con buena luz.','Retocá las zonas que quedaron más amarillas.','Retocá las zonas desparejas.'])}</div>`,
  fin:()=>`<div class="hero"><div><h1>¡Listo!</h1><p>Terminaste el ${S.tipo=='mechas'?'trabajo de mechas':'global'}. Sacale una buena foto al resultado.</p></div><img class="logo" src="logo.png" alt="Kairos, equipo de barberos"></div><div class="card"><h2>Guardá el resultado</h2><div class="cmp"><div class="${S.fotoFin?'':'empty'}">${S.fotoFin?`<img src="${S.fotoFin}" alt="Foto del resultado">`:''}<span>Resultado</span></div><div class="${S.foto?'':'empty'}">${S.foto?`<img src="${S.foto}" alt="Foto del control">`:''}<span>Control</span></div></div><label class="file">Sacar o subir foto<input type="file" id="fotoFin" accept="image/*" capture="environment"></label>${guardar('fotoFin')}</div>
  <button class="btn pri" style="width:100%" id="otro" type="button">Empezar otro color</button>`
 };
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const guardar=k=>`<div class="save"><label for="autor">Tu nombre o el de tu barbería</label><input type="text" id="autor" maxlength="60" value="${esc(nombre())}"><label for="nota">Nota (opcional)</label><input type="text" id="nota" maxlength="200" placeholder="Ej.: cliente tono 4, agua 30, dos decos"><p class="small" style="margin:0 0 10px">La foto la va a ver toda la comunidad. Si se le ve la cara al cliente, pedile permiso antes de publicarla.</p><button class="btn pri" type="button" data-save="${k}" style="width:100%">Publicar en la comunidad</button><p class="msg" id="smsg"></p></div>`;
+const CHK={'30':20,'40':10};
+const reloj=f=>`<div class="card"><div class="timer" id="clock">45:00</div><div class="tbtns"><button class="btn pri" id="tgo" type="button">${S.t0?'Pausar':'Arrancar'}</button><button class="btn sec" id="tzero" type="button">Volver a 45</button></div><p class="small" style="text-align:center;margin:10px 0 0">Cuenta 45 minutos para abajo y suena una alarma al llegar a 0.${f=='segunda'&&CHK[S.agua]?` Cada ${CHK[S.agua]} minutos suena un aviso para chequear.`:''} Dejá la guía abierta y el volumen alto.</p>
+ <div id="tchk" class="warn hide" style="margin:14px 0 0"><b>Hora de chequear.</b> Mirá el tono en una mecha de prueba y, si ya está en mantequita, tirá de un mechón para ver que siga firme.</div>
+ <div id="tfin" class="warn hide" style="margin:14px 0 0"><button class="btn no hide" type="button" id="apagar" style="width:100%;margin-bottom:10px">Apagar alarma</button>${f=='primera'
+ ?`<b>Acá terminó la primera decoloración.</b> Chequeá en qué tono está:<br>• Si todavía está <b>naranja o amarillo muy vivo</b>: hacé una segunda decoloración.<br>• Si ya está en <b>mantequita</b>: listo, pasamos a retirar y matizar.<div class="ask" style="margin-top:10px"><button class="btn yes" type="button" data-go="retiro">Está en mantequita</button><button class="btn no" type="button" data-go="segunda">Segunda deco</button></div>`
+ :`<b>Terminó la segunda decoloración.</b> Chequeá el tono y la elasticidad en el control.<button class="btn pri" type="button" data-go="control" style="width:100%;margin-top:10px">Ir al control</button>`}</div></div>`;
 const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
 const pasos=()=>S.tipo=='mechas'
  ?['antes','prepM','agua','mezcla','aplic','espera','control','retiro','matiz','detalles','fin']
@@ -219,25 +229,26 @@ function render(){
  nx.disabled=p=='agua'&&!S.agua;
  nx.style.opacity=nx.disabled?.5:1;
  document.getElementById('nav').classList.toggle('hide',p=='fin');nx.classList.toggle('hide',p=='control');
- if(p=='espera')tick();
+ if(p=='espera'||p=='segunda'){chkN=Math.floor(ms()/((CHK[S.agua]||999)*60000));tick()}
  window.scrollTo(0,0);save();
 }
-function ir(p){apagar();(S.hist=S.hist||[]).push(cur());S.paso=p;render()}
+function ir(p){apagar();if(p=='control'&&cur()=='segunda')S.vuelta++;if(p=='segunda'){S.t0=null;S.tAcc=0;chkN=0}(S.hist=S.hist||[]).push(cur());S.paso=p;render()}
 function siguiente(){
  const p=cur(),L=pasos();
- if(p=='segunda'){S.vuelta++;ir('control');return}
+ if(p=='segunda'){ir('control');return}
  ir(L[L.indexOf(p)+1]);
 }
 function atras(){
  if(S.hist&&S.hist.length){S.paso=S.hist.pop();render()}else{S.tipo=null;S.paso=null;render()}
 }
 function reset(){
- Object.assign(S,{tipo:null,paso:null,hist:[],agua:null,checks:{},foto:null,fotoFin:null,t0:null,tAcc:0,vuelta:1});render();
+ Object.assign(S,{estirado:false,tipo:null,paso:null,hist:[],agua:null,checks:{},foto:null,fotoFin:null,t0:null,tAcc:0,vuelta:1});render();
 }
 function ms(){return S.tAcc+(S.t0?Date.now()-S.t0:0)}
 let tm;
-const DUR=45*60*1000;let avisado=false,actx=null,alarma=null,wl=null;
+const DUR=45*60*1000;let chkN=0,avisado=false,actx=null,alarma=null,wl=null;
 function audioOn(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state=='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();g.gain.value=0.0001;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+0.05)}catch(e){}}
+function chime(){if(!actx)return;const t=actx.currentTime;[[660,0],[990,0.25]].forEach(([fq,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=fq;g.gain.setValueAtTime(0.3,t+d);g.gain.exponentialRampToValueAtTime(0.001,t+d+0.6);o.connect(g);g.connect(actx.destination);o.start(t+d);o.stop(t+d+0.6)});try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}
 function bip(){if(!actx)return;const t=actx.currentTime;[0,0.3,0.6].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=880;g.gain.setValueAtTime(0.25,t+d);g.gain.exponentialRampToValueAtTime(0.001,t+d+0.25);o.connect(g);g.connect(actx.destination);o.start(t+d);o.stop(t+d+0.25)})}
 function sonar(){apagar();bip();let n=0;alarma=setInterval(()=>{bip();if(++n>=60)apagar()},1500);const b=document.getElementById('apagar');if(b)b.classList.remove('hide');soltarPantalla()}
 function apagar(){if(alarma){clearInterval(alarma);alarma=null}const b=document.getElementById('apagar');if(b)b.classList.add('hide')}
@@ -251,13 +262,14 @@ function tick(){
  const f=document.getElementById('tfin');
  if(rem<=0){if(f)f.classList.remove('hide');if(S.t0){S.tAcc=DUR;S.t0=null;save();const b=document.getElementById('tgo');if(b)b.textContent='Arrancar'}
   if(!avisado){avisado=true;sonar();try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}}}
- else{avisado=false;if(f)f.classList.add('hide')}
+ else{avisado=false;if(f)f.classList.add('hide');const iv=cur()=='segunda'&&CHK[S.agua];if(iv){const n=Math.floor(ms()/(iv*60000));if(n>chkN){chkN=n;if(S.t0&&n>0){chime();const h=document.getElementById('tchk');if(h){h.classList.remove('hide');setTimeout(()=>h.classList.add('hide'),60000)}}}}}
 }
 setInterval(tick,1000);
 
 app.addEventListener('click',e=>{
- const t=e.target.closest('[data-tipo],[data-agua],[data-go],li[data-c],#tgo,#tzero,#apagar,#otro,[data-save]');if(!t)return;
+ const t=e.target.closest('[data-estira],[data-tipo],[data-agua],[data-go],li[data-c],#tgo,#tzero,#apagar,#otro,[data-save]');if(!t)return;
  if(t.dataset.save){subir(t.dataset.save);return}
+ if(t.dataset.estira){S.estirado=true;ir('retiro');return}
  if(t.dataset.tipo){reset();S.tipo=t.dataset.tipo;S.paso=pasos()[0];render()}
  else if(t.dataset.agua){S.agua=t.dataset.agua;render()}
  else if(t.dataset.go){ir(t.dataset.go)}
