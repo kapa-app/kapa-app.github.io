@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guía de color paso a paso</title>
+<title>Platino Club: guía de color y comunidad</title>
 <meta name="claude:search" content="Guía gratis para el celular que acompaña a un barbero durante una decoloración, paso a paso, con botones Siguiente y Atrás. Primero se elige mechas o global, y la guía muestra preparación, elección de agua oxigenada, calculadora de mezcla, cronómetro de espera con charla teórica, control con foto del pelo contra el amarillo pálido, segunda deco, matiz y cierre técnico.">
 <meta name="description" content="Guía gratis paso a paso para hacer mechas y globales blancos, grises o platinados.">
-<meta property="og:title" content="Guía de color paso a paso">
+<meta property="og:title" content="Platino Club: guía de color y comunidad de barberos">
 <meta property="og:description" content="Guía gratis para barberos: mechas y globales blancos, grises o platinados, paso a paso desde el celular.">
 <meta name="theme-color" content="#2b1f63">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,7 @@ li{cursor:pointer}
 .hero{background:var(--vio);color:#fff;border-radius:20px;padding:22px 18px;margin-bottom:16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
 .hero h1{color:#fff;margin:0}
 .hero p{color:#d9d3ff;margin:8px 0 0}
-.logo{width:130px;height:auto;display:block}
+.marca{width:118px;height:118px;border-radius:50%;border:3px solid var(--yel);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;line-height:1}.marca span{font:800 21px Archivo,sans-serif;letter-spacing:.5px}.marca small{font:700 13px Archivo,sans-serif;color:var(--yel);margin-top:4px}
 .strand{width:70px;height:130px;border-radius:35px;background:linear-gradient(#3a2418,#7a3a1a 25%,#c9561c 45%,#e8a030 62%,#f5ea9e 82%,#f7f6f1)}
 .waters{display:grid;gap:10px}
 .water{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
@@ -130,7 +130,7 @@ img.av{object-fit:cover;padding:0}.av.big{width:96px;height:96px;font-size:40px}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="row"><b>Guía de color · prueba</b><span class="hbtns"><button id="cuentaBtn" type="button">Comunidad</button><button id="glosBtn" type="button">¿Qué significa?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
+<header><div class="row"><b>Platino Club · prueba</b><span class="hbtns"><button id="cuentaBtn" type="button">Comunidad</button><button id="glosBtn" type="button">¿Qué significa?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
 <main id="app"><h1>Cargando…</h1></main>
 <div id="glos" class="hide"><div class="sheet"><h2>¿Qué significa cada palabra?</h2><dl>
 <dt>Deco</dt><dd>Decoloración. Mezcla de polvo decolorante y agua oxigenada que le saca el color al pelo.</dd>
@@ -199,7 +199,7 @@ const P={
  retiro:()=>`<p class="kick">Retiro</p><h1>Retirá bien el producto</h1><div class="card">${lista('re',['Enjuagá con abundante agua tibia hasta sacar todo.','Lavá con shampoo neutro.','No frotes fuerte.'])}</div>`,
  matiz:()=>S.estirado?`<p class="kick">Matiz y cierre técnico</p><h1>Cuidá el pelo: sin tintura</h1><div class="card">${lista('mx',['Matizá solo con shampoo matizador.','Hidratá el pelo.','Hacé el cierre técnico con crema ácida.'])}</div>`:`<p class="kick">Matiz y cierre técnico</p><h1>Sacá el amarillo y cerrá el pelo</h1><div class="card">${lista('ma',['Aplicá el matizador para lograr blanco, gris o platinado.','Respetá el tiempo que indica la marca.','Terminá con el cierre técnico.'+(S.agua=='40'?' <span class="tag">Usaste 40 vol: hacelo más completo</span>':'')])}</div>`,
  detalles:()=>`<p class="kick">Último paso</p><h1>Corregí los detalles</h1><div class="card">${lista('de',['Revisá toda la cabeza con buena luz.','Retocá las zonas que quedaron más amarillas.','Retocá las zonas desparejas.'])}</div>`,
- fin:()=>`<div class="hero"><div><h1>¡Listo!</h1><p>Terminaste el ${S.tipo=='mechas'?'trabajo de mechas':'global'}. Sacale una buena foto al resultado.</p></div><img class="logo" src="logo.png" alt="Kairos, equipo de barberos"></div><div class="card"><h2>Guardá el resultado</h2><div class="cmp"><div class="${S.fotoFin?'':'empty'}">${S.fotoFin?`<img src="${S.fotoFin}" alt="Foto del resultado">`:''}<span>Resultado</span></div><div class="${S.foto?'':'empty'}">${S.foto?`<img src="${S.foto}" alt="Foto del control">`:''}<span>Control</span></div></div><label class="file">Sacar o subir foto<input type="file" id="fotoFin" accept="image/*" capture="environment"></label>${guardar('fotoFin')}</div>
+ fin:()=>`<div class="hero"><div><h1>¡Listo!</h1><p>Terminaste el ${S.tipo=='mechas'?'trabajo de mechas':'global'}. Sacale una buena foto al resultado.</p></div>${marca()}</div><div class="card"><h2>Guardá el resultado</h2><div class="cmp"><div class="${S.fotoFin?'':'empty'}">${S.fotoFin?`<img src="${S.fotoFin}" alt="Foto del resultado">`:''}<span>Resultado</span></div><div class="${S.foto?'':'empty'}">${S.foto?`<img src="${S.foto}" alt="Foto del control">`:''}<span>Control</span></div></div><label class="file">Sacar o subir foto<input type="file" id="fotoFin" accept="image/*" capture="environment"></label>${guardar('fotoFin')}</div>
  <button class="btn pri" style="width:100%" id="otro" type="button">Empezar otro color</button>`
 };
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -210,6 +210,8 @@ const reloj=f=>`<div class="card"><div class="timer" id="clock">45:00</div><div 
  <div id="tfin" class="warn hide" style="margin:14px 0 0"><button class="btn no hide" type="button" id="apagar" style="width:100%;margin-bottom:10px">Apagar alarma</button>${f=='primera'
  ?`<b>Acá terminó la primera decoloración.</b> Chequeá en qué tono está:<br>• Si todavía está <b>naranja o amarillo muy vivo</b>: hacé una segunda decoloración.<br>• Si ya está en <b>mantequita</b>: listo, pasamos a retirar y matizar.<div class="ask" style="margin-top:10px"><button class="btn yes" type="button" data-go="retiro">Está en mantequita</button><button class="btn no" type="button" data-go="segunda">Segunda deco</button></div>`
  :`<b>Terminó la segunda decoloración.</b> Chequeá el tono y la elasticidad en el control.<button class="btn pri" type="button" data-go="control" style="width:100%;margin-top:10px">Ir al control</button>`}</div></div>`;
+const MARCA='Platino Club';
+const marca=()=>'<div class="marca" aria-label="'+MARCA+'">'+MARCA.split(' ').map((w,i)=>i?'<small>'+w+'</small>':'<span>'+w+'</span>').join('')+'</div>';
 const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
 const pasos=()=>S.tipo=='mechas'
  ?['antes','prepM','agua','mezcla','aplic','espera','control','retiro','matiz','detalles','fin']
@@ -217,7 +219,7 @@ const pasos=()=>S.tipo=='mechas'
 let ruta=[];
 
 function inicio(){
- app.innerHTML=`<div class="hero"><div><h1>¿Estás por hacer un color?</h1><p>Te guío paso a paso, de la preparación al cierre técnico.</p></div><img class="logo" src="logo.png" alt="Kairos, equipo de barberos"></div>
+ app.innerHTML=`<div class="hero"><div><h1>¿Estás por hacer un color?</h1><p>Te guío paso a paso, de la preparación al cierre técnico.</p></div>${marca()}</div>
  <h2 style="margin-bottom:12px">¿Qué vas a hacer?</h2>
  <div class="big"><button class="pick" type="button" data-tipo="mechas"><b>Mechas</b>Con gorro y aguja</button><button class="pick" type="button" data-tipo="global"><b>Global</b>Toda la cabeza: blanco, gris o platinado</button></div>
  <footer style="padding-bottom:8px">Guía orientativa. Siempre seguí las indicaciones del fabricante de tus productos.<br>¿No entendés una palabra? Tocá "¿Qué significa?" arriba.</footer>
@@ -230,12 +232,12 @@ function cur(){return S.paso||pasos()[0]}
 const REGLAS=['Publicá solo trabajos, consejos y tips de barbería y color.','Nada de insultos, burlas ni peleas.','Nada de desnudos ni fotos fuera de lugar.','Si se le ve la cara al cliente, pedile permiso antes de publicar.','La primera foto que subas la revisa un administrador antes de que se vea.','Si una publicación recibe 3 denuncias, se oculta hasta que la revisen. Quien no cumpla las reglas puede ser bloqueado.'];
 const REGLAS_HTML='<ul class="reglas">'+REGLAS.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
 function reglasPant(m){
- app.innerHTML=`<div class="hero"><div><h1>Reglas de la comunidad</h1><p>Para seguir, leé y aceptá las reglas.</p></div><img class="logo" src="logo.png" alt="Kairos, equipo de barberos"></div>
+ app.innerHTML=`<div class="hero"><div><h1>Reglas de la comunidad</h1><p>Para seguir, leé y aceptá las reglas.</p></div>${marca()}</div>
  <div class="card">${REGLAS_HTML}<button class="btn pri" type="button" id="aceptoReglas" style="width:100%;margin-top:8px">Acepto las reglas</button><p class="msg">${esc(m||'')}</p><p class="small" style="text-align:center"><button class="lnk" type="button" id="salir">Salir de la cuenta</button></p></div>`;
  document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
 }
 function gate(m){
- app.innerHTML=`<div class="hero"><div><h1>Guía de color</h1><p>Entrá con tu cuenta para usar la guía y guardar tus trabajos.</p></div><img class="logo" src="logo.png" alt="Kairos, equipo de barberos"></div>
+ app.innerHTML=`<div class="hero"><div><h1>Platino Club</h1><p>La guía de color y la comunidad de barberos. Entrá con tu cuenta para usar la guía y guardar tus trabajos.</p></div>${marca()}</div>
  <div class="card acc"><label for="em">Email</label><input id="em" type="email" autocomplete="email">
  <label for="pw">Contraseña (mínimo 6 letras o números)</label><input id="pw" type="password" autocomplete="current-password">
  <label class="chk"><input type="checkbox" id="acepto"> Leí y acepto las <button class="lnk" type="button" id="verReglas">reglas de la comunidad</button> (solo para crear cuenta)</label>
