@@ -86,8 +86,8 @@ nav .row{max-width:640px;margin:auto;display:grid;grid-template-columns:auto 1fr
 nav .pri{width:100%;font-size:18px}
 .warn{background:var(--yel);color:#2b1f63;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px}
 .warn b{font-weight:700}
-#glos,#cuenta{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:#0009;z-index:9;display:flex;align-items:flex-end}
-#glos .sheet,#cuenta .sheet{background:var(--card);color:var(--ink);width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+#glos{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:#0009;z-index:9;display:flex;align-items:flex-end}
+#glos .sheet{background:var(--card);color:var(--ink);width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
 #glos dt{font:700 17px Archivo,sans-serif;margin-top:12px}#glos dd{margin:2px 0 0}
 .hbtns{display:flex;gap:6px;flex-wrap:wrap}
 @media(max-width:520px){header .row{flex-wrap:wrap}header .row b{width:100%}header button{padding:6px 10px;font-size:13px}}
@@ -103,6 +103,22 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:10px 16px 0}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}.tabs .btn{padding:0 6px;font-size:14px}
 textarea{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px;resize:vertical}
 .tip{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}.tip p{margin:0 0 6px;white-space:pre-wrap}.tip button{background:none;border:0;color:#c9561c;font:600 13px Inter,sans-serif;cursor:pointer;padding:0}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.fhead h1{margin:0}
+.av{width:42px;height:42px;border-radius:50%;background:var(--vio);color:#fff;display:flex;align-items:center;justify-content:center;font:800 18px Archivo,sans-serif;flex:none}
+.comp,.post{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px}
+.comp input[type=text]{width:100%;font:16px Inter,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:8px}
+.comp textarea{margin-bottom:8px}
+.cbar{display:flex;justify-content:space-between;gap:10px}.cbar .btn{min-height:44px}
+.cfile{display:inline-flex;align-items:center;cursor:pointer}.cfile input{display:none}
+.cprev{position:relative;margin-bottom:8px}.cprev img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;display:block}.cprev button{position:absolute;top:8px;right:8px;background:#000b;color:#fff;border:0;border-radius:20px;padding:6px 12px;font:600 13px Inter,sans-serif}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 13px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}.chip.on{background:var(--vio2);border-color:var(--vio2);color:#fff}
+#feed{border-top:1px solid var(--line)}
+.post{padding:14px 0;border-bottom:1px solid var(--line)}
+.ph{margin:0 0 4px;font-size:15px}.ph span{color:var(--soft)}.ph .tg{display:inline-block;background:var(--yel);color:#2b1f63;border-radius:20px;padding:0 8px;font-size:12px;font-weight:700}
+.pt{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pimg{width:100%;max-height:560px;object-fit:cover;border-radius:16px;border:1px solid var(--line);display:block;background:var(--bg)}
+.lnk{background:none;border:0;color:var(--acc);font:600 14px Inter,sans-serif;cursor:pointer;padding:6px 0;min-height:32px}.del{color:#c9561c}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -119,7 +135,6 @@ textarea{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;b
 <dt>Matizador</dt><dd>Producto que neutraliza el amarillo que queda después de la deco.</dd>
 <dt>Cierre técnico</dt><dd>Tratamiento final que cierra la cutícula, protege el pelo y hace durar el color.</dd>
 </dl><button class="btn pri" id="glosOk" type="button" style="width:100%;margin-top:16px">Entendido</button></div></div>
-<div id="cuenta" class="hide"><div class="sheet acc" id="cuentaIn"></div></div>
 <nav id="nav"><div class="row"><button class="btn sec" id="back" type="button">Atrás</button><button class="btn pri" id="next" type="button">Siguiente</button></div></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
@@ -218,6 +233,8 @@ function render(){
  if(sb&&!listo){app.innerHTML='<h1>Cargando…</h1>';document.getElementById('nav').classList.add('hide');return}
  if(sb&&!user){cb.classList.add('hide');gate();return}
  cb.classList.remove('hide');
+ cb.textContent=vista=='com'?'Guía':'Comunidad';
+ if(vista=='com'){feed();return}
  if(!S.tipo){inicio();return}
  document.getElementById('nav').classList.remove('hide');
  const p=cur(),L=pasos();
@@ -295,66 +312,79 @@ G.addEventListener('click',e=>{if(e.target===G)G.classList.add('hide')});
 
 // ---- Cuentas y Mis trabajos (Supabase) ----
 const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
-const C=document.getElementById('cuenta'),CI=document.getElementById('cuentaIn');
+const SOLO_ADMIN_TEXTO=false; // true: solo los administradores pueden publicar textos sin foto
+let vista='guia',filtro='todo',esAdmin=false,off=0,fin=false,cargando=false,cfoto=null,obs=null;
+const nombre=()=>(user&&user.user_metadata&&user.user_metadata.nombre)||'';
 function achicar(f){return new Promise(ok=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1280,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.75))};im.onerror=()=>ok(r.result);im.src=r.result};r.readAsDataURL(f)})}
 function aBlob(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}
-const cerrar='<button class="btn sec" type="button" data-x="1" style="width:100%;margin-top:14px">Cerrar</button>';
-// Cambiá a true para que solo los administradores puedan escribir consejos
-const SOLO_ADMIN_CONSEJOS=false;
-let tab='com',esAdmin=false;
-function vistaCuenta(m){
- if(!sb||!user){CI.innerHTML='<h2>Trabajos</h2><p>Entrá con tu cuenta para ver los trabajos.</p>'+cerrar;return}
- CI.innerHTML=`<h2>Comunidad</h2><div class="tabs">${[['com','Trabajos'],['tips','Consejos'],['mios','Mis trabajos']].map(t=>`<button class="btn ${tab==t[0]?'pri':'sec'}" type="button" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>
- ${tab=='tips'&&(!SOLO_ADMIN_CONSEJOS||esAdmin)?`<div class="save" style="border:0;margin:0;padding:0 0 12px"><label for="tip">Compartí un consejo o tip</label><textarea id="tip" maxlength="600" rows="3"></textarea><button class="btn pri" type="button" data-tip="1" style="width:100%">Publicar consejo</button></div>`:''}
- <p class="small">${esc(nombre()||user.email)} · <button class="btn sec" type="button" data-a="out" style="min-height:36px;padding:0 12px">Salir</button></p><p class="msg">${esc(m||'Cargando…')}</p><div class="works" id="works"></div>${cerrar}`;
- listar();
+const hace=d=>{const m=Math.floor((Date.now()-new Date(d))/60000);if(m<1)return 'recién';if(m<60)return 'hace '+m+' min';const h=Math.floor(m/60);if(h<24)return 'hace '+h+' h';const dd=Math.floor(h/24);if(dd<7)return 'hace '+dd+' d';return new Date(d).toLocaleDateString('es-AR')};
+const ini=t=>esc((t||'?').trim().charAt(0).toUpperCase()||'?');
+function feed(){
+ document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
+ const yo=nombre();
+ app.innerHTML=`<div class="fhead"><h1>Comunidad</h1><button class="btn sec" type="button" id="volver" style="min-height:40px;padding:0 14px">Volver</button></div>
+ <div class="card comp"><div class="av">${ini(yo||user.email)}</div><div>
+ ${yo?'':'<input type="text" id="autor" maxlength="60" placeholder="Tu nombre o el de tu barbería">'}
+ <textarea id="ctx" maxlength="600" rows="2" placeholder="Compartí un trabajo, un consejo o un tip…"></textarea>
+ <div class="cprev ${cfoto?'':'hide'}" id="cprev">${cfoto?`<img src="${cfoto}" alt="Foto a publicar"><button type="button" id="cquitar">Quitar foto</button>`:''}</div>
+ <div class="cbar"><label class="btn sec cfile">Foto<input type="file" id="cfoto" accept="image/*"></label><button class="btn pri" type="button" id="cpub">Publicar</button></div>
+ <p class="small" style="margin:8px 0 0">Lo que publicás lo ve toda la comunidad. Si se le ve la cara al cliente, pedile permiso.</p><p class="msg" id="cmsg"></p></div></div>
+ <div class="chips">${[['todo','Todo'],['trab','Trabajos'],['tips','Consejos'],['mios','Míos']].map(f=>`<button type="button" class="chip ${filtro==f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
+ <div id="feed"></div><p class="small" id="mas" style="text-align:center;padding:16px 0">Cargando…</p>
+ <p class="small" style="text-align:center">${esc(yo||user.email)} · <button class="lnk" type="button" id="salir">Salir de la cuenta</button></p>`;
+ off=0;fin=false;cargando=false;cargar();
+ if(obs)obs.disconnect();
+ if('IntersectionObserver' in window){obs=new IntersectionObserver(es=>{if(es[0].isIntersecting)cargar()},{rootMargin:'400px'});obs.observe(document.getElementById('mas'))}
 }
-async function listar(){
- if(tab=='tips'){listarTips();return}
- let q=sb.from('trabajos').select('*').order('created_at',{ascending:false}).limit(60);
- if(tab=='mios')q=q.eq('user_id',user.id);
- const {data,error}=await q;
- const w=document.getElementById('works'),mg=CI.querySelector('.msg');if(!w)return;w.className='works';
- if(error){mg.textContent='No se pudieron cargar los trabajos. Probá de nuevo. (Detalle: '+error.message+')';return}
- mg.textContent=data.length?'':(tab=='mios'?'Todavía no publicaste trabajos. Al final de cada color vas a ver el botón "Publicar en la comunidad".':'Todavía no hay trabajos publicados. ¡Sé el primero!');
+async function cargar(){
+ if(cargando||fin||vista!='com')return;cargando=true;
+ const mas=document.getElementById('mas');
+ let q=sb.from('trabajos').select('*').order('created_at',{ascending:false}).range(off,off+9);
+ if(filtro=='trab')q=q.not('foto','is',null);if(filtro=='tips')q=q.is('foto',null);if(filtro=='mios')q=q.eq('user_id',user.id);
+ const {data,error}=await q;cargando=false;
+ if(!document.getElementById('feed'))return;
+ if(error){mas.textContent='No se pudo cargar. (Detalle: '+error.message+')';return}
  const paths=data.map(d=>d.foto).filter(Boolean);let urls={};
  if(paths.length){const r=await sb.storage.from('trabajos').createSignedUrls(paths,3600);(r.data||[]).forEach(x=>urls[x.path]=x.signedUrl)}
- w.innerHTML=data.map(d=>`<figure>${urls[d.foto]?`<img src="${esc(urls[d.foto])}" alt="Trabajo" loading="lazy">`:''}<figcaption><b>${d.tipo=='mechas'?'Mechas':'Global'}</b> · ${esc(new Date(d.created_at).toLocaleDateString('es-AR'))}${d.autor?`<br>Por ${esc(d.autor)}`:''}${d.nota?`<br>${esc(d.nota)}`:''}${(d.user_id===user.id||esAdmin)?`<br><button type="button" data-del="${esc(d.id)}" data-p="${esc(d.foto)}">Borrar</button>`:''}</figcaption></figure>`).join('');
+ document.getElementById('feed').insertAdjacentHTML('beforeend',data.map(d=>`<article class="post"><div class="av">${ini(d.autor)}</div><div>
+ <p class="ph"><b>${esc(d.autor||'Anónimo')}</b> <span>· ${esc(hace(d.created_at))}</span>${d.tipo?` <span class="tg">${d.tipo=='mechas'?'Mechas':'Global'}</span>`:''}</p>
+ ${d.nota?`<p class="pt">${esc(d.nota)}</p>`:''}${urls[d.foto]?`<img class="pimg" src="${esc(urls[d.foto])}" alt="Trabajo de ${esc(d.autor||'')}" loading="lazy">`:''}
+ ${(d.user_id===user.id||esAdmin)?`<button class="lnk del" type="button" data-del="${esc(d.id)}" data-p="${esc(d.foto||'')}">Borrar</button>`:''}</div></article>`).join(''));
+ off+=data.length;
+ if(data.length<10){fin=true;mas.textContent=off?'No hay más publicaciones.':(filtro=='mios'?'Todavía no publicaste nada.':'Todavía no hay publicaciones. ¡Sé el primero!')}
+ else{mas.innerHTML='<button class="lnk" type="button" id="vermas">Ver más</button>'}
 }
-async function listarTips(){
- const {data,error}=await sb.from('consejos').select('*').order('created_at',{ascending:false}).limit(100);
- const w=document.getElementById('works'),mg=CI.querySelector('.msg');if(!w)return;
- w.className='tips';
- if(error){mg.textContent='No se pudieron cargar los consejos. (Detalle: '+error.message+')';return}
- mg.textContent=data.length?'':'Todavía no hay consejos. ¡Compartí el primero!';
- w.innerHTML=data.map(d=>`<div class="tip"><p>${esc(d.texto)}</p><p class="small">${esc(d.autor||'Anónimo')} · ${esc(new Date(d.created_at).toLocaleDateString('es-AR'))}${(d.user_id===user.id||esAdmin)?` · <button type="button" data-deltip="${esc(d.id)}">Borrar</button>`:''}</p></div>`).join('');
-}
-async function publicarTip(){
- const t=document.getElementById('tip'),mg=CI.querySelector('.msg'),tx=(t.value||'').trim().slice(0,600);
- if(!tx){mg.textContent='Escribí el consejo primero.';return}
- let autor=nombre();
- if(!autor){autor=(user.email||'').split('@')[0];}
+async function publicar(){
+ const mg=document.getElementById('cmsg'),tx=(document.getElementById('ctx').value||'').trim().slice(0,600);
+ const ai=document.getElementById('autor');let autor=nombre();
+ if(ai){autor=(ai.value||'').trim().slice(0,60);if(!autor){mg.textContent='Escribí tu nombre o el de tu barbería.';return}}
+ if(!tx&&!cfoto){mg.textContent='Escribí algo o agregá una foto.';return}
+ if(!cfoto&&SOLO_ADMIN_TEXTO&&!esAdmin){mg.textContent='Los textos solos los publica el administrador. Agregá una foto.';return}
  mg.textContent='Publicando…';
- const r=await sb.from('consejos').insert({texto:tx,autor});
- if(r.error){mg.textContent='No se pudo publicar. (Detalle: '+r.error.message+')';return}
- vistaCuenta('¡Consejo publicado!');
+ if(autor!==nombre())sb.auth.updateUser({data:{nombre:autor}});
+ let path=null;
+ if(cfoto){path=user.id+'/'+Date.now()+'.jpg';const up=await sb.storage.from('trabajos').upload(path,aBlob(cfoto),{contentType:'image/jpeg'});if(up.error){mg.textContent='No se pudo subir la foto. (Detalle: '+(up.error.message||up.error)+')';return}}
+ const ins=await sb.from('trabajos').insert({autor,nota:tx,foto:path});
+ if(ins.error){if(path)sb.storage.from('trabajos').remove([path]);mg.textContent='No se pudo publicar. (Detalle: '+(ins.error.message||ins.error.code)+')';return}
+ cfoto=null;feed();
 }
-const nombre=()=>(user&&user.user_metadata&&user.user_metadata.nombre)||'';
-function abrirCuenta(m){C.classList.remove('hide');vistaCuenta(m)}
-document.getElementById('cuentaBtn').addEventListener('click',()=>abrirCuenta());
-app.addEventListener('click',e=>{if(e.target.closest('#irCom')){tab='com';abrirCuenta()}});
-C.addEventListener('click',async e=>{
- if(e.target===C||e.target.dataset.x){C.classList.add('hide');return}
- const a=e.target.dataset.a,d=e.target.dataset.del;
- if(a=='in'||a=='up'){acceder(a,vistaCuenta);return}
- if(e.target.dataset.tab){tab=e.target.dataset.tab;vistaCuenta();return}
- if(e.target.dataset.tip){publicarTip();return}
- const dt=e.target.dataset.deltip;
- if(dt){if(!e.target.dataset.ok){e.target.dataset.ok=1;e.target.textContent='¿Seguro? Tocá otra vez';return}await sb.from('consejos').delete().eq('id',dt);listar();return}
- if(a=='out'){await sb.auth.signOut();C.classList.add('hide');return}
- if(d){if(!e.target.dataset.ok){e.target.dataset.ok=1;e.target.textContent='¿Seguro? Tocá otra vez';return}
-  await sb.from('trabajos').delete().eq('id',d);if(e.target.dataset.p)await sb.storage.from('trabajos').remove([e.target.dataset.p]);listar()}
+function irCom(){vista='com';render();window.scrollTo(0,0)}
+document.getElementById('cuentaBtn').addEventListener('click',()=>{if(vista=='com'){vista='guia';render()}else irCom()});
+app.addEventListener('click',async e=>{
+ const t=e.target;
+ if(t.closest('#irCom')){irCom();return}
+ if(vista!='com')return;
+ if(t.id=='volver'){vista='guia';render();return}
+ if(t.id=='salir'){vista='guia';await sb.auth.signOut();return}
+ if(t.id=='cpub'){publicar();return}
+ if(t.id=='vermas'){cargar();return}
+ if(t.id=='cquitar'){cfoto=null;document.getElementById('cprev').classList.add('hide');return}
+ if(t.dataset.f){filtro=t.dataset.f;feed();return}
+ const d=t.dataset.del;
+ if(d){if(!t.dataset.ok){t.dataset.ok=1;t.textContent='¿Seguro? Tocá otra vez';return}
+  const r=await sb.from('trabajos').delete().eq('id',d);if(!r.error&&t.dataset.p)await sb.storage.from('trabajos').remove([t.dataset.p]);t.closest('.post').remove()}
 });
+app.addEventListener('change',e=>{if(e.target.id=='cfoto'&&e.target.files[0]){achicar(e.target.files[0]).then(u=>{cfoto=u;const pv=document.getElementById('cprev');pv.innerHTML=`<img src="${u}" alt="Foto a publicar"><button type="button" id="cquitar">Quitar foto</button>`;pv.classList.remove('hide')})}});
 async function acceder(a,show){
  const em=document.getElementById('em').value.trim(),pw=document.getElementById('pw').value;
  if(!em||pw.length<6){show('Completá el email y una contraseña de 6 o más.');return}
@@ -375,11 +405,11 @@ async function subir(k){
  const path=user.id+'/'+Date.now()+'.jpg';
  const up=await sb.storage.from('trabajos').upload(path,aBlob(S[k]),{contentType:'image/jpeg'});
  if(up.error){mg.textContent='No se pudo subir la foto. Revisá la conexión y probá de nuevo. (Detalle: '+(up.error.message||up.error)+')';return}
- const ins=await sb.from('trabajos').insert({autor,tipo:S.tipo,nota:(document.getElementById('nota').value||'').slice(0,200),foto:path});
+ const ins=await sb.from('trabajos').insert({autor,tipo:S.tipo,nota:(document.getElementById('nota').value||'').slice(0,600),foto:path});
  if(ins.error){sb.storage.from('trabajos').remove([path]);mg.textContent='No se pudo publicar. Probá de nuevo. (Detalle: '+(ins.error.message||ins.error.code)+')';return}
- mg.textContent='¡Publicado! Lo ves en Comunidad.';
+ mg.innerHTML='¡Publicado! <button class="lnk" type="button" id="irCom">Ver en la comunidad</button>';
 }
-if(sb){sb.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null;listo=true;render();chkAdmin()}).catch(()=>{listo=true;render()});sb.auth.onAuthStateChange((ev,ses)=>{const antes=user&&user.id;user=ses?ses.user:null;if(listo&&antes!==(user&&user.id)){render();chkAdmin()}if(!C.classList.contains('hide'))vistaCuenta()})}
+if(sb){sb.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null;listo=true;render();chkAdmin()}).catch(()=>{listo=true;render()});sb.auth.onAuthStateChange((ev,ses)=>{const antes=user&&user.id;user=ses?ses.user:null;if(listo&&antes!==(user&&user.id)){render();chkAdmin()}})}
 render();
 }
 </script>

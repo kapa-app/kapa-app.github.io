@@ -1,4 +1,4 @@
--- Guía de color: trabajos de la comunidad. Se puede correr más de una vez sin error.
+-- Guía de color: publicaciones de la comunidad (fotos y textos, en la tabla trabajos). Se puede correr más de una vez sin error.
 create table if not exists public.trabajos (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users on delete cascade,
@@ -42,25 +42,6 @@ drop policy if exists "borrar mis fotos" on storage.objects;
 create policy "borrar mis fotos" on storage.objects for delete to authenticated
   using (bucket_id = 'trabajos' and ((storage.foldername(name))[1] = auth.uid()::text
          or exists (select 1 from public.admins a where a.user_id = auth.uid())));
-
--- Consejos y tips (texto). Para que solo los admins puedan escribir, cambiá "true" por
--- "exists (select 1 from public.admins a where a.user_id = auth.uid())" en la política "crear consejos".
-create table if not exists public.consejos (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null default auth.uid() references auth.users on delete cascade,
-  autor text,
-  texto text not null check (char_length(texto) <= 600),
-  created_at timestamptz not null default now()
-);
-alter table public.consejos enable row level security;
-grant select, insert, delete on public.consejos to authenticated;
-drop policy if exists "ver consejos" on public.consejos;
-create policy "ver consejos" on public.consejos for select to authenticated using (true);
-drop policy if exists "crear consejos" on public.consejos;
-create policy "crear consejos" on public.consejos for insert to authenticated with check (auth.uid() = user_id and true);
-drop policy if exists "borrar consejos" on public.consejos;
-create policy "borrar consejos" on public.consejos for delete to authenticated
-  using (auth.uid() = user_id or exists (select 1 from public.admins a where a.user_id = auth.uid()));
 
 -- Hacerte administrador: cambiá TU_EMAIL por el email con el que creaste tu cuenta en la guía
 insert into public.admins (user_id) select id from auth.users where email = 'TU_EMAIL' on conflict do nothing;
