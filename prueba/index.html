@@ -499,6 +499,8 @@ app.addEventListener('click',async e=>{
  if(t.id=='cpub'){publicar();return}
  {const lb=t.closest('[data-like]');if(lb){toggleLike(lb.dataset.like);return}const cb2=t.closest('[data-com]');if(cb2){verComs(cb2.dataset.com);return}const sh=t.closest('[data-shr]');if(sh){compartir(sh.dataset.n);return}}
  if(t.dataset.envc){enviarCom(t.dataset.envc);return}
+ if(t.dataset.denc){if(!t.dataset.ok){t.dataset.ok=1;t.textContent='¿Denunciar? Tocá otra vez';return}const r=await sb.from('denuncias_com').insert({comentario_id:t.dataset.denc});t.textContent=r.error?(String(r.error.code)=='23505'?'Ya lo denunciaste':'No se pudo'):'Denunciado';t.disabled=true;return}
+ if(t.dataset.modc){const [id,ok]=t.dataset.modc.split('|');const r=await sb.rpc('moderar_comentario',{p_id:id,p_mostrar:ok=='1'});t.closest('.post').innerHTML='<p class="small">'+(r.error?'Error: '+esc(r.error.message):ok=='1'?'Comentario visible.':'Comentario borrado.')+'</p>';return}
  if(t.dataset.delc){await sb.from('comentarios').delete().eq('id',t.dataset.delc);const tid=t.dataset.t;const b=document.querySelector('[data-com="'+tid+'"] span');if(b)b.textContent=Math.max(0,(parseInt(b.textContent||'0')||0)-1)||'';const bx=document.getElementById('c-'+tid);bx.dataset.open='';verComs(tid);return}
  if(t.id=='verReglas2'){document.getElementById('reglasBox2').classList.toggle('hide');return}
  if(t.dataset.den){if(!t.dataset.ok){t.dataset.ok=1;t.textContent='¿Denunciar? Tocá otra vez';return}
@@ -543,7 +545,7 @@ async function verComs(id){
  box.classList.remove('hide');box.dataset.open=1;box.innerHTML='<p class="small">Cargando…</p>';
  const r=await sb.from('comentarios').select('*').eq('trabajo_id',id).order('created_at',{ascending:true}).limit(100);
  const L=r.data||[];
- box.innerHTML=(r.error?'<p class="small">No se pudieron cargar los comentarios.</p>':'')+L.map(c=>`<p class="com"><b>${esc(c.autor||'Anónimo')}</b>${esc(c.texto)}${(c.user_id===user.id||esAdmin)?`<button class="lnk del" type="button" data-delc="${esc(c.id)}" data-t="${esc(id)}">Borrar</button>`:''}</p>`).join('')
+ box.innerHTML=(r.error?'<p class="small">No se pudieron cargar los comentarios.</p>':'')+L.map(c=>`<p class="com"><b>${esc(c.autor||'Anónimo')}</b>${esc(c.texto)}${(c.user_id===user.id||esAdmin)?`<button class="lnk del" type="button" data-delc="${esc(c.id)}" data-t="${esc(id)}">Borrar</button>`:''}${c.user_id!==user.id?`<button class="lnk den" type="button" data-denc="${esc(c.id)}">Denunciar</button>`:''}</p>`).join('')
  +(est&&est.bloq?'':`<div class="cin"><input type="text" maxlength="300" placeholder="Agregá un comentario…" id="ci-${esc(id)}" aria-label="Comentario"><button type="button" data-envc="${esc(id)}">Enviar</button></div>`)+'<p class="msg" style="margin:4px 0 0"></p>';
 }
 async function enviarCom(id){
@@ -569,7 +571,7 @@ document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.cl
  if(t=='perfil'){abrirPerfil(user.id)}});
 async function revisar(){
  cargando=true;fin=true;const mas=document.getElementById('mas'),fd=document.getElementById('feed');
- const [t,p]=await Promise.all([sb.from('trabajos').select('*').neq('estado','visible').order('created_at',{ascending:false}).limit(50),sb.from('perfiles').select('*').not('foto_pendiente','is',null).limit(50)]);
+ const [t,p,oc]=await Promise.all([sb.from('trabajos').select('*').neq('estado','visible').order('created_at',{ascending:false}).limit(50),sb.from('perfiles').select('*').not('foto_pendiente','is',null).limit(50),sb.from('comentarios').select('*').eq('oculto',true).limit(50)]);
  cargando=false;if(t.error||p.error){mas.textContent='No se pudo cargar. '+errTxt(t.error||p.error);return}
  const ids=t.data.map(d=>d.id);let cnt={};
  if(ids.length){const dn=await sb.from('denuncias').select('trabajo_id').in('trabajo_id',ids);(dn.data||[]).forEach(x=>cnt[x.trabajo_id]=(cnt[x.trabajo_id]||0)+1)}
@@ -577,7 +579,8 @@ async function revisar(){
  if(paths.length){const r=await sb.storage.from('trabajos').createSignedUrls(paths,3600);(r.data||[]).forEach(x=>urls[x.path]=x.signedUrl)}
  fd.innerHTML=p.data.map(x=>`<article class="post"><span class="av">${ini(x.nombre)}</span><div><p class="ph"><b>${esc(x.nombre||'Sin nombre')}</b> <span>· foto de perfil nueva</span></p>${urls[x.foto_pendiente]?`<img class="pimg" style="max-width:220px" src="${esc(urls[x.foto_pendiente])}" alt="">`:''}<div class="mods"><button class="btn yes" type="button" data-pfm="${esc(x.user_id)}|1">Aprobar</button><button class="btn no" type="button" data-pfm="${esc(x.user_id)}|0">Rechazar</button></div></div></article>`).join('')
  +t.data.map(d=>`<article class="post"><span class="av">${ini(d.autor)}</span><div><p class="ph"><b>${esc(d.autor||'Anónimo')}</b> <span>· ${esc(hace(d.created_at))}</span></p><p class="est">${d.estado=='pendiente'?'Primera foto: esperando aprobación':'Oculta'}${cnt[d.id]?' · '+cnt[d.id]+' denuncia'+(cnt[d.id]>1?'s':''):''}</p>${d.nota?`<p class="pt">${esc(d.nota)}</p>`:''}${urls[d.foto]?`<img class="pimg" src="${esc(urls[d.foto])}" alt="">`:''}<div class="mods"><button class="btn yes" type="button" data-mod="${esc(d.id)}|mostrar">Mostrar</button><button class="btn no" type="button" data-mod="${esc(d.id)}|borrar|${esc(d.foto||'')}">Borrar</button></div><button class="lnk del" type="button" data-blq="${esc(d.user_id)}">Bloquear a esta persona</button></div></article>`).join('');
- mas.textContent=(t.data.length||p.data.length)?'':'No hay nada para revisar.';
+ const ocs=(oc&&oc.data)||[];fd.insertAdjacentHTML('beforeend',ocs.map(c=>`<article class="post"><span class="av">${ini(c.autor)}</span><div><p class="ph"><b>${esc(c.autor||'Anónimo')}</b> <span>· comentario oculto por denuncias</span></p><p class="pt">${esc(c.texto)}</p><div class="mods"><button class="btn yes" type="button" data-modc="${esc(c.id)}|1">Mostrar</button><button class="btn no" type="button" data-modc="${esc(c.id)}|0">Borrar</button></div><button class="lnk del" type="button" data-blq="${esc(c.user_id)}">Bloquear a esta persona</button></div></article>`).join(''));
+ mas.textContent=(t.data.length||p.data.length||ocs.length)?'':'No hay nada para revisar.';
 }
 async function chkAdmin(){esAdmin=false;est=null;if(!user){render();return}
  const [a,u]=await Promise.all([sb.from('admins').select('user_id').eq('user_id',user.id),sb.from('usuarios').select('reglas_at,bloqueado').eq('user_id',user.id)]);

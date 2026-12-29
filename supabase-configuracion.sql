@@ -302,6 +302,48 @@ create policy "comentar" on public.comentarios for insert to authenticated
 drop policy if exists "borrar comentario" on public.comentarios;
 create policy "borrar comentario" on public.comentarios for delete to authenticated using (auth.uid() = user_id or public.es_admin());
 
+-- Denuncias de comentarios: con 3 se oculta sola hasta que la revise un administrador
+alter table public.comentarios add column if not exists oculto boolean not null default false;
+create table if not exists public.denuncias_com (
+  comentario_id uuid not null references public.comentarios on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (comentario_id, user_id)
+);
+alter table public.denuncias_com enable row level security;
+grant select, insert on public.denuncias_com to authenticated;
+drop policy if exists "ver denuncias com" on public.denuncias_com;
+create policy "ver denuncias com" on public.denuncias_com for select to authenticated using (user_id = auth.uid() or public.es_admin());
+drop policy if exists "denunciar com" on public.denuncias_com;
+create policy "denunciar com" on public.denuncias_com for insert to authenticated with check (auth.uid() = user_id and public.puede_publicar());
+create or replace function public.denuncias_com_despues() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if (select count(*) from public.denuncias_com where comentario_id = new.comentario_id) >= 3 then
+    update public.comentarios set oculto = true where id = new.comentario_id;
+  end if;
+  return new;
+end $$;
+drop trigger if exists denuncias_com_despues on public.denuncias_com;
+create trigger denuncias_com_despues after insert on public.denuncias_com for each row execute function public.denuncias_com_despues();
+create or replace function public.moderar_comentario(p_id uuid, p_mostrar boolean) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.es_admin() then raise exception 'SOLO_ADMIN'; end if;
+  if p_mostrar then
+    update public.comentarios set oculto = false where id = p_id;
+    delete from public.denuncias_com where comentario_id = p_id;
+  else
+    delete from public.comentarios where id = p_id;
+  end if;
+end $$;
+revoke execute on function public.moderar_comentario(uuid,boolean) from public, anon;
+grant execute on function public.moderar_comentario(uuid,boolean) to authenticated;
+drop policy if exists "ver comentarios" on public.comentarios;
+create policy "ver comentarios" on public.comentarios for select to authenticated
+  using ((not oculto or user_id = auth.uid() or public.es_admin())
+         and exists (select 1 from public.trabajos t where t.id = trabajo_id and (t.estado = 'visible' or t.user_id = auth.uid() or public.es_admin())));
+
 -- ---------- Hacerte administrador ----------
 -- Cambiá TU_EMAIL por el email con el que creaste tu cuenta en la guía (dejá las comillas).
 insert into public.admins (user_id) select id from auth.users where email = 'TU_EMAIL' on conflict do nothing;
