@@ -345,7 +345,7 @@ app.addEventListener('click',e=>{
  const t=e.target.closest('[data-estira],[data-tipo],[data-agua],[data-go],li[data-c],#tgo,#tzero,#apagar,#otro,[data-save]');if(!t)return;
  if(t.dataset.save){subir(t.dataset.save);return}
  if(t.dataset.estira){S.estirado=true;ir('retiro');return}
- if(t.dataset.tipo){reset();S.tipo=t.dataset.tipo;S.paso=pasos()[0];render()}
+ if(t.dataset.tipo){reset();S.tipo=t.dataset.tipo;S.paso=pasos()[0];vista='guia';render();window.scrollTo(0,0)}
  else if(t.dataset.agua){S.agua=t.dataset.agua;render()}
  else if(t.dataset.go){ir(t.dataset.go)}
  else if(t.dataset.c){S.checks[t.dataset.c]=!S.checks[t.dataset.c];t.classList.toggle('on');save()}
@@ -466,7 +466,7 @@ function abrirPerfil(id){if(vista!='perfil')vistaPrev=vista;pid=id;editando=fals
 function refreshFeed(){document.getElementById('feed').innerHTML='';const m=document.getElementById('mas');m.textContent='Cargando…';initFeed()}
 function feed(){
  document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
- app.innerHTML=`<button class="promo" type="button" id="irGuia"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></span><span><b>Guía de color gratis</b><small>Mechas y globales paso a paso, con cronómetro</small></span><span class="pa">Abrir</span></button>`+comHTML();
+ app.innerHTML=`<button class="promo" type="button" id="irGuia"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></span><span><b>¿Estás por hacer un color?</b><small>Te guío paso a paso, gratis</small></span><span class="pa">Empezar</span></button><div class="big hide" id="elegir" style="margin:-6px 0 18px"><button class="pick" type="button" data-tipo="mechas"><b>Mechas</b>Con gorro y aguja</button><button class="pick" type="button" data-tipo="global"><b>Global</b>Toda la cabeza: blanco, gris o platinado</button></div>`+comHTML();
  initFeed();
 }
 async function cargar(){
@@ -515,7 +515,7 @@ document.getElementById('cuentaBtn').addEventListener('click',()=>irCom());
 app.addEventListener('click',async e=>{
  const t=e.target;
  if(t.closest('#irCom')){irCom();return}
- if(t.closest('#irGuia')){vista='guia';render();window.scrollTo(0,0);return}
+ if(t.closest('#irGuia')){const el=document.getElementById('elegir');if(el){const h=el.classList.toggle('hide');document.querySelector('#irGuia .pa').textContent=h?'Empezar':'Cerrar'}return}
  if(t.id=='pcancel'){editando=false;afoto=null;verPerfil();return}
  if(t.id=='pguardar'){guardarPerfil();return}
  if(!document.getElementById('feed'))return;
