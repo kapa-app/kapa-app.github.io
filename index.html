@@ -1,27 +1,28 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guía de color paso a paso</title>
+<title>Kapa: guía de color y comunidad de barberos</title>
 <meta name="claude:search" content="Guía gratis para el celular que acompaña a un barbero durante una decoloración, paso a paso, con botones Siguiente y Atrás. Primero se elige mechas o global, y la guía muestra preparación, elección de agua oxigenada, calculadora de mezcla, cronómetro de espera con charla teórica, control con foto del pelo contra el amarillo pálido, segunda deco, matiz y cierre técnico.">
 <meta name="description" content="Guía gratis paso a paso para hacer mechas y globales blancos, grises o platinados.">
-<meta property="og:title" content="Guía de color paso a paso">
+<meta property="og:title" content="Kapa: guía de color y comunidad de barberos">
 <meta property="og:description" content="Guía gratis para barberos: mechas y globales blancos, grises o platinados, paso a paso desde el celular.">
-<meta name="theme-color" content="#2b1f63">
+<meta name="theme-color" content="#0F0F12">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Kapa">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f4f3f8;--card:#fff;--ink:#17132b;--soft:#5b5674;--vio:#2b1f63;--vio2:#4a3bb0;--yel:#f5ea9e;--line:#e3e0ee;--sel:#efecff;--acc:#4a3bb0}
-@media(prefers-color-scheme:dark){:root{--bg:#120e24;--card:#1d1838;--ink:#f1eff8;--soft:#b7b1d2;--line:#2e2852;--sel:#2a2356;--acc:#a89cff}}
-:root[data-theme=light]{color-scheme:light;--bg:#f4f3f8;--card:#fff;--ink:#17132b;--soft:#5b5674;--line:#e3e0ee;--sel:#efecff;--acc:#4a3bb0}
-:root[data-theme=dark]{color-scheme:dark;--bg:#120e24;--card:#1d1838;--ink:#f1eff8;--soft:#b7b1d2;--line:#2e2852;--sel:#2a2356;--acc:#a89cff}
+:root{color-scheme:light dark;--bg:#fff;--card:#fff;--ink:#0F0F12;--soft:#6E6E78;--vio:#0F0F12;--vio2:#FF2E4D;--yel:#F5EA9E;--line:#ECECEF;--sel:#FFECEF;--acc:#E0203D;--gris:#F4F4F6;--hero:#0F0F12}
+@media(prefers-color-scheme:dark){:root{--bg:#0F0F12;--card:#18181C;--ink:#F5F5F7;--soft:#9A9AA3;--line:#2A2A30;--sel:#3A1820;--acc:#FF5A72;--gris:#1E1E23;--hero:#1E1E23}}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--card:#fff;--ink:#0F0F12;--soft:#6E6E78;--line:#ECECEF;--sel:#FFECEF;--acc:#E0203D;--gris:#F4F4F6;--hero:#0F0F12}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0F0F12;--card:#18181C;--ink:#F5F5F7;--soft:#9A9AA3;--line:#2A2A30;--sel:#3A1820;--acc:#FF5A72;--gris:#1E1E23;--hero:#1E1E23}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--vio);color:#fff;padding:14px 18px 16px}
+header{background:var(--bg);color:var(--ink);padding:10px 16px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header .row{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:640px;margin:auto}
-header b{font:800 18px Archivo,sans-serif}
-header button{background:transparent;color:#d9d3ff;border:1px solid #6b5fc4;border-radius:10px;padding:8px 12px;font:600 14px Inter,sans-serif;min-height:40px}
-.bar{max-width:640px;margin:12px auto 0;height:6px;background:#ffffff26;border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+header b{font:900 28px/1 Archivo,sans-serif;letter-spacing:-.04em}header b i,.marca i{font-style:normal;color:var(--vio2)}header b small{font:600 12px Inter,sans-serif;letter-spacing:0;color:var(--soft);margin-left:6px}
+header button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:600 14px Inter,sans-serif;min-height:40px}
+.bar{max-width:640px;margin:12px auto 0;height:6px;background:var(--gris);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--vio2);transition:width .3s}
 main{max-width:640px;margin:auto;padding:18px 16px 120px}
 .kick{color:var(--acc);font:700 14px Archivo,sans-serif;margin:0 0 4px}
 h1{font:800 clamp(30px,8vw,42px)/1.05 Archivo,sans-serif;margin:0 0 14px}
@@ -38,15 +39,16 @@ li{cursor:pointer}
 .pick{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:18px;font:inherit;cursor:pointer}
 .pick b{display:block;font:800 24px Archivo,sans-serif;margin-bottom:2px}
 .pick:hover,.pick:focus-visible{border-color:var(--vio2);outline:none}
-.hero{background:var(--vio);color:#fff;border-radius:20px;padding:22px 18px;margin-bottom:16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.hero{background:var(--hero);color:#fff;border-radius:20px;padding:22px 18px;margin-bottom:16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
 .hero h1{color:#fff;margin:0}
-.hero p{color:#d9d3ff;margin:8px 0 0}
+.hero p{color:#B9B9C2;margin:8px 0 0}
+.marca{font:900 40px/1 Archivo,sans-serif;letter-spacing:-.04em;color:#fff;padding:0 4px}
 .strand{width:70px;height:130px;border-radius:35px;background:linear-gradient(#3a2418,#7a3a1a 25%,#c9561c 45%,#e8a030 62%,#f5ea9e 82%,#f7f6f1)}
 .waters{display:grid;gap:10px}
 .water{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
 .water[aria-pressed=true]{border-color:var(--vio2);background:var(--sel)}
 .water b{font:800 22px Archivo,sans-serif;margin-right:8px}
-.tag{display:inline-block;background:var(--yel);color:#2b1f63;font:700 13px Inter,sans-serif;border-radius:20px;padding:2px 10px;vertical-align:3px}
+.tag{display:inline-block;background:var(--yel);color:#0F0F12;font:700 13px Inter,sans-serif;border-radius:20px;padding:2px 10px;vertical-align:3px}
 .calc{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
 label{font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
 input[type=number]{width:100%;font:700 26px Archivo,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -83,17 +85,76 @@ details p{margin-top:8px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 nav .row{max-width:640px;margin:auto;display:grid;grid-template-columns:auto 1fr;gap:10px}
 nav .pri{width:100%;font-size:18px}
-.warn{background:var(--yel);color:#2b1f63;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.warn{background:var(--yel);color:#0F0F12;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px}
 .warn b{font-weight:700}
 #glos{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:#0009;z-index:9;display:flex;align-items:flex-end}
 #glos .sheet{background:var(--card);color:var(--ink);width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
 #glos dt{font:700 17px Archivo,sans-serif;margin-top:12px}#glos dd{margin:2px 0 0}
-.hbtns{display:flex;gap:8px}
+.hbtns{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:520px){header button{padding:6px 10px;font-size:13px}}
 footer{text-align:center;font-size:13px;color:var(--soft);padding:10px 16px 0}
+.save{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.save input[type=text],.acc input{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+.msg{font-size:14px;margin:8px 0 0;color:var(--acc)}
+.works{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.works figure{margin:0;background:var(--bg);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.works img{display:block;width:100%;height:150px;object-fit:cover}
+.works figcaption{padding:8px;font-size:13px}
+.works button{background:none;border:0;color:#c9561c;font:600 13px Inter,sans-serif;padding:4px 0;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}.tabs .btn{padding:0 6px;font-size:14px}
+textarea{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px;resize:vertical}
+.tip{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}.tip p{margin:0 0 6px;white-space:pre-wrap}.tip button{background:none;border:0;color:#c9561c;font:600 13px Inter,sans-serif;cursor:pointer;padding:0}
+.ctit{font:800 28px/1.1 Archivo,sans-serif;margin:34px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:0 0 10px;color:var(--ink)}.chk input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.reglas li{cursor:default;font-size:15px}.reglas li::before{border-radius:4px}
+.est{margin:0 0 6px;font-size:13px;font-weight:600;color:#c9561c}.mods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.lnk.den{color:var(--soft);margin-left:0;font-size:13px}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.fhead h1{margin:0}
+.avb{background:none;border:0;padding:0;cursor:pointer;align-self:start}.nm{background:none;border:0;padding:0;font:700 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
+img.av{object-fit:cover;padding:0}.av.big{width:96px;height:96px;font-size:40px}
+.prof{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}.prof h1{margin:8px 0 0}.prof p{margin:0}.prof a{color:var(--acc);font-weight:600}
+.av{width:42px;height:42px;border-radius:50%;background:var(--vio2);color:#fff;display:flex;align-items:center;justify-content:center;font:800 18px Archivo,sans-serif;flex:none}
+.comp,.post{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px}
+.comp input[type=text]{width:100%;font:16px Inter,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:8px}
+.comp textarea{margin-bottom:8px}
+.cbar{display:flex;justify-content:space-between;gap:10px}.cbar .btn{min-height:44px}
+.cfile{display:inline-flex;align-items:center;cursor:pointer}.cfile input{display:none}
+.cprev{position:relative;margin-bottom:8px}.cprev video{width:100%;max-height:360px;border-radius:14px;display:block;background:#000}
+.cprev img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;display:block}.cprev button{position:absolute;top:8px;right:8px;background:#000b;color:#fff;border:0;border-radius:20px;padding:6px 12px;font:600 13px Inter,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 12px}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 13px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}.chip.on{background:var(--vio2);border-color:var(--vio2);color:#fff}
+#feed{border-top:1px solid var(--line)}
+.post{padding:14px 0;border-bottom:1px solid var(--line)}
+.ph{margin:0 0 4px;font-size:15px}.ph span{color:var(--soft)}.ph .tg{display:inline-block;background:var(--gris);color:var(--ink);border-radius:20px;padding:0 8px;font-size:12px;font-weight:700}
+.pt{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+video.pimg{background:#000;object-fit:contain}
+.pimg{width:100%;max-height:560px;object-fit:cover;border-radius:16px;border:1px solid var(--line);display:block;background:var(--bg)}
+.lnk{background:none;border:0;color:var(--acc);font:600 14px Inter,sans-serif;cursor:pointer;padding:6px 0;min-height:32px}.del{color:#c9561c}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hide{display:none!important}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+#tabs button{flex:1;background:none;border:0;color:var(--soft);font:600 11px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;cursor:pointer}
+#tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tabs button.on{color:var(--ink)}#tabs button.on svg{stroke-width:2.6}
+#tabs .tpub svg{background:var(--vio2);color:#fff;border-radius:9px;padding:3px;width:30px;height:30px}#tabs .tpub{color:var(--ink)}
+body.contabs main{padding-bottom:96px}
+header button#temaBtn{width:40px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}header button#temaBtn svg{width:20px;height:20px}
+header button#glosBtn{width:40px;padding:0;font-weight:800;border-radius:50%}
+.acts{display:flex;gap:4px;align-items:center;margin:6px 0 0}
+.acts button{background:none;border:0;color:var(--ink);font:600 14px Inter,sans-serif;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 10px 0 0;cursor:pointer}
+.acts svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acts .like.on{color:var(--vio2)}.acts .like.on svg{fill:currentColor}
+.pwrap{position:relative;touch-action:manipulation}
+.burst{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;fill:#fff;opacity:0;pointer-events:none;filter:drop-shadow(0 4px 12px #0006)}
+.burst.go{animation:burst .8s ease-out}
+@keyframes burst{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.burst.go{animation:none}}
+.coms{margin:4px 0 6px;padding:10px 12px;background:var(--gris);border-radius:14px}
+.com{font-size:14px;margin:0 0 8px;overflow-wrap:anywhere}.com b{margin-right:6px}.com .lnk{font-size:12px;min-height:0;padding:0 0 0 8px}
+.cin{display:flex;gap:8px}.cin input{flex:1;font:16px Inter,sans-serif;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.cin button{background:none;border:0;color:var(--vio2);font:700 15px Inter,sans-serif;cursor:pointer}
+.stats{display:flex;gap:22px;justify-content:center;margin:6px 0}.stats b{display:block;font:800 22px Archivo,sans-serif;text-align:center}.stats span{font-size:13px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="row"><b>Guía de color</b><span class="hbtns"><button id="glosBtn" type="button">¿Qué significa?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
+<header><div class="row"><b>kapa<i>.</i></b><span class="hbtns"><button id="cuentaBtn" type="button">Comunidad</button><button id="temaBtn" type="button" aria-label="Modo día o noche"></button><button id="glosBtn" type="button" aria-label="¿Qué significa?">?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
 <main id="app"><h1>Cargando…</h1></main>
 <div id="glos" class="hide"><div class="sheet"><h2>¿Qué significa cada palabra?</h2><dl>
 <dt>Deco</dt><dd>Decoloración. Mezcla de polvo decolorante y agua oxigenada que le saca el color al pelo.</dd>
@@ -105,12 +166,16 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:10px 16px 0}
 <dt>Matizador</dt><dd>Producto que neutraliza el amarillo que queda después de la deco.</dd>
 <dt>Cierre técnico</dt><dd>Tratamiento final que cierra la cutícula, protege el pelo y hace durar el color.</dd>
 </dl><button class="btn pri" id="glosOk" type="button" style="width:100%;margin-top:16px">Entendido</button></div></div>
+<nav id="tabs" class="hide"><button type="button" data-t="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button><button type="button" data-t="guia"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg>Guía</button><button type="button" data-t="publicar" class="tpub"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Publicar</button><button type="button" data-t="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button></nav>
 <nav id="nav"><div class="row"><button class="btn sec" id="back" type="button">Atrás</button><button class="btn pri" id="next" type="button">Siguiente</button></div></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
+let user=null,listo=false,est=null;
+const SB_URL="https://bziyezvrbkaypwwklhfw.supabase.co",SB_KEY="sb_publishable_BdAIJJ_uBotSXdrlvop6rQ_RN8Y9KYd";
 const S={tipo:null,i:0,agua:null,polvo:20,checks:{},foto:null,t0:null,tAcc:0,vuelta:1};
 try{Object.assign(S,JSON.parse(localStorage.getItem('guiaColor')||'{}'));}catch(e){}
-const save=()=>{try{const c={...S};delete c.foto;localStorage.setItem('guiaColor',JSON.stringify(c))}catch(e){}};
+const save=()=>{try{const c={...S};delete c.foto;delete c.fotoFin;localStorage.setItem('guiaColor',JSON.stringify(c))}catch(e){}};
 const app=document.getElementById('app');
 
 const lista=(id,items)=>'<ul>'+items.map((t,k)=>`<li data-c="${id}-${k}" class="${S.checks[id+'-'+k]?'on':''}">${t}</li>`).join('')+'</ul><p class="small">Tocá cada ítem para tildarlo.</p>';
@@ -124,7 +189,7 @@ const etapas=[['#3a2418','Oscuro'],['#a33a1e','Rojo'],['#d9661e','Naranja'],['#e
 const barra=()=>'<div class="stages">'+etapas.map((e,k)=>`<div style="background:${e[0]}" class="${k==4?'goal':''}"></div>`).join('')+'</div><div class="slabel">'+etapas.map(e=>`<span>${e[1]}</span>`).join('')+'</div>';
 
 const P={
- antes:()=>`<p class="kick">Antes de empezar</p><h1>Chequeá que se pueda hacer</h1><div class="card">${lista('an',['Hacé una prueba de sensibilidad 48 horas antes, en una zona chica de la piel.','Mirá el cuero cabelludo: si hay heridas, granitos abiertos o irritación, no decolores.','Trabajá en un lugar ventilado.','Leé las indicaciones de la marca de tu polvo y tu agua oxigenada.'])}</div><div class="warn">Si al cliente le arde fuerte o le pica durante la deco, <b>retirá el producto enseguida con mucha agua</b>.</div>`,
+ antes:()=>`<p class="kick">Antes de empezar</p><h1>Chequeá que se pueda hacer</h1><div class="card">${lista('an',['Preguntale al cliente si se tiñó de negro en los últimos 8 meses. <b>Si dice que sí, no hagas el trabajo</b>: el pelo va a quedar naranja y nunca va a llegar al blanco.','Mirá el cuero cabelludo: si hay heridas, granitos abiertos o irritación, no decolores.','Trabajá en un lugar ventilado.'])}</div><div class="warn">Si al cliente le arde fuerte o le pica durante la deco, <b>retirá el producto enseguida con mucha agua</b>.</div>`,
  prepM:()=>`<p class="kick">Preparación</p><h1>Prepará al cliente y las mechas</h1><div class="card">${lista('pm',['Capa y toalla al cliente.','Ponete los guantes.','Colocá el gorro bien ajustado.','Sacá las mechas con la aguja: parejas y con la misma separación.'])}</div>`,
  prepG:()=>`<p class="kick">Preparación</p><h1>Prepará al cliente y la cabeza</h1><div class="card">${lista('pg',['Capa y toalla al cliente.','Ponete los guantes.','Colocá aceite para evitar irritaciones.','Ensuciá el cuero cabelludo con talco.','Dividí la cabeza en secciones.'])}</div>`,
  agua:()=>`<p class="kick">Elegí el agua oxigenada</p><h1>¿Cómo es el pelo del cliente?</h1><div class="waters">${aguas.map(a=>`<button class="water" type="button" data-agua="${a[0]}" aria-pressed="${S.agua==a[0]}"><b>${a[0]} vol</b><span class="tag">${a[1]}</span><p style="margin:6px 0 0">${a[2]}</p></button>`).join('')}</div>`,
@@ -134,28 +199,44 @@ const P={
  <div class="card"><h2>Textura</h2><p>Tiene que quedar como un yogur: ni líquida ni dura.</p></div>`},
  aplic:()=>`<p class="kick">Aplicación</p><h1>Aplicá rápido y parejo</h1><div class="card">${lista('ap',['Trabajá rápido, sin dejar la mezcla esperando.','Aplicá parejo, sin zonas con menos producto.','Usá buena cantidad: que el pelo quede bien cubierto.','Cuando terminás, arrancá el cronómetro del paso siguiente.'])}</div>`,
  espera:()=>`<p class="kick">Hora de espera</p><h1>Mientras actúa, aprendé por qué</h1>
- <div class="card"><div class="timer" id="clock">00:00</div><div class="tbtns"><button class="btn pri" id="tgo" type="button">${S.t0?'Pausar':'Arrancar'}</button><button class="btn sec" id="tzero" type="button">A cero</button></div><p class="small" style="text-align:center;margin:10px 0 0">El tiempo de exposición lo marca la marca de tu polvo. Controlá el color seguido.</p></div>
+ ${reloj('primera')}
  <div class="card">
  <details open><summary>¿Qué hace la deco?</summary><p>La cutícula es el <b>caparazón del pelo</b>, con escamas como las de un pez. El agua oxigenada abre esas escamas y el polvo entra y "se come" la melanina, que es el color natural. Por eso el pelo se va aclarando.</p></details>
  <details><summary>¿Por qué se pone naranja y amarillo?</summary><p>El pelo no pasa de oscuro a blanco de una. Va bajando por etapas:</p>${barra()}<p style="margin-top:10px">Para blanco, gris o platinado hay que llegar al <b>amarillo pálido</b>, como la cáscara de banana por dentro.</p></details>
  <details><summary>¿Qué agua usé y por qué?</summary>${aguas.map(a=>`<p><b>${a[0]} vol:</b> ${a[1].toLowerCase()}. ${a[2]}</p>`).join('')}</details>
  <details><summary>¿Qué es el cierre técnico?</summary><p>La deco deja el pelo abierto y castigado. El cierre vuelve a cerrar las escamas del caparazón, protege el pelo y hace que el color dure más.</p></details>
  </div>`,
- control:()=>`<p class="kick">Control${S.vuelta>1?' · después de la segunda deco':''}</p><h1>¿Llegó al amarillo pálido?</h1>
- <div class="card"><p>Revisá varias mechas con buena luz. Si querés, sacale una foto y comparala con la referencia.</p>
+ control:()=>`<p class="kick">Control${S.vuelta>1?' · después de la segunda deco':''}</p><h1>¿Llegó a mantequita?</h1>
+ <div class="card"><p>Revisá varias mechas con buena luz. Si todavía está <b>naranja o amarillo muy vivo</b>, hace falta una segunda decoloración. Si ya está en <b>mantequita</b> (amarillo pálido), pasás a retirar y matizar. Si querés, sacale una foto y comparala con la referencia.</p>
  <div class="cmp"><div class="ref"><span>Referencia</span></div><div class="${S.foto?'':'empty'}">${S.foto?`<img src="${S.foto}" alt="Foto del pelo">`:''}<span>Tu foto</span></div></div>
  <label class="file">Sacar o subir foto<input type="file" id="foto" accept="image/*" capture="environment"></label>
- <p class="small" style="margin-top:8px">La foto queda solo en tu celular, no se manda a ningún lado.</p></div>
+ <p class="small" style="margin-top:8px">La foto queda en tu celular, salvo que la publiques.</p>${guardar('foto')}</div>
  <div class="card">${barra()}</div>
- <div class="ask"><button class="btn yes" type="button" data-go="retiro">Sí, llegó</button><button class="btn no" type="button" data-go="segunda">No, todavía</button></div>`,
+ <div class="ask"><button class="btn yes" type="button" data-go="retiro">Está en mantequita</button><button class="btn no" type="button" data-go="segunda">Sigue naranja o amarillo vivo</button></div>`,
  segunda:()=>`<p class="kick">Segunda deco</p><h1>Hacé una segunda aplicación</h1>
- <div class="card">${lista('sd'+S.vuelta,['Retirá el producto.','Prepará mezcla nueva (no reutilices la anterior).','Volvé a aplicar rápido y parejo.','Esperá y volvé a controlar.'])}</div>
+ <div class="card">${lista('sd'+S.vuelta,['Retirá el producto.','Prepará mezcla nueva, igual que la primera'+(S.agua?' (agua de '+S.agua+' vol)':'')+'. No reutilices la anterior.','Volvé a aplicar rápido y parejo.','Arrancá el cronómetro: son 45 minutos más.'])}</div>
+ <div class="card"><h2>${S.agua=='20'?'Con agua de 20 podés relajarte en la espera':S.agua=='30'?'Con agua de 30, chequeá cada 20 minutos':S.agua=='40'?'Con agua de 40, chequeá cada 10 minutos':'Chequeá seguido'}</h2>
+ <p><b>¿Qué chequeamos?</b></p><p><b>El tono:</b> mirá una mecha de prueba.</p><p><b>La elasticidad:</b> si ya está en mantequita, tirá de un mechón y fijate que todavía esté firme y no se rompa.</p>
+ <div class="warn" style="margin:12px 0 0"><b>Si el mechón se estira de más y ya está clarito:</b> listo con el color. Retirá la deco y seguí igual, pero sin tintura: matizás solo con shampoo, hidratás y hacés el cierre técnico con crema ácida.<button class="btn no" type="button" data-estira="1" style="width:100%;margin-top:10px">Se estira de más: retirar</button></div>
+ <div class="warn" style="margin:10px 0 0"><b>No te pases de los 45 minutos.</b> Pasado ese tiempo es cuando el pelo pierde elasticidad; dentro de los 45 es raro que pase. Si todavía está naranja, podés seguir decolorando tranquilo.<br><b>Si el mechón se corta al tirar, retirá el producto enseguida.</b></div></div>
+ ${reloj('segunda')}
  <div class="card"><h2>Mientras tanto: ¿cómo leo una tintura?</h2><div class="tint"><span>10</span><span>.</span><span>1</span></div><div><p><b>Antes del punto:</b> qué tan clara es. Es igual al tono base, del 1 al 10.</p><p><b>Después del punto:</b> el reflejo. El 1 es ceniza.</p></div><p>Un <b>10.1</b> es un rubio muy claro ceniza: el que usamos para blanco y gris.</p></div>`,
  retiro:()=>`<p class="kick">Retiro</p><h1>Retirá bien el producto</h1><div class="card">${lista('re',['Enjuagá con abundante agua tibia hasta sacar todo.','Lavá con shampoo neutro.','No frotes fuerte.'])}</div>`,
- matiz:()=>`<p class="kick">Matiz y cierre técnico</p><h1>Sacá el amarillo y cerrá el pelo</h1><div class="card">${lista('ma',['Aplicá el matizador para lograr blanco, gris o platinado.','Respetá el tiempo que indica la marca.','Terminá con el cierre técnico.'+(S.agua=='40'?' <span class="tag">Usaste 40 vol: hacelo más completo</span>':'')])}</div>`,
+ matiz:()=>S.estirado?`<p class="kick">Matiz y cierre técnico</p><h1>Cuidá el pelo: sin tintura</h1><div class="card">${lista('mx',['Matizá solo con shampoo matizador.','Hidratá el pelo.','Hacé el cierre técnico con crema ácida.'])}</div>`:`<p class="kick">Matiz y cierre técnico</p><h1>Sacá el amarillo y cerrá el pelo</h1><div class="card">${lista('ma',['Aplicá el matizador para lograr blanco, gris o platinado.','Respetá el tiempo que indica la marca.','Terminá con el cierre técnico.'+(S.agua=='40'?' <span class="tag">Usaste 40 vol: hacelo más completo</span>':'')])}</div>`,
  detalles:()=>`<p class="kick">Último paso</p><h1>Corregí los detalles</h1><div class="card">${lista('de',['Revisá toda la cabeza con buena luz.','Retocá las zonas que quedaron más amarillas.','Retocá las zonas desparejas.'])}</div>`,
- fin:()=>`<div class="hero"><div><h1>¡Listo!</h1><p>Terminaste el ${S.tipo=='mechas'?'trabajo de mechas':'global'}. Sacale una buena foto al resultado.</p></div><div class="strand"></div></div><button class="btn pri" style="width:100%" id="otro" type="button">Empezar otro color</button>`
+ fin:()=>`<div class="hero"><div><h1>¡Listo!</h1><p>Terminaste el ${S.tipo=='mechas'?'trabajo de mechas':'global'}. Sacale una buena foto al resultado.</p></div>${marca()}</div><div class="card"><h2>Guardá el resultado</h2><div class="cmp"><div class="${S.fotoFin?'':'empty'}">${S.fotoFin?`<img src="${S.fotoFin}" alt="Foto del resultado">`:''}<span>Resultado</span></div><div class="${S.foto?'':'empty'}">${S.foto?`<img src="${S.foto}" alt="Foto del control">`:''}<span>Control</span></div></div><label class="file">Sacar o subir foto<input type="file" id="fotoFin" accept="image/*" capture="environment"></label>${guardar('fotoFin')}</div>
+ <button class="btn pri" style="width:100%" id="otro" type="button">Empezar otro color</button>`
 };
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const guardar=k=>`<div class="save"><label for="autor">Tu nombre o el de tu barbería</label><input type="text" id="autor" maxlength="60" value="${esc(nombre())}"><label for="nota">Nota (opcional)</label><input type="text" id="nota" maxlength="200" placeholder="Ej.: cliente tono 4, agua 30, dos decos"><p class="small" style="margin:0 0 10px">La foto la va a ver toda la comunidad. Si se le ve la cara al cliente, pedile permiso antes de publicarla.</p><button class="btn pri" type="button" data-save="${k}" style="width:100%">Publicar en la comunidad</button><p class="msg" id="smsg"></p></div>`;
+const CHK={'30':20,'40':10};
+const reloj=f=>`<div class="card"><div class="timer" id="clock">45:00</div><div class="tbtns"><button class="btn pri" id="tgo" type="button">${S.t0?'Pausar':'Arrancar'}</button><button class="btn sec" id="tzero" type="button">Volver a 45</button></div><p class="small" style="text-align:center;margin:10px 0 0">Cuenta 45 minutos para abajo y suena una alarma al llegar a 0.${f=='segunda'&&CHK[S.agua]?` Cada ${CHK[S.agua]} minutos suena un aviso para chequear.`:''} Dejá la guía abierta y el volumen alto.</p>
+ <div id="tchk" class="warn hide" style="margin:14px 0 0"><b>Hora de chequear.</b> Mirá el tono en una mecha de prueba y, si ya está en mantequita, tirá de un mechón para ver que siga firme.</div>
+ <div id="tfin" class="warn hide" style="margin:14px 0 0"><button class="btn no hide" type="button" id="apagar" style="width:100%;margin-bottom:10px">Apagar alarma</button>${f=='primera'
+ ?`<b>Acá terminó la primera decoloración.</b> Chequeá en qué tono está:<br>• Si todavía está <b>naranja o amarillo muy vivo</b>: hacé una segunda decoloración.<br>• Si ya está en <b>mantequita</b>: listo, pasamos a retirar y matizar.<div class="ask" style="margin-top:10px"><button class="btn yes" type="button" data-go="retiro">Está en mantequita</button><button class="btn no" type="button" data-go="segunda">Segunda deco</button></div>`
+ :`<b>Terminó la segunda decoloración.</b> Chequeá el tono y la elasticidad en el control.<button class="btn pri" type="button" data-go="control" style="width:100%;margin-top:10px">Ir al control</button>`}</div></div>`;
+const MARCA='Kapa';
+const marca=()=>'<div class="marca" aria-label="'+MARCA+'">'+MARCA.toLowerCase()+'<i>.</i></div>';
 const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
 const pasos=()=>S.tipo=='mechas'
  ?['antes','prepM','agua','mezcla','aplic','espera','control','retiro','matiz','detalles','fin']
@@ -163,15 +244,49 @@ const pasos=()=>S.tipo=='mechas'
 let ruta=[];
 
 function inicio(){
- app.innerHTML=`<div class="hero"><div><h1>¿Estás por hacer un color?</h1><p>Te guío paso a paso, de la preparación al cierre técnico.</p></div><div class="strand"></div></div>
+ app.innerHTML=`<div class="hero"><div><h1>¿Estás por hacer un color?</h1><p>Te guío paso a paso, de la preparación al cierre técnico.</p></div>${marca()}</div>
  <h2 style="margin-bottom:12px">¿Qué vas a hacer?</h2>
  <div class="big"><button class="pick" type="button" data-tipo="mechas"><b>Mechas</b>Con gorro y aguja</button><button class="pick" type="button" data-tipo="global"><b>Global</b>Toda la cabeza: blanco, gris o platinado</button></div>
- <footer>Guía orientativa. Siempre seguí las indicaciones del fabricante de tus productos.<br>¿No entendés una palabra? Tocá "¿Qué significa?" arriba.</footer>`;
+ <footer style="padding-bottom:8px">Guía orientativa. Siempre seguí las indicaciones del fabricante de tus productos.<br>¿No entendés una palabra? Tocá el "?" de arriba.</footer>
+ ${sb&&user?`<section id="comunidad"><h2 class="ctit">¿Querés participar en la comunidad?</h2><p class="small" style="margin:-4px 0 12px">Mirá los trabajos de otros barberos, compartí los tuyos y dejá consejos.</p>${comHTML()}</section>`:''}`;
+ if(sb&&user)initFeed();
  document.getElementById('nav').classList.add('hide');
  document.getElementById('prog').style.width='0';
 }
 function cur(){return S.paso||pasos()[0]}
+const REGLAS=['Publicá solo trabajos, consejos y tips de barbería y color.','Nada de insultos, burlas ni peleas.','Nada de desnudos ni fotos fuera de lugar.','Si se le ve la cara al cliente, pedile permiso antes de publicar.','La primera foto que subas la revisa un administrador antes de que se vea.','Si una publicación recibe 3 denuncias, se oculta hasta que la revisen. Quien no cumpla las reglas puede ser bloqueado.'];
+const REGLAS_HTML='<ul class="reglas">'+REGLAS.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
+function reglasPant(m){
+ app.innerHTML=`<div class="hero"><div><h1>Reglas de la comunidad</h1><p>Para seguir, leé y aceptá las reglas.</p></div>${marca()}</div>
+ <div class="card">${REGLAS_HTML}<button class="btn pri" type="button" id="aceptoReglas" style="width:100%;margin-top:8px">Acepto las reglas</button><p class="msg">${esc(m||'')}</p><p class="small" style="text-align:center"><button class="lnk" type="button" id="salir">Salir de la cuenta</button></p></div>`;
+ document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
+}
+function gate(m){
+ app.innerHTML=`<div class="hero"><div><h1>Kapa</h1><p>La guía de color y la comunidad de barberos. Entrá con tu cuenta para usar la guía y guardar tus trabajos.</p></div>${marca()}</div>
+ <div class="card acc"><label for="em">Email</label><input id="em" type="email" autocomplete="email">
+ <label for="pw">Contraseña (mínimo 6 letras o números)</label><input id="pw" type="password" autocomplete="current-password">
+ <label class="chk"><input type="checkbox" id="acepto"> Leí y acepto las <button class="lnk" type="button" id="verReglas">reglas de la comunidad</button> (solo para crear cuenta)</label>
+ <div id="reglasBox" class="hide">${REGLAS_HTML}</div>
+ <div class="row2"><button class="btn pri" type="button" data-a="in">Entrar</button><button class="btn sec" type="button" data-a="up">Crear cuenta</button></div>
+ <p class="msg" id="gmsg">${esc(m||'¿Es tu primera vez? Escribí tu email, inventá una contraseña y tocá Crear cuenta.')}</p></div>`;
+ document.getElementById('nav').classList.add('hide');
+ document.getElementById('prog').style.width='0';
+}
+function tabs(on){const t=document.getElementById('tabs');t.classList.toggle('hide',!on||!sb||!user);document.body.classList.toggle('contabs',on&&!!sb&&!!user);
+ t.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t=='inicio'&&(vista=='com'||(vista=='guia'&&!S.tipo)))||(b.dataset.t=='perfil'&&vista=='perfil'&&pid===(user&&user.id))))}
 function render(){
+ const cb=document.getElementById('cuentaBtn');
+ tabs(false);
+ if(sb&&!listo){app.innerHTML='<h1>Cargando…</h1>';document.getElementById('nav').classList.add('hide');return}
+ if(sb&&!user){cb.classList.add('hide');gate();return}
+ if(sb&&!est){cb.classList.add('hide');app.innerHTML='<h1>Cargando…</h1>';return}
+ if(sb&&!est.reglas){cb.classList.add('hide');reglasPant();return}
+ cb.classList.toggle('hide',!S.tipo||vista!='guia');document.getElementById('reset').classList.toggle('hide',!S.tipo||vista!='guia');document.querySelector('header .bar').classList.toggle('hide',!S.tipo||vista!='guia');
+ cb.textContent='Comunidad';
+ tabs(!(vista=='guia'&&S.tipo));
+ if(vista!='perfil')pid=null;
+ if(vista=='com'){feed();return}
+ if(vista=='perfil'){verPerfil();return}
  if(!S.tipo){inicio();return}
  document.getElementById('nav').classList.remove('hide');
  const p=cur(),L=pasos();
@@ -183,52 +298,335 @@ function render(){
  nx.disabled=p=='agua'&&!S.agua;
  nx.style.opacity=nx.disabled?.5:1;
  document.getElementById('nav').classList.toggle('hide',p=='fin');nx.classList.toggle('hide',p=='control');
- if(p=='espera')tick();
+ if(p=='espera'||p=='segunda'){chkN=Math.floor(ms()/((CHK[S.agua]||999)*60000));tick()}
  window.scrollTo(0,0);save();
 }
-function ir(p){(S.hist=S.hist||[]).push(cur());S.paso=p;render()}
+function ir(p){apagar();if(p=='control'&&cur()=='segunda')S.vuelta++;if(p=='segunda'){S.t0=null;S.tAcc=0;chkN=0}(S.hist=S.hist||[]).push(cur());S.paso=p;render()}
 function siguiente(){
  const p=cur(),L=pasos();
- if(p=='segunda'){S.vuelta++;ir('control');return}
+ if(p=='segunda'){ir('control');return}
  ir(L[L.indexOf(p)+1]);
 }
 function atras(){
  if(S.hist&&S.hist.length){S.paso=S.hist.pop();render()}else{S.tipo=null;S.paso=null;render()}
 }
 function reset(){
- Object.assign(S,{tipo:null,paso:null,hist:[],agua:null,checks:{},foto:null,t0:null,tAcc:0,vuelta:1});render();
+ Object.assign(S,{estirado:false,tipo:null,paso:null,hist:[],agua:null,checks:{},foto:null,fotoFin:null,t0:null,tAcc:0,vuelta:1});render();
 }
 function ms(){return S.tAcc+(S.t0?Date.now()-S.t0:0)}
 let tm;
+const DUR=45*60*1000;let chkN=0,avisado=false,actx=null,alarma=null,wl=null;
+function audioOn(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state=='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();g.gain.value=0.0001;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+0.05)}catch(e){}}
+function chime(){if(!actx)return;const t=actx.currentTime;[[660,0],[990,0.25]].forEach(([fq,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=fq;g.gain.setValueAtTime(0.3,t+d);g.gain.exponentialRampToValueAtTime(0.001,t+d+0.6);o.connect(g);g.connect(actx.destination);o.start(t+d);o.stop(t+d+0.6)});try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}
+function bip(){if(!actx)return;const t=actx.currentTime;[0,0.3,0.6].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=880;g.gain.setValueAtTime(0.25,t+d);g.gain.exponentialRampToValueAtTime(0.001,t+d+0.25);o.connect(g);g.connect(actx.destination);o.start(t+d);o.stop(t+d+0.25)})}
+function sonar(){apagar();bip();let n=0;alarma=setInterval(()=>{bip();if(++n>=60)apagar()},1500);const b=document.getElementById('apagar');if(b)b.classList.remove('hide');soltarPantalla()}
+function apagar(){if(alarma){clearInterval(alarma);alarma=null}const b=document.getElementById('apagar');if(b)b.classList.add('hide')}
+async function pantalla(){try{if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function soltarPantalla(){try{wl&&wl.release()}catch(e){}wl=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&S.t0)pantalla()});
 function tick(){
  const c=document.getElementById('clock');if(!c)return;
- const s=Math.floor(ms()/1000);c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ const rem=Math.max(0,DUR-ms()),s=Math.ceil(rem/1000);
+ c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ const f=document.getElementById('tfin');
+ if(rem<=0){if(f)f.classList.remove('hide');if(S.t0){S.tAcc=DUR;S.t0=null;save();const b=document.getElementById('tgo');if(b)b.textContent='Arrancar'}
+  if(!avisado){avisado=true;sonar();try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}}}
+ else{avisado=false;if(f)f.classList.add('hide');const iv=cur()=='segunda'&&CHK[S.agua];if(iv){const n=Math.floor(ms()/(iv*60000));if(n>chkN){chkN=n;if(S.t0&&n>0){chime();const h=document.getElementById('tchk');if(h){h.classList.remove('hide');setTimeout(()=>h.classList.add('hide'),60000)}}}}}
 }
 setInterval(tick,1000);
 
 app.addEventListener('click',e=>{
- const t=e.target.closest('[data-tipo],[data-agua],[data-go],li[data-c],#tgo,#tzero,#otro');if(!t)return;
+ const t=e.target.closest('[data-estira],[data-tipo],[data-agua],[data-go],li[data-c],#tgo,#tzero,#apagar,#otro,[data-save]');if(!t)return;
+ if(t.dataset.save){subir(t.dataset.save);return}
+ if(t.dataset.estira){S.estirado=true;ir('retiro');return}
  if(t.dataset.tipo){reset();S.tipo=t.dataset.tipo;S.paso=pasos()[0];render()}
  else if(t.dataset.agua){S.agua=t.dataset.agua;render()}
  else if(t.dataset.go){ir(t.dataset.go)}
  else if(t.dataset.c){S.checks[t.dataset.c]=!S.checks[t.dataset.c];t.classList.toggle('on');save()}
- else if(t.id=='tgo'){if(S.t0){S.tAcc+=Date.now()-S.t0;S.t0=null}else S.t0=Date.now();t.textContent=S.t0?'Pausar':'Arrancar';save();tick()}
- else if(t.id=='tzero'){S.t0=null;S.tAcc=0;save();render()}
+ else if(t.id=='tgo'){audioOn();if(S.t0){S.tAcc+=Date.now()-S.t0;S.t0=null;soltarPantalla()}else{if(S.tAcc>=DUR)S.tAcc=0;S.t0=Date.now();pantalla()}t.textContent=S.t0?'Pausar':'Arrancar';save();tick()}
+ else if(t.id=='tzero'){apagar();soltarPantalla();S.t0=null;S.tAcc=0;save();render()}
+ else if(t.id=='apagar'){apagar()}
  else if(t.id=='otro'){reset()}
 });
 app.addEventListener('input',e=>{
  if(e.target.id=='polvo'){S.polvo=parseFloat(e.target.value)||0;document.getElementById('aguaG').textContent=fmt(S.polvo*(S.tipo=='mechas'?1:1.5));save()}
 });
 app.addEventListener('change',e=>{
- if(e.target.id=='foto'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{S.foto=r.result;render()};r.readAsDataURL(e.target.files[0])}
+ if((e.target.id=='foto'||e.target.id=='fotoFin')&&e.target.files[0]){const id=e.target.id;achicar(e.target.files[0]).then(u=>{S[id]=u;render()})}
 });
 document.getElementById('next').addEventListener('click',siguiente);
 document.getElementById('back').addEventListener('click',atras);
 document.getElementById('reset').addEventListener('click',reset);
 const G=document.getElementById('glos');
 document.getElementById('glosBtn').addEventListener('click',()=>G.classList.remove('hide'));
+(function(){
+ const B=document.getElementById('temaBtn'),H=document.documentElement;
+ const SOL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+ const LUNA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+ function oscuro(){const t=H.getAttribute('data-theme');if(t)return t=='dark';return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
+ function pintar(){const o=oscuro();B.innerHTML=o?SOL:LUNA;B.setAttribute('aria-label',o?'Pasar a modo día':'Pasar a modo noche');const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',o?'#0F0F12':'#FFFFFF')}
+ let g=null;try{g=localStorage.getItem('kapaTema')}catch(e){}
+ if(g=='dark'||g=='light')H.setAttribute('data-theme',g);
+ pintar();
+ B.addEventListener('click',()=>{const n=oscuro()?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('kapaTema',n)}catch(e){}pintar()});
+})();
+
 document.getElementById('glosOk').addEventListener('click',()=>G.classList.add('hide'));
 G.addEventListener('click',e=>{if(e.target===G)G.classList.add('hide')});
+
+// ---- Cuentas y Mis trabajos (Supabase) ----
+const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
+const SOLO_ADMIN_TEXTO=false; // true: solo los administradores pueden publicar textos sin foto
+let pid=null,editando=false,PF={},AV={},afoto=null,vistaPrev='guia';
+let vista='guia',filtro='todo',esAdmin=false,off=0,fin=false,cargando=false,cfoto=null,cvid=null,obs=null;
+const esVid=p=>/\.(mp4|mov|webm)$/i.test(p||'');
+const VMAX=15.9,VMB=25;
+const media=(u,p,alt)=>esVid(p)?`<video class="pimg" src="${esc(u)}" controls playsinline muted preload="metadata"></video>`:`<img class="pimg" src="${esc(u)}" alt="${alt||''}" loading="lazy">`;
+const nombre=()=>(user&&user.user_metadata&&user.user_metadata.nombre)||'';
+function achicar(f){return new Promise(ok=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1280,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.75))};im.onerror=()=>ok(r.result);im.src=r.result};r.readAsDataURL(f)})}
+function aBlob(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}
+const hace=d=>{const m=Math.floor((Date.now()-new Date(d))/60000);if(m<1)return 'recién';if(m<60)return 'hace '+m+' min';const h=Math.floor(m/60);if(h<24)return 'hace '+h+' h';const dd=Math.floor(h/24);if(dd<7)return 'hace '+dd+' d';return new Date(d).toLocaleDateString('es-AR')};
+const ini=t=>esc((t||'?').trim().charAt(0).toUpperCase()||'?');
+const comHTML=()=>{const yo=nombre();return `${est&&est.bloq?'<div class="warn">Tu cuenta está bloqueada por no cumplir las reglas. Podés mirar, pero no publicar.</div>':''}<div class="card comp${est&&est.bloq?' hide':''}"><button class="avb" type="button" data-perfil="${esc(user.id)}" aria-label="Mi perfil">${avatar(user.id,yo||user.email)}</button><div>
+ ${yo?'':'<input type="text" id="autor" maxlength="60" placeholder="Tu nombre o el de tu barbería">'}
+ <textarea id="ctx" maxlength="600" rows="2" placeholder="Compartí un trabajo, un consejo o un tip…"></textarea>
+ <div class="cprev ${cfoto?'':'hide'}" id="cprev">${cfoto?`<img src="${cfoto}" alt="Foto a publicar"><button type="button" id="cquitar">Quitar foto</button>`:''}</div>
+ <div class="cbar"><label class="btn sec cfile">Foto o video<input type="file" id="cfoto" accept="image/*,video/*"></label><button class="btn pri" type="button" id="cpub">Publicar</button></div>
+ <p class="small" style="margin:8px 0 0">Lo que publicás lo ve toda la comunidad. Si se le ve la cara al cliente, pedile permiso. <button class="lnk" type="button" id="verReglas2">Ver reglas</button></p><div id="reglasBox2" class="hide">${REGLAS_HTML}</div><p class="msg" id="cmsg"></p></div></div>
+ <div class="chips">${[['todo','Todo'],['trab','Trabajos'],['tips','Consejos'],['mios','Míos']].concat(esAdmin?[['rev','Revisar']]:[]).map(f=>`<button type="button" class="chip ${filtro==f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
+ <div id="feed"></div><p class="small" id="mas" style="text-align:center;padding:16px 0">Cargando…</p>
+ <p class="small" style="text-align:center"><button class="lnk" type="button" data-perfil="${esc(user.id)}">Mi perfil</button> · <button class="lnk" type="button" id="salir">Salir de la cuenta</button></p>`};
+function initFeed(){
+ off=0;fin=false;cargando=false;cargar();
+ if(obs)obs.disconnect();
+ if('IntersectionObserver' in window){obs=new IntersectionObserver(es=>{if(es[0].isIntersecting)cargar()},{rootMargin:'400px'});obs.observe(document.getElementById('mas'))}
+}
+async function perfilesDe(ids){
+ const f=[...new Set(ids)].filter(i=>i&&!(i in PF));if(!f.length)return;
+ f.forEach(i=>PF[i]=null);
+ const r=await sb.from('perfiles').select('*').in('user_id',f);
+ (r.data||[]).forEach(p=>PF[p.user_id]=p);
+ const fp=(r.data||[]).map(p=>p.foto).filter(Boolean);
+ if(fp.length){const u=await sb.storage.from('trabajos').createSignedUrls(fp,3600);(u.data||[]).forEach(x=>AV[x.path]=x.signedUrl)}
+}
+const nom=(uid,fb)=>(PF[uid]&&PF[uid].nombre)||fb||'Anónimo';
+const avatar=(uid,fb,big)=>{const p=PF[uid],u=p&&p.foto&&AV[p.foto];return u?`<img class="av${big?' big':''}" src="${esc(u)}" alt="">`:`<span class="av${big?' big':''}">${ini(nom(uid,fb))}</span>`};
+const igH=t=>String(t||'').trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/[^A-Za-z0-9._]/g,'').slice(0,30);
+async function verPerfil(){
+ document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
+ app.innerHTML='<p class="small">Cargando perfil…</p>';
+ delete PF[pid];await perfilesDe([pid]);
+ const p=PF[pid]||{},mio=pid===user.id,ig=igH(p.instagram);
+ if(mio&&editando){
+  app.innerHTML=`<div class="fhead"><h1>Editar perfil</h1><button class="btn sec" type="button" id="pcancel" style="min-height:40px;padding:0 14px">Cancelar</button></div>
+  <div class="card acc"><div style="display:flex;gap:14px;align-items:center;margin-bottom:14px"><span id="pavp">${afoto?`<img class="av big" src="${afoto}" alt="">`:avatar(pid,nombre(),1)}</span><label class="btn sec cfile">Cambiar foto<input type="file" id="pfoto" accept="image/*"></label></div>
+  <label for="pn">Nombre</label><input id="pn" type="text" maxlength="60" value="${esc(p.nombre||nombre())}">
+  <label for="pb">Barbería</label><input id="pb" type="text" maxlength="60" value="${esc(p.barberia||'')}">
+  <label for="pc">Ciudad</label><input id="pc" type="text" maxlength="60" value="${esc(p.ciudad||'')}">
+  <label for="pd">Sobre vos (opcional)</label><textarea id="pd" maxlength="200" rows="3">${esc(p.bio||'')}</textarea>
+  <label for="pi">Instagram (opcional)</label><input id="pi" type="text" maxlength="60" placeholder="@tuusuario" value="${esc(p.instagram||'')}">
+  <button class="btn pri" type="button" id="pguardar" style="width:100%">Guardar perfil</button><p class="msg" id="pmsg"></p></div>`;return}
+ app.innerHTML=`<div class="fhead"><span></span><button class="btn sec" type="button" id="pvolver" style="min-height:40px;padding:0 14px">Volver</button></div>
+ <div class="prof">${avatar(pid,'',1)}<h1>${esc(nom(pid,''))}</h1>
+ ${p.barberia||p.ciudad?`<p class="small">${esc([p.barberia,p.ciudad].filter(Boolean).join(' · '))}</p>`:''}
+ ${p.bio?`<p>${esc(p.bio)}</p>`:''}
+ ${ig?`<p><a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">@${esc(ig)} en Instagram</a></p>`:''}
+ <div class="stats" id="pstats"></div>
+ ${mio&&p.foto_pendiente?'<p class="est">Tu foto nueva está esperando aprobación.</p>':''}${mio?`<button class="btn sec" type="button" id="peditar">Editar perfil</button>`:''}</div>
+ <h2 style="margin:18px 0 0">Publicaciones</h2><div id="feed"></div><p class="small" id="mas" style="text-align:center;padding:16px 0">Cargando…</p>`;
+ initFeed();
+ stats(pid);
+}
+async function stats(u){
+ const r=await sb.from('trabajos').select('id').eq('user_id',u).eq('estado','visible').limit(1000);const ids=(r.data||[]).map(x=>x.id);let lk=0;
+ if(ids.length){const l=await sb.from('likes').select('trabajo_id',{count:'exact',head:true}).in('trabajo_id',ids);lk=l.count||0}
+ const el=document.getElementById('pstats');if(el)el.innerHTML=`<div><b>${ids.length}</b><span>publicaciones</span></div><div><b>${lk}</b><span>me gusta</span></div>`;
+}
+async function guardarPerfil(){
+ const mg=document.getElementById('pmsg'),v=i=>(document.getElementById(i).value||'').trim();
+ const n=v('pn').slice(0,60);if(!n){mg.textContent='Poné tu nombre.';return}
+ mg.textContent='Guardando…';
+ const row={user_id:user.id,nombre:n,barberia:v('pb').slice(0,60),ciudad:v('pc').slice(0,60),bio:v('pd').slice(0,200),instagram:igH(v('pi')),updated_at:new Date().toISOString()};
+ if(afoto){const path=user.id+'/perfil-'+Date.now()+'.jpg';const up=await sb.storage.from('trabajos').upload(path,aBlob(afoto),{contentType:'image/jpeg'});if(up.error){mg.textContent='No se pudo subir la foto. (Detalle: '+up.error.message+')';return}row.foto=path}
+ else if(PF[user.id]&&PF[user.id].foto)row.foto=PF[user.id].foto;
+ const r=await sb.from('perfiles').upsert(row);
+ if(r.error){mg.textContent='No se pudo guardar. '+errTxt(r.error);return}
+ if(n!==nombre())sb.auth.updateUser({data:{nombre:n}});
+ afoto=null;editando=false;delete PF[user.id];verPerfil();
+}
+function abrirPerfil(id){if(vista!='perfil')vistaPrev=vista;pid=id;editando=false;afoto=null;vista='perfil';render();window.scrollTo(0,0)}
+function refreshFeed(){document.getElementById('feed').innerHTML='';const m=document.getElementById('mas');m.textContent='Cargando…';initFeed()}
+function feed(){
+ document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
+ app.innerHTML=`<div class="fhead"><h1>Comunidad</h1><button class="btn sec" type="button" id="volver" style="min-height:40px;padding:0 14px">Volver</button></div>`+comHTML();
+ initFeed();
+}
+async function cargar(){
+ if(cargando||fin||!document.getElementById('feed'))return;
+ if(filtro=='rev'&&!pid){revisar();return}
+ cargando=true;
+ const mas=document.getElementById('mas');
+ let q=sb.from('trabajos').select('*').order('created_at',{ascending:false}).range(off,off+9);
+ q=q.or('estado.eq.visible,user_id.eq.'+user.id);
+ if(pid)q=q.eq('user_id',pid);else{if(filtro=='trab')q=q.not('foto','is',null);if(filtro=='tips')q=q.is('foto',null);if(filtro=='mios')q=q.eq('user_id',user.id)}
+ const {data,error}=await q;cargando=false;
+ if(!document.getElementById('feed'))return;
+ if(error){mas.textContent='No se pudo cargar. (Detalle: '+error.message+')';return}
+ await perfilesDe(data.map(d=>d.user_id));
+ const ids=data.map(d=>d.id);let LK={},MY={},CM={};
+ if(ids.length){const [lk,cm]=await Promise.all([sb.from('likes').select('trabajo_id,user_id').in('trabajo_id',ids),sb.from('comentarios').select('trabajo_id').in('trabajo_id',ids)]);(lk.data||[]).forEach(x=>{LK[x.trabajo_id]=(LK[x.trabajo_id]||0)+1;if(x.user_id===user.id)MY[x.trabajo_id]=1});(cm.data||[]).forEach(x=>CM[x.trabajo_id]=(CM[x.trabajo_id]||0)+1)}
+ const paths=data.map(d=>d.foto).filter(Boolean);let urls={};
+ if(paths.length){const r=await sb.storage.from('trabajos').createSignedUrls(paths,3600);(r.data||[]).forEach(x=>urls[x.path]=x.signedUrl)}
+ document.getElementById('feed').insertAdjacentHTML('beforeend',data.map(d=>`<article class="post"><button class="avb" type="button" data-perfil="${esc(d.user_id)}" aria-label="Ver perfil">${avatar(d.user_id,d.autor)}</button><div>
+ <p class="ph"><button class="nm" type="button" data-perfil="${esc(d.user_id)}">${esc(nom(d.user_id,d.autor))}</button> <span>· ${esc(hace(d.created_at))}</span>${d.tipo?` <span class="tg">${d.tipo=='mechas'?'Mechas':'Global'}</span>`:''}</p>
+ ${d.estado=='pendiente'?'<p class="est">Esperando aprobación: solo la ves vos hasta que un administrador la revise.</p>':d.estado=='oculto'?'<p class="est">Oculta: recibió denuncias o la ocultó un administrador.</p>':''}
+ ${d.nota?`<p class="pt">${esc(d.nota)}</p>`:''}${urls[d.foto]?`<div class="pwrap" data-dbl="${esc(d.id)}">${media(urls[d.foto],d.foto,'Trabajo de '+esc(d.autor||''))}<svg class="burst" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.4 3.3 5 6.8 5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.5 0 5.6 3.4 4.3 6.7C19.5 16.4 12 21 12 21z"/></svg></div>`:''}
+ ${d.estado=='visible'?`<div class="acts"><button type="button" class="like ${MY[d.id]?'on':''}" data-like="${esc(d.id)}" aria-label="Me gusta"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.4 3.3 5 6.8 5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.5 0 5.6 3.4 4.3 6.7C19.5 16.4 12 21 12 21z"/></svg><span>${LK[d.id]||''}</span></button><button type="button" data-com="${esc(d.id)}" aria-label="Comentarios"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>${CM[d.id]||''}</span></button><button type="button" data-shr="${esc(d.id)}" data-n="${esc(nom(d.user_id,d.autor))}" aria-label="Compartir"><svg viewBox="0 0 24 24"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"/></svg></button></div><div class="coms hide" id="c-${esc(d.id)}"></div>`:''}
+ ${(d.user_id===user.id||esAdmin)?`<button class="lnk del" type="button" data-del="${esc(d.id)}" data-p="${esc(d.foto||'')}">Borrar</button>`:''}${d.user_id!==user.id?` <button class="lnk den" type="button" data-den="${esc(d.id)}">Denunciar</button>`:''}</div></article>`).join(''));
+ off+=data.length;
+ if(data.length<10){fin=true;mas.textContent=off?'No hay más publicaciones.':(pid?'Todavía no publicó nada.':filtro=='mios'?'Todavía no publicaste nada.':'Todavía no hay publicaciones. ¡Sé el primero!')}
+ else{mas.innerHTML='<button class="lnk" type="button" id="vermas">Ver más</button>'}
+}
+async function publicar(){
+ const mg=document.getElementById('cmsg'),tx=(document.getElementById('ctx').value||'').trim().slice(0,600);
+ const ai=document.getElementById('autor');let autor=nombre();
+ if(ai){autor=(ai.value||'').trim().slice(0,60);if(!autor){mg.textContent='Escribí tu nombre o el de tu barbería.';return}}
+ if(!tx&&!cfoto&&!cvid){mg.textContent='Escribí algo o agregá una foto o un video.';return}
+ if(!cfoto&&!cvid&&SOLO_ADMIN_TEXTO&&!esAdmin){mg.textContent='Los textos solos los publica el administrador. Agregá una foto.';return}
+ mg.textContent='Publicando…';
+ if(autor!==nombre())sb.auth.updateUser({data:{nombre:autor}});
+ let path=null;
+ if(cfoto){path=user.id+'/'+Date.now()+'.jpg';const up=await sb.storage.from('trabajos').upload(path,aBlob(cfoto),{contentType:'image/jpeg'});if(up.error){mg.textContent='No se pudo subir la foto. (Detalle: '+(up.error.message||up.error)+')';return}}
+ if(cvid){const ex=/quicktime/.test(cvid.type)?'mov':/webm/.test(cvid.type)?'webm':'mp4';path=user.id+'/'+Date.now()+'.'+ex;mg.textContent='Subiendo el video, esperá un momento…';const up=await sb.storage.from('trabajos').upload(path,cvid,{contentType:cvid.type||'video/mp4'});if(up.error){mg.textContent='No se pudo subir el video. (Detalle: '+(up.error.message||up.error)+')';return}}
+ const ins=await sb.from('trabajos').insert({autor,nota:tx,foto:path}).select('estado').single();
+ if(ins.error){if(path)sb.storage.from('trabajos').remove([path]);mg.textContent='No se pudo publicar. '+errTxt(ins.error);return}
+ cfoto=null;cvid=null;document.getElementById('ctx').value='';const pv=document.getElementById('cprev');pv.innerHTML='';pv.classList.add('hide');mg.textContent=ins.data&&ins.data.estado=='pendiente'?(/\.(mp4|mov|webm)$/i.test(path||'')?'Como es tu primer video, queda esperando que lo apruebe un administrador. Después vas a publicar directo.':'Como es tu primera foto, queda esperando que la apruebe un administrador. Después vas a publicar directo.'):'¡Publicado!';const ai2=document.getElementById('autor');if(ai2)ai2.remove();refreshFeed();
+}
+function irCom(){const c=document.getElementById('comunidad');if(c&&vista=='guia'&&!S.tipo){c.scrollIntoView({behavior:'smooth'});return}vista='com';render();window.scrollTo(0,0)}
+document.getElementById('cuentaBtn').addEventListener('click',()=>{if(vista=='com'){vista='guia';render()}else irCom()});
+app.addEventListener('click',async e=>{
+ const t=e.target;
+ if(t.closest('#irCom')){irCom();return}
+ if(!document.getElementById('feed'))return;
+ if(t.id=='volver'){vista='guia';render();return}
+ const pf=t.closest('[data-perfil]');if(pf){abrirPerfil(pf.dataset.perfil);return}
+ if(t.id=='pvolver'){vista=vistaPrev;pid=null;render();return}
+ if(t.id=='peditar'){editando=true;verPerfil();return}
+ if(t.id=='pcancel'){editando=false;afoto=null;verPerfil();return}
+ if(t.id=='pguardar'){guardarPerfil();return}
+ if(t.id=='salir'){vista='guia';await sb.auth.signOut();return}
+ if(t.id=='cpub'){publicar();return}
+ {const lb=t.closest('[data-like]');if(lb){toggleLike(lb.dataset.like);return}const cb2=t.closest('[data-com]');if(cb2){verComs(cb2.dataset.com);return}const sh=t.closest('[data-shr]');if(sh){compartir(sh.dataset.n);return}}
+ if(t.dataset.envc){enviarCom(t.dataset.envc);return}
+ if(t.dataset.denc){if(!t.dataset.ok){t.dataset.ok=1;t.textContent='¿Denunciar? Tocá otra vez';return}const r=await sb.from('denuncias_com').insert({comentario_id:t.dataset.denc});t.textContent=r.error?(String(r.error.code)=='23505'?'Ya lo denunciaste':'No se pudo'):'Denunciado';t.disabled=true;return}
+ if(t.dataset.modc){const [id,ok]=t.dataset.modc.split('|');const r=await sb.rpc('moderar_comentario',{p_id:id,p_mostrar:ok=='1'});t.closest('.post').innerHTML='<p class="small">'+(r.error?'Error: '+esc(r.error.message):ok=='1'?'Comentario visible.':'Comentario borrado.')+'</p>';return}
+ if(t.dataset.delc){await sb.from('comentarios').delete().eq('id',t.dataset.delc);const tid=t.dataset.t;const b=document.querySelector('[data-com="'+tid+'"] span');if(b)b.textContent=Math.max(0,(parseInt(b.textContent||'0')||0)-1)||'';const bx=document.getElementById('c-'+tid);bx.dataset.open='';verComs(tid);return}
+ if(t.id=='verReglas2'){document.getElementById('reglasBox2').classList.toggle('hide');return}
+ if(t.dataset.den){if(!t.dataset.ok){t.dataset.ok=1;t.textContent='¿Denunciar? Tocá otra vez';return}
+  const r=await sb.from('denuncias').insert({trabajo_id:t.dataset.den});t.textContent=r.error?(String(r.error.code)=='23505'?'Ya la denunciaste':'No se pudo denunciar'):'Denunciada. Gracias';t.disabled=true;return}
+ if(t.dataset.mod){const [id,ac,ph]=t.dataset.mod.split('|');const r=await sb.rpc('moderar_trabajo',{p_id:id,p_accion:ac});if(!r.error&&ac=='borrar'&&ph)await sb.storage.from('trabajos').remove([ph]);t.closest('.post').innerHTML='<p class="small">'+(r.error?'Error: '+esc(r.error.message):ac=='mostrar'?'Aprobada y visible.':'Borrada.')+'</p>';return}
+ if(t.dataset.pfm){const [uid,ok]=t.dataset.pfm.split('|');const r=await sb.rpc('moderar_foto_perfil',{p_uid:uid,p_aprobar:ok=='1'});delete PF[uid];t.closest('.post').innerHTML='<p class="small">'+(r.error?'Error: '+esc(r.error.message):ok=='1'?'Foto aprobada.':'Foto rechazada.')+'</p>';return}
+ if(t.dataset.blq){if(!t.dataset.ok){t.dataset.ok=1;t.textContent='¿Bloquear? Tocá otra vez';return}const r=await sb.rpc('bloquear_usuario',{p_uid:t.dataset.blq,p_bloquear:true});t.textContent=r.error?'Error':'Usuario bloqueado';t.disabled=true;return}
+ if(t.id=='vermas'){cargar();return}
+ if(t.id=='cquitar'){cfoto=null;cvid=null;document.getElementById('cprev').classList.add('hide');return}
+ if(t.dataset.f){filtro=t.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.f==filtro));refreshFeed();return}
+ const d=t.dataset.del;
+ if(d){if(!t.dataset.ok){t.dataset.ok=1;t.textContent='¿Seguro? Tocá otra vez';return}
+  const r=await sb.from('trabajos').delete().eq('id',d);if(!r.error&&t.dataset.p)await sb.storage.from('trabajos').remove([t.dataset.p]);t.closest('.post').remove()}
+});
+app.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id&&e.target.id.indexOf('ci-')==0){e.preventDefault();enviarCom(e.target.id.slice(3))}});
+app.addEventListener('change',e=>{if(e.target.id=='pfoto'&&e.target.files[0]){achicar(e.target.files[0]).then(u=>{afoto=u;document.getElementById('pavp').innerHTML=`<img class="av big" src="${u}" alt="">`})}
+ if(e.target.id=='cfoto'&&e.target.files[0]&&/^video/.test(e.target.files[0].type)){const f=e.target.files[0],pv=document.getElementById('cprev'),mg=document.getElementById('cmsg');e.target.value='';cfoto=null;cvid=null;pv.classList.add('hide');
+  if(f.size>VMB*1048576){mg.textContent='El video pesa mucho. Grabá uno más corto o en menor calidad (hasta '+VMB+' MB).';return}
+  const u=URL.createObjectURL(f),v=document.createElement('video');v.preload='metadata';v.muted=true;
+  v.onloadedmetadata=()=>{if(v.duration>VMAX){mg.textContent='El video dura más de 15 segundos. Recortalo en la galería del celu y volvé a subirlo.';URL.revokeObjectURL(u);return}cvid=f;mg.textContent='';pv.innerHTML=`<video src="${u}" controls playsinline muted></video><button type="button" id="cquitar">Quitar video</button>`;pv.classList.remove('hide')};
+  v.onerror=()=>{mg.textContent='No pude leer ese video. Probá con otro.'};v.src=u;return}
+ if(e.target.id=='cfoto'&&e.target.files[0]){cvid=null;achicar(e.target.files[0]).then(u=>{cfoto=u;const pv=document.getElementById('cprev');pv.innerHTML=`<img src="${u}" alt="Foto a publicar"><button type="button" id="cquitar">Quitar foto</button>`;pv.classList.remove('hide')})}});
+async function acceder(a,show){
+ const em=document.getElementById('em').value.trim(),pw=document.getElementById('pw').value;
+ if(!em||pw.length<6){show('Completá el email y una contraseña de 6 o más.');return}
+ if(a=='up'&&!document.getElementById('acepto').checked){show('Para crear la cuenta tenés que aceptar las reglas de la comunidad.');return}
+ const r=a=='in'?await sb.auth.signInWithPassword({email:em,password:pw}):await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.href.split('#')[0]}});
+ if(r.error){const t=(r.error.message||'').toLowerCase();show(a=='in'?'Email o contraseña incorrectos.':t.includes('registered')?'Ese email ya tiene cuenta: tocá Entrar.':t.includes('valid')?'Revisá que el email esté bien escrito.':'No se pudo crear la cuenta. Probá de nuevo en un rato.');return}
+ if(a=='up'&&!r.data.session){show('Te mandamos un email. Tocá el link que te llega para activar la cuenta y después entrá.');return}
+ if(a=='up'){await sb.rpc('aceptar_reglas');chkAdmin()}
+}
+app.addEventListener('click',async e=>{const t=e.target,a=t.dataset&&t.dataset.a;if(a=='in'||a=='up')acceder(a,gate);
+ if(t.id=='verReglas'){e.preventDefault();document.getElementById('reglasBox').classList.toggle('hide')}
+ if(t.id=='aceptoReglas'){const r=await sb.rpc('aceptar_reglas');if(r.error){reglasPant('No se pudo guardar. '+errTxt(r.error));return}chkAdmin()}
+ if(t.id=='salir'&&!document.getElementById('feed')){await sb.auth.signOut()}});
+
+async function toggleLike(id,forzar){
+ const b=document.querySelector('[data-like="'+id+'"]');if(!b)return;const on=b.classList.contains('on');if(forzar&&on)return;
+ const sp=b.querySelector('span');let n=parseInt(sp.textContent||'0')||0;
+ b.classList.toggle('on',!on);n+=on?-1:1;sp.textContent=n||'';
+ const r=on?await sb.from('likes').delete().eq('trabajo_id',id).eq('user_id',user.id):await sb.from('likes').insert({trabajo_id:id});
+ if(r.error&&String(r.error.code)!='23505'){b.classList.toggle('on',on);sp.textContent=(n+(on?1:-1))||''}
+}
+async function verComs(id){
+ const box=document.getElementById('c-'+id);if(!box)return;
+ if(!box.classList.contains('hide')&&box.dataset.open){box.classList.add('hide');box.dataset.open='';return}
+ box.classList.remove('hide');box.dataset.open=1;box.innerHTML='<p class="small">Cargando…</p>';
+ const r=await sb.from('comentarios').select('*').eq('trabajo_id',id).order('created_at',{ascending:true}).limit(100);
+ const L=r.data||[];
+ box.innerHTML=(r.error?'<p class="small">No se pudieron cargar los comentarios.</p>':'')+L.map(c=>`<p class="com"><b>${esc(c.autor||'Anónimo')}</b>${esc(c.texto)}${(c.user_id===user.id||esAdmin)?`<button class="lnk del" type="button" data-delc="${esc(c.id)}" data-t="${esc(id)}">Borrar</button>`:''}${c.user_id!==user.id?`<button class="lnk den" type="button" data-denc="${esc(c.id)}">Denunciar</button>`:''}</p>`).join('')
+ +(est&&est.bloq?'':`<div class="cin"><input type="text" maxlength="300" placeholder="Agregá un comentario…" id="ci-${esc(id)}" aria-label="Comentario"><button type="button" data-envc="${esc(id)}">Enviar</button></div>`)+'<p class="msg" style="margin:4px 0 0"></p>';
+}
+async function enviarCom(id){
+ const i=document.getElementById('ci-'+id),tx=(i.value||'').trim().slice(0,300),box=document.getElementById('c-'+id);if(!tx)return;
+ const r=await sb.from('comentarios').insert({trabajo_id:id,texto:tx,autor:nombre()||(user.email||'').split('@')[0]});
+ if(r.error){box.querySelector('.msg').textContent='No se pudo comentar. '+errTxt(r.error);return}
+ const b=document.querySelector('[data-com="'+id+'"] span');if(b)b.textContent=(parseInt(b.textContent||'0')||0)+1;
+ box.dataset.open='';verComs(id);
+}
+async function compartir(n){
+ const url=location.origin+location.pathname,text='Mirá este trabajo de '+n+' en Kapa, la comunidad de barberos.';
+ try{if(navigator.share){await navigator.share({title:'Kapa',text,url});return}}catch(e){if(e&&e.name=='AbortError')return}
+ location.href='https://wa.me/?text='+encodeURIComponent(text+' '+url);
+}
+let ultTap=0;
+app.addEventListener('dblclick',e=>{const w=e.target.closest('[data-dbl]');if(w){e.preventDefault();corazon(w)}});
+app.addEventListener('touchend',e=>{const w=e.target.closest('[data-dbl]');if(!w)return;const t=Date.now();if(t-ultTap<300){e.preventDefault();corazon(w);ultTap=0}else ultTap=t});
+function corazon(w){const b=w.querySelector('.burst');b.classList.remove('go');void b.offsetWidth;b.classList.add('go');toggleLike(w.dataset.dbl,true)}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
+ if(t=='inicio'){if(S.tipo){vista='com'}else vista='guia';render();window.scrollTo(0,0);const c=document.getElementById('comunidad');if(c&&!S.tipo)c.scrollIntoView();return}
+ if(t=='guia'){vista='guia';render();window.scrollTo(0,0);return}
+ if(t=='publicar'){if(S.tipo)vista='com';else vista='guia';render();const x=document.getElementById('ctx');if(x){x.scrollIntoView({block:'center'});x.focus()}return}
+ if(t=='perfil'){abrirPerfil(user.id)}});
+async function revisar(){
+ cargando=true;fin=true;const mas=document.getElementById('mas'),fd=document.getElementById('feed');
+ const [t,p,oc]=await Promise.all([sb.from('trabajos').select('*').neq('estado','visible').order('created_at',{ascending:false}).limit(50),sb.from('perfiles').select('*').not('foto_pendiente','is',null).limit(50),sb.from('comentarios').select('*').eq('oculto',true).limit(50)]);
+ cargando=false;if(t.error||p.error){mas.textContent='No se pudo cargar. '+errTxt(t.error||p.error);return}
+ const ids=t.data.map(d=>d.id);let cnt={};
+ if(ids.length){const dn=await sb.from('denuncias').select('trabajo_id').in('trabajo_id',ids);(dn.data||[]).forEach(x=>cnt[x.trabajo_id]=(cnt[x.trabajo_id]||0)+1)}
+ const paths=t.data.map(d=>d.foto).concat(p.data.map(x=>x.foto_pendiente)).filter(Boolean);let urls={};
+ if(paths.length){const r=await sb.storage.from('trabajos').createSignedUrls(paths,3600);(r.data||[]).forEach(x=>urls[x.path]=x.signedUrl)}
+ fd.innerHTML=p.data.map(x=>`<article class="post"><span class="av">${ini(x.nombre)}</span><div><p class="ph"><b>${esc(x.nombre||'Sin nombre')}</b> <span>· foto de perfil nueva</span></p>${urls[x.foto_pendiente]?`<img class="pimg" style="max-width:220px" src="${esc(urls[x.foto_pendiente])}" alt="">`:''}<div class="mods"><button class="btn yes" type="button" data-pfm="${esc(x.user_id)}|1">Aprobar</button><button class="btn no" type="button" data-pfm="${esc(x.user_id)}|0">Rechazar</button></div></div></article>`).join('')
+ +t.data.map(d=>`<article class="post"><span class="av">${ini(d.autor)}</span><div><p class="ph"><b>${esc(d.autor||'Anónimo')}</b> <span>· ${esc(hace(d.created_at))}</span></p><p class="est">${d.estado=='pendiente'?(esVid(d.foto)?'Primer video':'Primera foto')+': esperando aprobación':'Oculta'}${cnt[d.id]?' · '+cnt[d.id]+' denuncia'+(cnt[d.id]>1?'s':''):''}</p>${d.nota?`<p class="pt">${esc(d.nota)}</p>`:''}${urls[d.foto]?media(urls[d.foto],d.foto):''}<div class="mods"><button class="btn yes" type="button" data-mod="${esc(d.id)}|mostrar">Mostrar</button><button class="btn no" type="button" data-mod="${esc(d.id)}|borrar|${esc(d.foto||'')}">Borrar</button></div><button class="lnk del" type="button" data-blq="${esc(d.user_id)}">Bloquear a esta persona</button></div></article>`).join('');
+ const ocs=(oc&&oc.data)||[];fd.insertAdjacentHTML('beforeend',ocs.map(c=>`<article class="post"><span class="av">${ini(c.autor)}</span><div><p class="ph"><b>${esc(c.autor||'Anónimo')}</b> <span>· comentario oculto por denuncias</span></p><p class="pt">${esc(c.texto)}</p><div class="mods"><button class="btn yes" type="button" data-modc="${esc(c.id)}|1">Mostrar</button><button class="btn no" type="button" data-modc="${esc(c.id)}|0">Borrar</button></div><button class="lnk del" type="button" data-blq="${esc(c.user_id)}">Bloquear a esta persona</button></div></article>`).join(''));
+ mas.textContent=(t.data.length||p.data.length||ocs.length)?'':'No hay nada para revisar.';
+}
+async function chkAdmin(){esAdmin=false;est=null;if(!user){render();return}
+ const [a,u]=await Promise.all([sb.from('admins').select('user_id').eq('user_id',user.id),sb.from('usuarios').select('reglas_at,bloqueado').eq('user_id',user.id)]);
+ esAdmin=!!(a.data&&a.data.length);const r=u.data&&u.data[0];
+ est=u.error?{reglas:true,bloq:false}:{reglas:!!(r&&r.reglas_at),bloq:!!(r&&r.bloqueado)};render()}
+const errTxt=e=>{const m=(e&&(e.message||e.code))||'';return m.includes('PALABRA_PROHIBIDA')?'Tu texto tiene palabras que no están permitidas en la comunidad.':/row-level|security|permission/i.test(m)?'No tenés permiso para publicar. Revisá que hayas aceptado las reglas o que tu cuenta no esté bloqueada.':'(Detalle: '+m+')'};
+async function subir(k){
+ const mg=document.getElementById('smsg');
+ if(!sb){mg.textContent='Guardar trabajos va a estar disponible muy pronto.';return}
+ if(!S[k]){mg.textContent='Primero sacá o subí una foto.';return}
+ const autor=(document.getElementById('autor').value||'').trim().slice(0,60);
+ if(!autor){mg.textContent='Escribí tu nombre o el de tu barbería.';return}
+ mg.textContent='Publicando…';
+ if(autor!==nombre())sb.auth.updateUser({data:{nombre:autor}});
+ const path=user.id+'/'+Date.now()+'.jpg';
+ const up=await sb.storage.from('trabajos').upload(path,aBlob(S[k]),{contentType:'image/jpeg'});
+ if(up.error){mg.textContent='No se pudo subir la foto. Revisá la conexión y probá de nuevo. (Detalle: '+(up.error.message||up.error)+')';return}
+ const ins=await sb.from('trabajos').insert({autor,tipo:S.tipo,nota:(document.getElementById('nota').value||'').slice(0,600),foto:path}).select('estado').single();
+ if(ins.error){sb.storage.from('trabajos').remove([path]);mg.textContent='No se pudo publicar. '+errTxt(ins.error);return}
+ mg.innerHTML=(ins.data&&ins.data.estado=='pendiente'?'Como es tu primera foto, queda esperando que la apruebe un administrador.':'¡Publicado!')+' <button class="lnk" type="button" id="irCom">Ver en la comunidad</button>';
+}
+if(sb){sb.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null;listo=true;render();chkAdmin()}).catch(()=>{listo=true;render()});sb.auth.onAuthStateChange((ev,ses)=>{const antes=user&&user.id;user=ses?ses.user:null;if(listo&&antes!==(user&&user.id)){render();chkAdmin()}})}
 render();
 }
 </script>
