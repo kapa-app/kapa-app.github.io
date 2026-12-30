@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kapa: guía de color y comunidad de barberos</title>
-<meta name="claude:search" content="Guía gratis para el celular que acompaña a un barbero durante una decoloración, paso a paso, con botones Siguiente y Atrás. Primero se elige mechas o global, y la guía muestra preparación, elección de agua oxigenada, calculadora de mezcla, cronómetro de espera con charla teórica, control con foto del pelo contra el amarillo pálido, segunda deco, matiz y cierre técnico.">
-<meta name="description" content="Guía gratis paso a paso para hacer mechas y globales blancos, grises o platinados.">
-<meta property="og:title" content="Kapa: guía de color y comunidad de barberos">
-<meta property="og:description" content="Guía gratis para barberos: mechas y globales blancos, grises o platinados, paso a paso desde el celular.">
+<title>Kapa: la red social de los barberos</title>
+<meta name="claude:search" content="Kapa, la red social de los barberos: muro con trabajos (fotos y videos cortos), consejos, me gusta, comentarios, perfiles y moderación. Incluye una guía de color gratis paso a paso para mechas y globales blancos, grises o platinados.">
+<meta name="description" content="La red social de los barberos: mostrá tus trabajos, conectá con otros barberos y usá gratis la guía de color paso a paso.">
+<meta property="og:title" content="Kapa: la red social de los barberos">
+<meta property="og:description" content="Mostrá tus trabajos, conectá con otros barberos y usá gratis la guía de color paso a paso para mechas y globales.">
+<meta property="og:site_name" content="Kapa">
+<meta property="og:image" content="https://kapa-app.github.io/icon-512.png">
 <meta name="theme-color" content="#0F0F12">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Kapa">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,7 +107,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:10px 16px 0}
 textarea{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px;resize:vertical}
 .tip{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}.tip p{margin:0 0 6px;white-space:pre-wrap}.tip button{background:none;border:0;color:#c9561c;font:600 13px Inter,sans-serif;cursor:pointer;padding:0}
 .ctit{font:800 28px/1.1 Archivo,sans-serif;margin:34px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
-.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:0 0 10px;color:var(--ink)}.chk input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:0 0 10px;color:var(--ink)}.chk .lnk{display:inline;padding:0;margin:0;font-size:inherit;min-height:0}.chk input{width:20px;height:20px;margin:2px 0 0;flex:none}
 .reglas li{cursor:default;font-size:15px}.reglas li::before{border-radius:4px}
 .est{margin:0 0 6px;font-size:13px;font-weight:600;color:#c9561c}.mods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.lnk.den{color:var(--soft);margin-left:0;font-size:13px}
 .fhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.fhead h1{margin:0}
@@ -120,7 +122,7 @@ img.av{object-fit:cover;padding:0}.av.big{width:96px;height:96px;font-size:40px}
 .cfile{display:inline-flex;align-items:center;cursor:pointer}.cfile input{display:none}
 .cprev{position:relative;margin-bottom:8px}.cprev video{width:100%;max-height:360px;border-radius:14px;display:block;background:#000}
 .cprev img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;display:block}.cprev button{position:absolute;top:8px;right:8px;background:#000b;color:#fff;border:0;border-radius:20px;padding:6px 12px;font:600 13px Inter,sans-serif}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 12px}.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 0 10px;scrollbar-width:none}.chips .chip{flex:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:40px;padding:0 13px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}.chip.on{background:var(--vio2);border-color:var(--vio2);color:#fff}
 #feed{border-top:1px solid var(--line)}
 .post{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -149,10 +151,15 @@ header button#glosBtn{width:40px;padding:0;font-weight:800;border-radius:50%}
 @keyframes burst{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.burst.go{animation:none}}
 .ver{width:.95em;height:.95em;vertical-align:-.1em;margin-left:4px;display:inline-block}
+.promo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--hero);color:#fff;border:0;border-radius:18px;padding:14px 16px;margin:0 0 16px;font:inherit;cursor:pointer}
+.promo .pi{width:44px;height:44px;border-radius:12px;background:var(--vio2);display:flex;align-items:center;justify-content:center;flex:none}.promo .pi svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.promo b{display:block;font:800 17px Archivo,sans-serif}.promo small{display:block;color:#B9B9C2;font-size:13px}.promo .pa{margin-left:auto;background:#fff;color:#0F0F12;font-weight:700;font-size:14px;border-radius:20px;padding:7px 14px;flex:none}
+.comp.mini{padding:10px 12px;margin-bottom:12px}.comp.mini #autor,.comp.mini .cprev,.comp.mini .cbar,.comp.mini .small,.comp.mini #reglasBox2,.comp.mini .msg:empty{display:none}.comp.mini textarea{overflow:hidden;white-space:nowrap;min-height:0;height:42px;resize:none;margin:0;border-radius:21px;padding:9px 14px}.comp.mini .av{width:42px;height:42px}
+.promo{padding:10px 14px!important;margin-bottom:12px!important}.promo .pi{width:38px!important;height:38px!important}.promo b{font-size:16px!important}
 .coms{margin:4px 0 6px;padding:10px 12px;background:var(--gris);border-radius:14px}
 .com{font-size:14px;margin:0 0 8px;overflow-wrap:anywhere}.com b{margin-right:6px}.com .lnk{font-size:12px;min-height:0;padding:0 0 0 8px}
 .cin{display:flex;gap:8px}.cin input{flex:1;font:16px Inter,sans-serif;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.cin button{background:none;border:0;color:var(--vio2);font:700 15px Inter,sans-serif;cursor:pointer}
-.stats{display:flex;gap:22px;justify-content:center;margin:6px 0}.stats b{display:block;font:800 22px Archivo,sans-serif;text-align:center}.stats span{font-size:13px;color:var(--soft)}
+.stats{display:flex;gap:16px;justify-content:center;margin:6px 0}.stats b{display:block;font:800 22px Archivo,sans-serif;text-align:center}.stats span{font-size:13px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div class="row"><b>kapa<i>.</i></b><span class="hbtns"><button id="cuentaBtn" type="button">Comunidad</button><button id="temaBtn" type="button" aria-label="Modo día o noche"></button><button id="glosBtn" type="button" aria-label="¿Qué significa?">?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
@@ -167,7 +174,7 @@ header button#glosBtn{width:40px;padding:0;font-weight:800;border-radius:50%}
 <dt>Matizador</dt><dd>Producto que neutraliza el amarillo que queda después de la deco.</dd>
 <dt>Cierre técnico</dt><dd>Tratamiento final que cierra la cutícula, protege el pelo y hace durar el color.</dd>
 </dl><button class="btn pri" id="glosOk" type="button" style="width:100%;margin-top:16px">Entendido</button></div></div>
-<nav id="tabs" class="hide"><button type="button" data-t="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button><button type="button" data-t="guia"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg>Guía</button><button type="button" data-t="publicar" class="tpub"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Publicar</button><button type="button" data-t="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button></nav>
+<nav id="tabs" class="hide"><button type="button" data-t="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button><button type="button" data-t="guia"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg>Color</button><button type="button" data-t="publicar" class="tpub"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Publicar</button><button type="button" data-t="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button></nav>
 <nav id="nav"><div class="row"><button class="btn sec" id="back" type="button">Atrás</button><button class="btn pri" id="next" type="button">Siguiente</button></div></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
@@ -193,7 +200,7 @@ const P={
  antes:()=>`<p class="kick">Antes de empezar</p><h1>Chequeá que se pueda hacer</h1><div class="card">${lista('an',['Preguntale al cliente si se tiñó de negro en los últimos 8 meses. <b>Si dice que sí, no hagas el trabajo</b>: el pelo va a quedar naranja y nunca va a llegar al blanco.','Mirá el cuero cabelludo: si hay heridas, granitos abiertos o irritación, no decolores.','Trabajá en un lugar ventilado.'])}</div><div class="warn">Si al cliente le arde fuerte o le pica durante la deco, <b>retirá el producto enseguida con mucha agua</b>.</div>`,
  prepM:()=>`<p class="kick">Preparación</p><h1>Prepará al cliente y las mechas</h1><div class="card">${lista('pm',['Capa y toalla al cliente.','Ponete los guantes.','Colocá el gorro bien ajustado.','Sacá las mechas con la aguja: parejas y con la misma separación.'])}</div>`,
  prepG:()=>`<p class="kick">Preparación</p><h1>Prepará al cliente y la cabeza</h1><div class="card">${lista('pg',['Capa y toalla al cliente.','Ponete los guantes.','Colocá aceite para evitar irritaciones.','Ensuciá el cuero cabelludo con talco.','Dividí la cabeza en secciones.'])}</div>`,
- agua:()=>`<p class="kick">Elegí el agua oxigenada</p><h1>¿Cómo es el pelo del cliente?</h1><div class="waters">${aguas.map(a=>`<button class="water" type="button" data-agua="${a[0]}" aria-pressed="${S.agua==a[0]}"><b>${a[0]} vol</b><span class="tag">${a[1]}</span><p style="margin:6px 0 0">${a[2]}</p></button>`).join('')}</div>`,
+ agua:()=>`<p class="kick">Elegí el agua oxigenada</p><h1>¿Cómo es el pelo del cliente?</h1><div class="waters">${aguas.map(a=>`<button class="water" type="button" data-agua="${a[0]}" aria-pressed="${S.agua==a[0]}"><b>${a[0]} vol</b><span class="tag">${a[1]}</span><p style="margin:6px 0 0">${a[2]}</p></button>`).join('')}</div><p class="small" style="margin-top:12px">Los tonos que aclara cada agua son orientativos: siempre dependen de la marca del agua oxigenada y del polvo con el que la combines.</p>`,
  mezcla:()=>{const r=S.tipo=='mechas'?1:1.5;return `<p class="kick">Mezcla</p><h1>Mezclá ${S.tipo=='mechas'?'mitad y mitad':'1 de polvo y 1,5 de agua'}</h1>
  <div class="card"><div class="calc"><div><label for="polvo">Polvo (g)</label><input type="number" id="polvo" inputmode="decimal" min="0" value="${S.polvo}"></div><div class="eq">→</div><div><label>Agua ${S.agua?S.agua+' vol ':''}(g)</label><div class="out" id="aguaG">${fmt(S.polvo*r)}</div></div></div>
  <p class="small" style="margin:8px 0 0">${S.tipo=='mechas'?'Mechas: misma cantidad de polvo y de agua (1 a 1).':'Global: por cada 10 g de polvo, 15 g de agua (1 a 1,5).'}</p></div>
@@ -245,12 +252,11 @@ const pasos=()=>S.tipo=='mechas'
 let ruta=[];
 
 function inicio(){
- app.innerHTML=`<div class="hero"><div><h1>¿Estás por hacer un color?</h1><p>Te guío paso a paso, de la preparación al cierre técnico.</p></div>${marca()}</div>
+ app.innerHTML=`<p class="kick">Herramienta gratis</p><div class="hero"><div><h1>Guía de color</h1><p>Mechas y globales blancos, grises o platinados, paso a paso: de la preparación al cierre técnico.</p></div>${marca()}</div>
  <h2 style="margin-bottom:12px">¿Qué vas a hacer?</h2>
  <div class="big"><button class="pick" type="button" data-tipo="mechas"><b>Mechas</b>Con gorro y aguja</button><button class="pick" type="button" data-tipo="global"><b>Global</b>Toda la cabeza: blanco, gris o platinado</button></div>
  <footer style="padding-bottom:8px">Guía orientativa. Siempre seguí las indicaciones del fabricante de tus productos.<br>¿No entendés una palabra? Tocá el "?" de arriba.</footer>
- ${sb&&user?`<section id="comunidad"><h2 class="ctit">¿Querés participar en la comunidad?</h2><p class="small" style="margin:-4px 0 12px">Mirá los trabajos de otros barberos, compartí los tuyos y dejá consejos.</p>${comHTML()}</section>`:''}`;
- if(sb&&user)initFeed();
+`;
  document.getElementById('nav').classList.add('hide');
  document.getElementById('prog').style.width='0';
 }
@@ -263,10 +269,10 @@ function reglasPant(m){
  document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
 }
 function gate(m){
- app.innerHTML=`<div class="hero"><div><h1>Kapa</h1><p>La guía de color y la comunidad de barberos. Entrá con tu cuenta para usar la guía y guardar tus trabajos.</p></div>${marca()}</div>
+ app.innerHTML=`<div class="hero"><div><h1>La red social de los barberos</h1><p>Mostrá tus trabajos, conectá con barberos de todo el país y usá gratis la guía de color paso a paso.</p></div>${marca()}</div>
  <div class="card acc"><label for="em">Email</label><input id="em" type="email" autocomplete="email">
  <label for="pw">Contraseña (mínimo 6 letras o números)</label><input id="pw" type="password" autocomplete="current-password">
- <label class="chk"><input type="checkbox" id="acepto"> Leí y acepto las <button class="lnk" type="button" id="verReglas">reglas de la comunidad</button> (solo para crear cuenta)</label>
+ <label class="chk"><input type="checkbox" id="acepto"><span>Leí y acepto las <button class="lnk" type="button" id="verReglas">reglas de la comunidad</button> (solo para crear cuenta)</span></label>
  <div id="reglasBox" class="hide">${REGLAS_HTML}</div>
  <div class="row2"><button class="btn pri" type="button" data-a="in">Entrar</button><button class="btn sec" type="button" data-a="up">Crear cuenta</button></div>
  <p class="msg" id="gmsg">${esc(m||'¿Es tu primera vez? Escribí tu email, inventá una contraseña y tocá Crear cuenta.')}</p></div>`;
@@ -274,10 +280,11 @@ function gate(m){
  document.getElementById('prog').style.width='0';
 }
 function tabs(on){const t=document.getElementById('tabs');t.classList.toggle('hide',!on||!sb||!user);document.body.classList.toggle('contabs',on&&!!sb&&!!user);
- t.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t=='inicio'&&(vista=='com'||(vista=='guia'&&!S.tipo)))||(b.dataset.t=='perfil'&&vista=='perfil'&&pid===(user&&user.id))))}
+ t.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t=='inicio'&&vista=='com')||(b.dataset.t=='guia'&&vista=='guia')||(b.dataset.t=='perfil'&&vista=='perfil'&&pid===(user&&user.id))))}
 function render(){
  const cb=document.getElementById('cuentaBtn');
  tabs(false);
+ document.getElementById('reset').classList.add('hide');document.querySelector('header .bar').classList.add('hide');
  if(sb&&!listo){app.innerHTML='<h1>Cargando…</h1>';document.getElementById('nav').classList.add('hide');return}
  if(sb&&!user){cb.classList.add('hide');gate();return}
  if(sb&&!est){cb.classList.add('hide');app.innerHTML='<h1>Cargando…</h1>';return}
@@ -340,7 +347,7 @@ app.addEventListener('click',e=>{
  const t=e.target.closest('[data-estira],[data-tipo],[data-agua],[data-go],li[data-c],#tgo,#tzero,#apagar,#otro,[data-save]');if(!t)return;
  if(t.dataset.save){subir(t.dataset.save);return}
  if(t.dataset.estira){S.estirado=true;ir('retiro');return}
- if(t.dataset.tipo){reset();S.tipo=t.dataset.tipo;S.paso=pasos()[0];render()}
+ if(t.dataset.tipo){reset();S.tipo=t.dataset.tipo;S.paso=pasos()[0];vista='guia';render();window.scrollTo(0,0)}
  else if(t.dataset.agua){S.agua=t.dataset.agua;render()}
  else if(t.dataset.go){ir(t.dataset.go)}
  else if(t.dataset.c){S.checks[t.dataset.c]=!S.checks[t.dataset.c];t.classList.toggle('on');save()}
@@ -379,7 +386,7 @@ G.addEventListener('click',e=>{if(e.target===G)G.classList.add('hide')});
 const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
 const SOLO_ADMIN_TEXTO=false; // true: solo los administradores pueden publicar textos sin foto
 let pid=null,editando=false,PF={},AV={},afoto=null,vistaPrev='guia';
-let vista='guia',filtro='todo',esAdmin=false,off=0,fin=false,cargando=false,cfoto=null,cvid=null,obs=null;
+let vista=S.tipo?'guia':'com',filtro='todo',esAdmin=false,off=0,fin=false,cargando=false,cfoto=null,cvid=null,obs=null;
 const esVid=p=>/\.(mp4|mov|webm)$/i.test(p||'');
 const VMAX=15.9,VMB=25;
 const media=(u,p,alt)=>esVid(p)?`<video class="pimg" src="${esc(u)}" controls playsinline muted preload="metadata"></video>`:`<img class="pimg" src="${esc(u)}" alt="${alt||''}" loading="lazy">`;
@@ -388,13 +395,13 @@ function achicar(f){return new Promise(ok=>{const r=new FileReader();r.onload=()
 function aBlob(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}
 const hace=d=>{const m=Math.floor((Date.now()-new Date(d))/60000);if(m<1)return 'recién';if(m<60)return 'hace '+m+' min';const h=Math.floor(m/60);if(h<24)return 'hace '+h+' h';const dd=Math.floor(h/24);if(dd<7)return 'hace '+dd+' d';return new Date(d).toLocaleDateString('es-AR')};
 const ini=t=>esc((t||'?').trim().charAt(0).toUpperCase()||'?');
-const comHTML=()=>{const yo=nombre();return `${est&&est.bloq?'<div class="warn">Tu cuenta está bloqueada por no cumplir las reglas. Podés mirar, pero no publicar.</div>':''}<div class="card comp${est&&est.bloq?' hide':''}"><button class="avb" type="button" data-perfil="${esc(user.id)}" aria-label="Mi perfil">${avatar(user.id,yo||user.email)}</button><div>
+const comHTML=()=>{const yo=nombre();return `${est&&est.bloq?'<div class="warn">Tu cuenta está bloqueada por no cumplir las reglas. Podés mirar, pero no publicar.</div>':''}<div class="card comp${cfoto||cvid?'':' mini'}${est&&est.bloq?' hide':''}" id="comp"><button class="avb" type="button" data-perfil="${esc(user.id)}" aria-label="Mi perfil">${avatar(user.id,yo||user.email)}</button><div>
  ${yo?'':'<input type="text" id="autor" maxlength="60" placeholder="Tu nombre o el de tu barbería">'}
- <textarea id="ctx" maxlength="600" rows="2" placeholder="Compartí un trabajo, un consejo o un tip…"></textarea>
+ <textarea id="ctx" maxlength="600" rows="1" placeholder="Compartí un trabajo o un tip…"></textarea>
  <div class="cprev ${cfoto?'':'hide'}" id="cprev">${cfoto?`<img src="${cfoto}" alt="Foto a publicar"><button type="button" id="cquitar">Quitar foto</button>`:''}</div>
  <div class="cbar"><label class="btn sec cfile">Foto o video<input type="file" id="cfoto" accept="image/*,video/*"></label><button class="btn pri" type="button" id="cpub">Publicar</button></div>
  <p class="small" style="margin:8px 0 0">Lo que publicás lo ve toda la comunidad. Si se le ve la cara al cliente, pedile permiso. <button class="lnk" type="button" id="verReglas2">Ver reglas</button></p><div id="reglasBox2" class="hide">${REGLAS_HTML}</div><p class="msg" id="cmsg"></p></div></div>
- <div class="chips">${[['todo','Todo'],['trab','Trabajos'],['tips','Consejos'],['mios','Míos']].concat(esAdmin?[['rev','Revisar']]:[]).map(f=>`<button type="button" class="chip ${filtro==f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
+ <div class="chips">${[['todo','Todo'],['sig','Siguiendo'],['trab','Trabajos'],['tips','Consejos'],['mios','Míos']].concat(esAdmin?[['rev','Revisar']]:[]).map(f=>`<button type="button" class="chip ${filtro==f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
  <div id="feed"></div><p class="small" id="mas" style="text-align:center;padding:16px 0">Cargando…</p>
  <p class="small" style="text-align:center"><button class="lnk" type="button" data-perfil="${esc(user.id)}">Mi perfil</button> · <button class="lnk" type="button" id="salir">Salir de la cuenta</button></p>`};
 function initFeed(){
@@ -410,7 +417,7 @@ async function perfilesDe(ids){
  const fp=(r.data||[]).map(p=>p.foto).filter(Boolean);
  if(fp.length){const u=await sb.storage.from('trabajos').createSignedUrls(fp,3600);(u.data||[]).forEach(x=>AV[x.path]=x.signedUrl)}
 }
-const VER=new Set();
+const VER=new Set(),SIG=new Set();
 const tilde=uid=>VER.has(uid)?'<svg class="ver" viewBox="0 0 24 24" role="img" aria-label="Verificado"><path fill="#0095F6" d="M12 1.5l2.6 1.9 3.2-.2 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3-2.6-1.9 1-3-1-3 2.6-1.9 1-3 3.2.2z"/><path d="M7.5 12.3l3 3 6-6.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
 const nom=(uid,fb)=>(PF[uid]&&PF[uid].nombre)||fb||'Anónimo';
 const avatar=(uid,fb,big)=>{const p=PF[uid],u=p&&p.foto&&AV[p.foto];return u?`<img class="av${big?' big':''}" src="${esc(u)}" alt="">`:`<span class="av${big?' big':''}">${ini(nom(uid,fb))}</span>`};
@@ -435,7 +442,7 @@ async function verPerfil(){
  ${p.bio?`<p>${esc(p.bio)}</p>`:''}
  ${ig?`<p><a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">@${esc(ig)} en Instagram</a></p>`:''}
  <div class="stats" id="pstats"></div>
- ${mio&&p.foto_pendiente?'<p class="est">Tu foto nueva está esperando aprobación.</p>':''}${mio?`<button class="btn sec" type="button" id="peditar">Editar perfil</button>`:''}</div>
+ ${mio&&p.foto_pendiente?'<p class="est">Tu foto nueva está esperando aprobación.</p>':''}${mio?`<button class="btn sec" type="button" id="peditar">Editar perfil</button>`:`<button class="btn ${SIG.has(pid)?'sec':'pri'}" type="button" id="pseguir" data-u="${esc(pid)}">${SIG.has(pid)?'Siguiendo':'Seguir'}</button>`}</div>
  <h2 style="margin:18px 0 0">Publicaciones</h2><div id="feed"></div><p class="small" id="mas" style="text-align:center;padding:16px 0">Cargando…</p>`;
  initFeed();
  stats(pid);
@@ -443,7 +450,8 @@ async function verPerfil(){
 async function stats(u){
  const r=await sb.from('trabajos').select('id').eq('user_id',u).eq('estado','visible').limit(1000);const ids=(r.data||[]).map(x=>x.id);let lk=0;
  if(ids.length){const l=await sb.from('likes').select('trabajo_id',{count:'exact',head:true}).in('trabajo_id',ids);lk=l.count||0}
- const el=document.getElementById('pstats');if(el)el.innerHTML=`<div><b>${ids.length}</b><span>publicaciones</span></div><div><b>${lk}</b><span>me gusta</span></div>`;
+ const [a,b]=await Promise.all([sb.from('seguidores').select('seguido',{count:'exact',head:true}).eq('seguido',u),sb.from('seguidores').select('seguidor',{count:'exact',head:true}).eq('seguidor',u)]);
+ const el=document.getElementById('pstats');if(el)el.innerHTML=`<div><b>${ids.length}</b><span>publicaciones</span></div><div><b>${a.count||0}</b><span>seguidores</span></div><div><b>${b.count||0}</b><span>seguidos</span></div><div><b>${lk}</b><span>me gusta</span></div>`;
 }
 async function guardarPerfil(){
  const mg=document.getElementById('pmsg'),v=i=>(document.getElementById(i).value||'').trim();
@@ -461,7 +469,7 @@ function abrirPerfil(id){if(vista!='perfil')vistaPrev=vista;pid=id;editando=fals
 function refreshFeed(){document.getElementById('feed').innerHTML='';const m=document.getElementById('mas');m.textContent='Cargando…';initFeed()}
 function feed(){
  document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
- app.innerHTML=`<div class="fhead"><h1>Comunidad</h1><button class="btn sec" type="button" id="volver" style="min-height:40px;padding:0 14px">Volver</button></div>`+comHTML();
+ app.innerHTML=`<button class="promo" type="button" id="irGuia"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></span><span><b>¿Estás por hacer un color?</b><small>Te guío paso a paso, gratis</small></span><span class="pa">Empezar</span></button><div class="big hide" id="elegir" style="margin:-6px 0 18px"><button class="pick" type="button" data-tipo="mechas"><b>Mechas</b>Con gorro y aguja</button><button class="pick" type="button" data-tipo="global"><b>Global</b>Toda la cabeza: blanco, gris o platinado</button></div>`+comHTML();
  initFeed();
 }
 async function cargar(){
@@ -471,6 +479,7 @@ async function cargar(){
  const mas=document.getElementById('mas');
  let q=sb.from('trabajos').select('*').order('created_at',{ascending:false}).range(off,off+9);
  q=q.or('estado.eq.visible,user_id.eq.'+user.id);
+ if(!pid&&filtro=='sig'){if(!SIG.size){fin=true;cargando=false;mas.textContent='Todavía no seguís a nadie. Entrá al perfil de un barbero y tocá Seguir.';return}q=q.in('user_id',[...SIG])}
  if(pid)q=q.eq('user_id',pid);else{if(filtro=='trab')q=q.not('foto','is',null);if(filtro=='tips')q=q.is('foto',null);if(filtro=='mios')q=q.eq('user_id',user.id)}
  const {data,error}=await q;cargando=false;
  if(!document.getElementById('feed'))return;
@@ -505,11 +514,13 @@ async function publicar(){
  if(ins.error){if(path)sb.storage.from('trabajos').remove([path]);mg.textContent='No se pudo publicar. '+errTxt(ins.error);return}
  cfoto=null;cvid=null;document.getElementById('ctx').value='';const pv=document.getElementById('cprev');pv.innerHTML='';pv.classList.add('hide');mg.textContent=ins.data&&ins.data.estado=='pendiente'?(/\.(mp4|mov|webm)$/i.test(path||'')?'Como es tu primer video, queda esperando que lo apruebe un administrador. Después vas a publicar directo.':'Como es tu primera foto, queda esperando que la apruebe un administrador. Después vas a publicar directo.'):'¡Publicado!';const ai2=document.getElementById('autor');if(ai2)ai2.remove();refreshFeed();
 }
-function irCom(){const c=document.getElementById('comunidad');if(c&&vista=='guia'&&!S.tipo){c.scrollIntoView({behavior:'smooth'});return}vista='com';render();window.scrollTo(0,0)}
-document.getElementById('cuentaBtn').addEventListener('click',()=>{if(vista=='com'){vista='guia';render()}else irCom()});
+function irCom(){vista='com';render();window.scrollTo(0,0)}
+document.getElementById('cuentaBtn').addEventListener('click',()=>irCom());
+app.addEventListener('focusin',e=>{if(e.target.id=='ctx'){const c=document.getElementById('comp');if(c)c.classList.remove('mini')}});
 app.addEventListener('click',async e=>{
  const t=e.target;
  if(t.closest('#irCom')){irCom();return}
+ if(t.closest('#irGuia')){const el=document.getElementById('elegir');if(el){const h=el.classList.toggle('hide');document.querySelector('#irGuia .pa').textContent=h?'Empezar':'Cerrar'}return}
  if(t.id=='pcancel'){editando=false;afoto=null;verPerfil();return}
  if(t.id=='pguardar'){guardarPerfil();return}
  if(!document.getElementById('feed'))return;
@@ -517,6 +528,7 @@ app.addEventListener('click',async e=>{
  const pf=t.closest('[data-perfil]');if(pf){abrirPerfil(pf.dataset.perfil);return}
  if(t.id=='pvolver'){vista=vistaPrev;pid=null;render();return}
  if(t.id=='peditar'){editando=true;verPerfil();return}
+ if(t.id=='pseguir'){const u=t.dataset.u,ya=SIG.has(u);t.disabled=true;const r=ya?await sb.from('seguidores').delete().eq('seguidor',user.id).eq('seguido',u):await sb.from('seguidores').insert({seguido:u});t.disabled=false;if(r.error&&String(r.error.code)!='23505'){t.textContent='No se pudo';return}if(ya)SIG.delete(u);else SIG.add(u);t.textContent=ya?'Seguir':'Siguiendo';t.className='btn '+(ya?'pri':'sec');stats(u);return}
  if(t.id=='salir'){vista='guia';await sb.auth.signOut();return}
  if(t.id=='cpub'){publicar();return}
  {const lb=t.closest('[data-like]');if(lb){toggleLike(lb.dataset.like);return}const cb2=t.closest('[data-com]');if(cb2){verComs(cb2.dataset.com);return}const sh=t.closest('[data-shr]');if(sh){compartir(sh.dataset.n);return}}
@@ -592,9 +604,9 @@ app.addEventListener('dblclick',e=>{const w=e.target.closest('[data-dbl]');if(w)
 app.addEventListener('touchend',e=>{const w=e.target.closest('[data-dbl]');if(!w)return;const t=Date.now();if(t-ultTap<300){e.preventDefault();corazon(w);ultTap=0}else ultTap=t});
 function corazon(w){const b=w.querySelector('.burst');b.classList.remove('go');void b.offsetWidth;b.classList.add('go');toggleLike(w.dataset.dbl,true)}
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
- if(t=='inicio'){if(S.tipo){vista='com'}else vista='guia';render();window.scrollTo(0,0);const c=document.getElementById('comunidad');if(c&&!S.tipo)c.scrollIntoView();return}
+ if(t=='inicio'){vista='com';render();window.scrollTo(0,0);return}
  if(t=='guia'){vista='guia';render();window.scrollTo(0,0);return}
- if(t=='publicar'){if(S.tipo)vista='com';else vista='guia';render();const x=document.getElementById('ctx');if(x){x.scrollIntoView({block:'center'});x.focus()}return}
+ if(t=='publicar'){vista='com';render();const x=document.getElementById('ctx');if(x){x.scrollIntoView({block:'center'});x.focus()}return}
  if(t=='perfil'){abrirPerfil(user.id)}});
 async function revisar(){
  cargando=true;fin=true;const mas=document.getElementById('mas'),fd=document.getElementById('feed');
@@ -611,6 +623,7 @@ async function revisar(){
 }
 async function chkAdmin(){esAdmin=false;est=null;if(!user){render();return}
  sb.from('admins').select('user_id').then(r=>{(r.data||[]).forEach(x=>VER.add(x.user_id))});
+ SIG.clear();sb.from('seguidores').select('seguido').eq('seguidor',user.id).limit(5000).then(r=>{(r.data||[]).forEach(x=>SIG.add(x.seguido))});
  const [a,u]=await Promise.all([sb.from('admins').select('user_id').eq('user_id',user.id),sb.from('usuarios').select('reglas_at,bloqueado').eq('user_id',user.id)]);
  esAdmin=!!(a.data&&a.data.length);const r=u.data&&u.data[0];
  est=u.error?{reglas:true,bloq:false}:{reglas:!!(r&&r.reglas_at),bloq:!!(r&&r.bloqueado)};render()}
