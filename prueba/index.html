@@ -510,13 +510,13 @@ document.getElementById('cuentaBtn').addEventListener('click',()=>{if(vista=='co
 app.addEventListener('click',async e=>{
  const t=e.target;
  if(t.closest('#irCom')){irCom();return}
+ if(t.id=='pcancel'){editando=false;afoto=null;verPerfil();return}
+ if(t.id=='pguardar'){guardarPerfil();return}
  if(!document.getElementById('feed'))return;
  if(t.id=='volver'){vista='guia';render();return}
  const pf=t.closest('[data-perfil]');if(pf){abrirPerfil(pf.dataset.perfil);return}
  if(t.id=='pvolver'){vista=vistaPrev;pid=null;render();return}
  if(t.id=='peditar'){editando=true;verPerfil();return}
- if(t.id=='pcancel'){editando=false;afoto=null;verPerfil();return}
- if(t.id=='pguardar'){guardarPerfil();return}
  if(t.id=='salir'){vista='guia';await sb.auth.signOut();return}
  if(t.id=='cpub'){publicar();return}
  {const lb=t.closest('[data-like]');if(lb){toggleLike(lb.dataset.like);return}const cb2=t.closest('[data-com]');if(cb2){verComs(cb2.dataset.com);return}const sh=t.closest('[data-shr]');if(sh){compartir(sh.dataset.n);return}}
