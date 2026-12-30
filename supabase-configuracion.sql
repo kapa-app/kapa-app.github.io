@@ -373,6 +373,23 @@ create policy "seguir" on public.seguidores for insert to authenticated with che
 drop policy if exists "dejar de seguir" on public.seguidores;
 create policy "dejar de seguir" on public.seguidores for delete to authenticated using (auth.uid() = seguidor);
 
+-- ---------- Reseñas: ideas y sugerencias que lee solo el administrador ----------
+create table if not exists public.resenas (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  autor text,
+  texto text not null check (char_length(texto) between 1 and 1000),
+  created_at timestamptz not null default now()
+);
+alter table public.resenas enable row level security;
+grant select, insert, delete on public.resenas to authenticated;
+drop policy if exists "dejar resena" on public.resenas;
+create policy "dejar resena" on public.resenas for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists "ver resenas" on public.resenas;
+create policy "ver resenas" on public.resenas for select to authenticated using (public.es_admin() or user_id = auth.uid());
+drop policy if exists "borrar resenas" on public.resenas;
+create policy "borrar resenas" on public.resenas for delete to authenticated using (public.es_admin());
+
 -- ---------- Hacerte administrador ----------
 -- Cambiá TU_EMAIL por el email con el que creaste tu cuenta en la guía (dejá las comillas).
 insert into public.admins (user_id) select id from auth.users where email = 'TU_EMAIL' on conflict do nothing;
