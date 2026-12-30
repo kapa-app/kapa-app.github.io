@@ -159,7 +159,7 @@ header button#glosBtn{width:40px;padding:0;font-weight:800;border-radius:50%}
 .coms{margin:4px 0 6px;padding:10px 12px;background:var(--gris);border-radius:14px}
 .com{font-size:14px;margin:0 0 8px;overflow-wrap:anywhere}.com b{margin-right:6px}.com .lnk{font-size:12px;min-height:0;padding:0 0 0 8px}
 .cin{display:flex;gap:8px}.cin input{flex:1;font:16px Inter,sans-serif;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.cin button{background:none;border:0;color:var(--vio2);font:700 15px Inter,sans-serif;cursor:pointer}
-.stats{display:flex;gap:22px;justify-content:center;margin:6px 0}.stats b{display:block;font:800 22px Archivo,sans-serif;text-align:center}.stats span{font-size:13px;color:var(--soft)}
+.stats{display:flex;gap:16px;justify-content:center;margin:6px 0}.stats b{display:block;font:800 22px Archivo,sans-serif;text-align:center}.stats span{font-size:13px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div class="row"><b>kapa<i>.</i><small>prueba</small></b><span class="hbtns"><button id="cuentaBtn" type="button">Comunidad</button><button id="temaBtn" type="button" aria-label="Modo día o noche"></button><button id="glosBtn" type="button" aria-label="¿Qué significa?">?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
@@ -401,7 +401,7 @@ const comHTML=()=>{const yo=nombre();return `${est&&est.bloq?'<div class="warn">
  <div class="cprev ${cfoto?'':'hide'}" id="cprev">${cfoto?`<img src="${cfoto}" alt="Foto a publicar"><button type="button" id="cquitar">Quitar foto</button>`:''}</div>
  <div class="cbar"><label class="btn sec cfile">Foto o video<input type="file" id="cfoto" accept="image/*,video/*"></label><button class="btn pri" type="button" id="cpub">Publicar</button></div>
  <p class="small" style="margin:8px 0 0">Lo que publicás lo ve toda la comunidad. Si se le ve la cara al cliente, pedile permiso. <button class="lnk" type="button" id="verReglas2">Ver reglas</button></p><div id="reglasBox2" class="hide">${REGLAS_HTML}</div><p class="msg" id="cmsg"></p></div></div>
- <div class="chips">${[['todo','Todo'],['trab','Trabajos'],['tips','Consejos'],['mios','Míos']].concat(esAdmin?[['rev','Revisar']]:[]).map(f=>`<button type="button" class="chip ${filtro==f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
+ <div class="chips">${[['todo','Todo'],['sig','Siguiendo'],['trab','Trabajos'],['tips','Consejos'],['mios','Míos']].concat(esAdmin?[['rev','Revisar']]:[]).map(f=>`<button type="button" class="chip ${filtro==f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
  <div id="feed"></div><p class="small" id="mas" style="text-align:center;padding:16px 0">Cargando…</p>
  <p class="small" style="text-align:center"><button class="lnk" type="button" data-perfil="${esc(user.id)}">Mi perfil</button> · <button class="lnk" type="button" id="salir">Salir de la cuenta</button></p>`};
 function initFeed(){
@@ -417,7 +417,7 @@ async function perfilesDe(ids){
  const fp=(r.data||[]).map(p=>p.foto).filter(Boolean);
  if(fp.length){const u=await sb.storage.from('trabajos').createSignedUrls(fp,3600);(u.data||[]).forEach(x=>AV[x.path]=x.signedUrl)}
 }
-const VER=new Set();
+const VER=new Set(),SIG=new Set();
 const tilde=uid=>VER.has(uid)?'<svg class="ver" viewBox="0 0 24 24" role="img" aria-label="Verificado"><path fill="#0095F6" d="M12 1.5l2.6 1.9 3.2-.2 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3-2.6-1.9 1-3-1-3 2.6-1.9 1-3 3.2.2z"/><path d="M7.5 12.3l3 3 6-6.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
 const nom=(uid,fb)=>(PF[uid]&&PF[uid].nombre)||fb||'Anónimo';
 const avatar=(uid,fb,big)=>{const p=PF[uid],u=p&&p.foto&&AV[p.foto];return u?`<img class="av${big?' big':''}" src="${esc(u)}" alt="">`:`<span class="av${big?' big':''}">${ini(nom(uid,fb))}</span>`};
@@ -442,7 +442,7 @@ async function verPerfil(){
  ${p.bio?`<p>${esc(p.bio)}</p>`:''}
  ${ig?`<p><a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">@${esc(ig)} en Instagram</a></p>`:''}
  <div class="stats" id="pstats"></div>
- ${mio&&p.foto_pendiente?'<p class="est">Tu foto nueva está esperando aprobación.</p>':''}${mio?`<button class="btn sec" type="button" id="peditar">Editar perfil</button>`:''}</div>
+ ${mio&&p.foto_pendiente?'<p class="est">Tu foto nueva está esperando aprobación.</p>':''}${mio?`<button class="btn sec" type="button" id="peditar">Editar perfil</button>`:`<button class="btn ${SIG.has(pid)?'sec':'pri'}" type="button" id="pseguir" data-u="${esc(pid)}">${SIG.has(pid)?'Siguiendo':'Seguir'}</button>`}</div>
  <h2 style="margin:18px 0 0">Publicaciones</h2><div id="feed"></div><p class="small" id="mas" style="text-align:center;padding:16px 0">Cargando…</p>`;
  initFeed();
  stats(pid);
@@ -450,7 +450,8 @@ async function verPerfil(){
 async function stats(u){
  const r=await sb.from('trabajos').select('id').eq('user_id',u).eq('estado','visible').limit(1000);const ids=(r.data||[]).map(x=>x.id);let lk=0;
  if(ids.length){const l=await sb.from('likes').select('trabajo_id',{count:'exact',head:true}).in('trabajo_id',ids);lk=l.count||0}
- const el=document.getElementById('pstats');if(el)el.innerHTML=`<div><b>${ids.length}</b><span>publicaciones</span></div><div><b>${lk}</b><span>me gusta</span></div>`;
+ const [a,b]=await Promise.all([sb.from('seguidores').select('seguido',{count:'exact',head:true}).eq('seguido',u),sb.from('seguidores').select('seguidor',{count:'exact',head:true}).eq('seguidor',u)]);
+ const el=document.getElementById('pstats');if(el)el.innerHTML=`<div><b>${ids.length}</b><span>publicaciones</span></div><div><b>${a.count||0}</b><span>seguidores</span></div><div><b>${b.count||0}</b><span>seguidos</span></div><div><b>${lk}</b><span>me gusta</span></div>`;
 }
 async function guardarPerfil(){
  const mg=document.getElementById('pmsg'),v=i=>(document.getElementById(i).value||'').trim();
@@ -478,6 +479,7 @@ async function cargar(){
  const mas=document.getElementById('mas');
  let q=sb.from('trabajos').select('*').order('created_at',{ascending:false}).range(off,off+9);
  q=q.or('estado.eq.visible,user_id.eq.'+user.id);
+ if(!pid&&filtro=='sig'){if(!SIG.size){fin=true;cargando=false;mas.textContent='Todavía no seguís a nadie. Entrá al perfil de un barbero y tocá Seguir.';return}q=q.in('user_id',[...SIG])}
  if(pid)q=q.eq('user_id',pid);else{if(filtro=='trab')q=q.not('foto','is',null);if(filtro=='tips')q=q.is('foto',null);if(filtro=='mios')q=q.eq('user_id',user.id)}
  const {data,error}=await q;cargando=false;
  if(!document.getElementById('feed'))return;
@@ -526,6 +528,7 @@ app.addEventListener('click',async e=>{
  const pf=t.closest('[data-perfil]');if(pf){abrirPerfil(pf.dataset.perfil);return}
  if(t.id=='pvolver'){vista=vistaPrev;pid=null;render();return}
  if(t.id=='peditar'){editando=true;verPerfil();return}
+ if(t.id=='pseguir'){const u=t.dataset.u,ya=SIG.has(u);t.disabled=true;const r=ya?await sb.from('seguidores').delete().eq('seguidor',user.id).eq('seguido',u):await sb.from('seguidores').insert({seguido:u});t.disabled=false;if(r.error&&String(r.error.code)!='23505'){t.textContent='No se pudo';return}if(ya)SIG.delete(u);else SIG.add(u);t.textContent=ya?'Seguir':'Siguiendo';t.className='btn '+(ya?'pri':'sec');stats(u);return}
  if(t.id=='salir'){vista='guia';await sb.auth.signOut();return}
  if(t.id=='cpub'){publicar();return}
  {const lb=t.closest('[data-like]');if(lb){toggleLike(lb.dataset.like);return}const cb2=t.closest('[data-com]');if(cb2){verComs(cb2.dataset.com);return}const sh=t.closest('[data-shr]');if(sh){compartir(sh.dataset.n);return}}
@@ -620,6 +623,7 @@ async function revisar(){
 }
 async function chkAdmin(){esAdmin=false;est=null;if(!user){render();return}
  sb.from('admins').select('user_id').then(r=>{(r.data||[]).forEach(x=>VER.add(x.user_id))});
+ SIG.clear();sb.from('seguidores').select('seguido').eq('seguidor',user.id).limit(5000).then(r=>{(r.data||[]).forEach(x=>SIG.add(x.seguido))});
  const [a,u]=await Promise.all([sb.from('admins').select('user_id').eq('user_id',user.id),sb.from('usuarios').select('reglas_at,bloqueado').eq('user_id',user.id)]);
  esAdmin=!!(a.data&&a.data.length);const r=u.data&&u.data[0];
  est=u.error?{reglas:true,bloq:false}:{reglas:!!(r&&r.reglas_at),bloq:!!(r&&r.bloqueado)};render()}

@@ -356,6 +356,23 @@ create policy "ver comentarios" on public.comentarios for select to authenticate
   using ((not oculto or user_id = auth.uid() or public.es_admin())
          and exists (select 1 from public.trabajos t where t.id = trabajo_id and (t.estado = 'visible' or t.user_id = auth.uid() or public.es_admin())));
 
+-- ---------- Seguir a otros barberos ----------
+create table if not exists public.seguidores (
+  seguidor uuid not null default auth.uid() references auth.users on delete cascade,
+  seguido uuid not null references auth.users on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (seguidor, seguido),
+  check (seguidor <> seguido)
+);
+alter table public.seguidores enable row level security;
+grant select, insert, delete on public.seguidores to authenticated;
+drop policy if exists "ver seguidores" on public.seguidores;
+create policy "ver seguidores" on public.seguidores for select to authenticated using (true);
+drop policy if exists "seguir" on public.seguidores;
+create policy "seguir" on public.seguidores for insert to authenticated with check (auth.uid() = seguidor);
+drop policy if exists "dejar de seguir" on public.seguidores;
+create policy "dejar de seguir" on public.seguidores for delete to authenticated using (auth.uid() = seguidor);
+
 -- ---------- Hacerte administrador ----------
 -- Cambiá TU_EMAIL por el email con el que creaste tu cuenta en la guía (dejá las comillas).
 insert into public.admins (user_id) select id from auth.users where email = 'TU_EMAIL' on conflict do nothing;
