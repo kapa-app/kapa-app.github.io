@@ -160,6 +160,8 @@ header button#glosBtn{width:40px;padding:0;font-weight:800;border-radius:50%}
 .resbtn{display:block;width:100%;margin:12px 0 0;text-align:left;background:var(--gris);color:var(--ink);border:0;border-radius:16px;padding:12px 16px;font:inherit;cursor:pointer}.resbtn b{display:block;font:800 16px Archivo,sans-serif}.resbtn span{font-size:14px;color:var(--soft)}
 #visor{position:fixed;inset:0;background:#000e;z-index:99;display:none;align-items:center;justify-content:center;padding:16px}#visor.on{display:flex}#visor img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}#visor button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff2;color:#fff;font-size:20px}
 .pwrap img.pimg{cursor:zoom-in}
+#bq{width:100%;font:16px Inter,sans-serif;padding:12px 16px;border-radius:24px;border:2px solid var(--line);background:var(--gris);color:var(--ink);-webkit-appearance:none;appearance:none}#bq:focus{outline:none;border-color:var(--vio2)}
+.bper{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;font:inherit;color:var(--ink);cursor:pointer}.bper b{display:block}.bper small{color:var(--soft);font-size:13px}
 .coms{margin:4px 0 6px;padding:10px 12px;background:var(--gris);border-radius:14px}
 .com{font-size:14px;margin:0 0 8px;overflow-wrap:anywhere}.com b{margin-right:6px}.com .lnk{font-size:12px;min-height:0;padding:0 0 0 8px}
 .cin{display:flex;gap:8px}.cin input{flex:1;font:16px Inter,sans-serif;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.cin button{background:none;border:0;color:var(--vio2);font:700 15px Inter,sans-serif;cursor:pointer}
@@ -178,7 +180,7 @@ header button#glosBtn{width:40px;padding:0;font-weight:800;border-radius:50%}
 <dt>Matizador</dt><dd>Producto que neutraliza el amarillo que queda después de la deco.</dd>
 <dt>Cierre técnico</dt><dd>Tratamiento final que cierra la cutícula, protege el pelo y hace durar el color.</dd>
 </dl><button class="btn pri" id="glosOk" type="button" style="width:100%;margin-top:16px">Entendido</button></div></div>
-<nav id="tabs" class="hide"><button type="button" data-t="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button><button type="button" data-t="guia"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg>Color</button><button type="button" data-t="publicar" class="tpub"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Publicar</button><button type="button" data-t="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button></nav>
+<nav id="tabs" class="hide"><button type="button" data-t="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button><button type="button" data-t="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</button><button type="button" data-t="guia"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg>Color</button><button type="button" data-t="publicar" class="tpub"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Publicar</button><button type="button" data-t="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button></nav>
 <nav id="nav"><div class="row"><button class="btn sec" id="back" type="button">Atrás</button><button class="btn pri" id="next" type="button">Siguiente</button></div></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
@@ -287,7 +289,7 @@ function gate(m){
  document.getElementById('prog').style.width='0';
 }
 function tabs(on){const t=document.getElementById('tabs');t.classList.toggle('hide',!on||!sb||!user);document.body.classList.toggle('contabs',on&&!!sb&&!!user);
- t.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t=='inicio'&&vista=='com')||(b.dataset.t=='guia'&&vista=='guia')||(b.dataset.t=='perfil'&&vista=='perfil'&&pid===(user&&user.id))))}
+ t.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t=='inicio'&&vista=='com')||(b.dataset.t=='guia'&&vista=='guia')||(b.dataset.t=='buscar'&&vista=='buscar')||(b.dataset.t=='perfil'&&vista=='perfil'&&pid===(user&&user.id))))}
 function render(){
  const cb=document.getElementById('cuentaBtn');
  tabs(false);
@@ -303,6 +305,7 @@ function render(){
  if(vista=='com'){feed();return}
  if(vista=='perfil'){verPerfil();return}
  if(vista=='resenas'){resenas();return}
+ if(vista=='buscar'){buscar();return}
  if(!S.tipo){inicio();return}
  document.getElementById('nav').classList.remove('hide');
  const p=cur(),L=pasos();
@@ -493,6 +496,27 @@ async function enviarResena(){
  if(r.error){mg.textContent='No se pudo enviar. (Detalle: '+(r.error.message||r.error)+')';return}
  document.getElementById('rtx').value='';mg.textContent='¡Gracias! Tu mensaje llegó.';
 }
+let busq='',bmodo='perfiles',btimer=null;
+const limpiarB=t=>(t||'').replace(/[,()*%\\:."']/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
+function buscar(){
+ document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
+ app.innerHTML=`<h1 style="margin-bottom:12px">Buscar</h1>
+ <input id="bq" type="search" autocomplete="off" placeholder="${bmodo=='perfiles'?'Nombre, barbería o ciudad':'Ej: low fade, platinado, barba'}" value="${esc(busq)}" style="margin-bottom:10px">
+ <div class="chips"><button type="button" class="chip ${bmodo=='perfiles'?'on':''}" data-bm="perfiles">Perfiles</button><button type="button" class="chip ${bmodo=='trabajos'?'on':''}" data-bm="trabajos">Trabajos</button></div>
+ <div id="bres"></div>${bmodo=='trabajos'?'<div id="feed"></div><p class="small" id="mas" style="text-align:center;padding:16px 0"></p>':''}`;
+ const i=document.getElementById('bq');i.addEventListener('input',()=>{busq=i.value;clearTimeout(btimer);btimer=setTimeout(correrB,350)});
+ correrB();
+}
+async function correrB(){
+ const b=limpiarB(busq),res=document.getElementById('bres');if(!res)return;
+ if(bmodo=='trabajos'){res.innerHTML=b?'':'<p class="small">Escribí lo que buscás, por ejemplo "low fade".</p>';document.getElementById('feed').innerHTML='';const m=document.getElementById('mas');m.textContent=b?'Buscando…':'';initFeed();return}
+ if(!b){res.innerHTML='<p class="small">Escribí el nombre de un barbero, una barbería o una ciudad.</p>';return}
+ res.innerHTML='<p class="small">Buscando…</p>';
+ const r=await sb.from('perfiles').select('*').or(`nombre.ilike.%${b}%,barberia.ilike.%${b}%,ciudad.ilike.%${b}%,instagram.ilike.%${b}%`).limit(30);
+ if(limpiarB(busq)!==b||!document.getElementById('bres'))return;
+ const L=r.data||[];L.forEach(p=>{delete PF[p.user_id]});await perfilesDe(L.map(p=>p.user_id));
+ res.innerHTML=r.error?'<p class="small">No se pudo buscar. '+esc(r.error.message)+'</p>':L.length?L.map(p=>`<button class="bper" type="button" data-perfil="${esc(p.user_id)}">${avatar(p.user_id,p.nombre)}<span><b>${esc(p.nombre||'Sin nombre')}${tilde(p.user_id)}</b><small>${esc([p.barberia,p.ciudad].filter(Boolean).join(' · '))}</small></span></button>`).join(''):'<p class="small">No encontramos perfiles con "'+esc(b)+'".</p>';
+}
 function abrirPerfil(id){if(vista!='perfil')vistaPrev=vista;pid=id;editando=false;afoto=null;vista='perfil';render();window.scrollTo(0,0)}
 function refreshFeed(){document.getElementById('feed').innerHTML='';const m=document.getElementById('mas');m.textContent='Cargando…';initFeed()}
 function feed(){
@@ -506,9 +530,10 @@ async function cargar(){
  cargando=true;
  const mas=document.getElementById('mas');
  let q=sb.from('trabajos').select('*').order('created_at',{ascending:false}).range(off,off+9);
- q=q.or('estado.eq.visible,user_id.eq.'+user.id);
+ if(vista=='buscar'){const b=limpiarB(busq);if(!b){fin=true;cargando=false;mas.textContent='';return}q=q.eq('estado','visible').or(`nota.ilike.%${b}%,autor.ilike.%${b}%`)}
+ else q=q.or('estado.eq.visible,user_id.eq.'+user.id);
  if(!pid&&filtro=='sig'){if(!SIG.size){fin=true;cargando=false;mas.textContent='Todavía no seguís a nadie. Entrá al perfil de un barbero y tocá Seguir.';return}q=q.in('user_id',[...SIG])}
- if(pid)q=q.eq('user_id',pid);else{if(filtro=='trab')q=q.not('foto','is',null);if(filtro=='tips')q=q.is('foto',null);if(filtro=='mios')q=q.eq('user_id',user.id)}
+ if(vista=='buscar'){}else if(pid)q=q.eq('user_id',pid);else{if(filtro=='trab')q=q.not('foto','is',null);if(filtro=='tips')q=q.is('foto',null);if(filtro=='mios')q=q.eq('user_id',user.id)}
  const {data,error}=await q;cargando=false;
  if(!document.getElementById('feed'))return;
  if(error){mas.textContent='No se pudo cargar. (Detalle: '+error.message+')';return}
@@ -524,7 +549,7 @@ async function cargar(){
  ${d.estado=='visible'?`<div class="acts"><button type="button" class="like ${MY[d.id]?'on':''}" data-like="${esc(d.id)}" aria-label="Me gusta"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.4 3.3 5 6.8 5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.5 0 5.6 3.4 4.3 6.7C19.5 16.4 12 21 12 21z"/></svg><span>${LK[d.id]||''}</span></button><button type="button" data-com="${esc(d.id)}" aria-label="Comentarios"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>${CM[d.id]||''}</span></button><button type="button" data-shr="${esc(d.id)}" data-n="${esc(nom(d.user_id,d.autor))}" aria-label="Compartir"><svg viewBox="0 0 24 24"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"/></svg></button></div><div class="coms hide" id="c-${esc(d.id)}"></div>`:''}
  ${(d.user_id===user.id||esAdmin)?`<button class="lnk del" type="button" data-del="${esc(d.id)}" data-p="${esc(d.foto||'')}">Borrar</button>`:''}${d.user_id!==user.id?` <button class="lnk den" type="button" data-den="${esc(d.id)}">Denunciar</button>`:''}</div></article>`).join(''));
  off+=data.length;
- if(data.length<10){fin=true;mas.textContent=off?'No hay más publicaciones.':(pid?'Todavía no publicó nada.':filtro=='mios'?'Todavía no publicaste nada.':'Todavía no hay publicaciones. ¡Sé el primero!')}
+ if(data.length<10){fin=true;mas.textContent=off?'No hay más publicaciones.':vista=='buscar'?'No encontramos trabajos con eso. Probá con otra palabra.':(pid?'Todavía no publicó nada.':filtro=='mios'?'Todavía no publicaste nada.':'Todavía no hay publicaciones. ¡Sé el primero!')}
  else{mas.innerHTML='<button class="lnk" type="button" id="vermas">Ver más</button>'}
 }
 async function publicar(){
@@ -550,6 +575,7 @@ app.addEventListener('click',async e=>{
  const t=e.target;
  if(t.closest('#irCom')){irCom();return}
  if(t.closest('#irGuia')){const el=document.getElementById('elegir');if(el){const h=el.classList.toggle('hide');document.querySelector('#irGuia .pa').textContent=h?'Empezar':'Cerrar'}return}
+ if(t.dataset.bm){bmodo=t.dataset.bm;buscar();return}
  if(t.closest('[data-resenas]')){if(vista!='resenas')vistaPrev=vista;vista='resenas';render();window.scrollTo(0,0);return}
  if(t.id=='rvolver'){vista=vistaPrev=='resenas'?'com':vistaPrev;render();return}
  if(t.id=='renviar'){enviarResena();return}
@@ -641,6 +667,7 @@ app.addEventListener('touchend',e=>{const w=e.target.closest('[data-dbl]');if(!w
 function corazon(w){clearTimeout(vt);const b=w.querySelector('.burst');b.classList.remove('go');void b.offsetWidth;b.classList.add('go');toggleLike(w.dataset.dbl,true)}
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
  if(t=='inicio'){vista='com';render();window.scrollTo(0,0);return}
+ if(t=='buscar'){vista='buscar';render();window.scrollTo(0,0);const i=document.getElementById('bq');if(i)i.focus();return}
  if(t=='guia'){vista='guia';render();window.scrollTo(0,0);return}
  if(t=='publicar'){vista='com';render();const x=document.getElementById('ctx');if(x){x.scrollIntoView({block:'center'});x.focus()}return}
  if(t=='perfil'){abrirPerfil(user.id)}});
