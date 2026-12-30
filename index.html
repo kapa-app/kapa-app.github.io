@@ -164,7 +164,7 @@ header button#glosBtn{width:40px;padding:0;font-weight:800;border-radius:50%}
 .stats{display:flex;gap:16px;justify-content:center;margin:6px 0}.stats b{display:block;font:800 22px Archivo,sans-serif;text-align:center}.stats span{font-size:13px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="row"><b>kapa<i>.</i></b><span class="hbtns"><button id="cuentaBtn" type="button">Comunidad</button><button id="temaBtn" type="button" aria-label="Modo día o noche"></button><button id="glosBtn" type="button" aria-label="¿Qué significa?">?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
+<header><div class="row"><b id="logoBtn" role="link" tabindex="0" style="cursor:pointer" aria-label="Ir al inicio">kapa<i>.</i></b><span class="hbtns"><button id="cuentaBtn" type="button">Comunidad</button><button id="temaBtn" type="button" aria-label="Modo día o noche"></button><button id="glosBtn" type="button" aria-label="¿Qué significa?">?</button><button id="reset" type="button">Reiniciar</button></span></div><div class="bar"><i id="prog" style="width:0"></i></div></header>
 <main id="app"><h1>Cargando…</h1></main>
 <div id="glos" class="hide"><div class="sheet"><h2>¿Qué significa cada palabra?</h2><dl>
 <dt>Deco</dt><dd>Decoloración. Mezcla de polvo decolorante y agua oxigenada que le saca el color al pelo.</dd>
@@ -386,7 +386,7 @@ document.getElementById('glosOk').addEventListener('click',()=>G.classList.add('
 G.addEventListener('click',e=>{if(e.target===G)G.classList.add('hide')});
 
 // ---- Cuentas y Mis trabajos (Supabase) ----
-const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
+const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const SOLO_ADMIN_TEXTO=false; // true: solo los administradores pueden publicar textos sin foto
 let pid=null,editando=false,PF={},AV={},afoto=null,vistaPrev='guia';
 let vista=S.tipo?'guia':'com',filtro='todo',esAdmin=false,off=0,fin=false,cargando=false,cfoto=null,cvid=null,obs=null;
@@ -539,6 +539,7 @@ async function publicar(){
 }
 function irCom(){vista='com';render();window.scrollTo(0,0)}
 document.getElementById('cuentaBtn').addEventListener('click',()=>irCom());
+{const lg=document.getElementById('logoBtn');const ir=()=>{if(!sb||!user)return;vista='com';pid=null;editando=false;render();window.scrollTo({top:0,behavior:'smooth'})};lg.addEventListener('click',ir);lg.addEventListener('keydown',e=>{if(e.key=='Enter')ir()})}
 app.addEventListener('focusin',e=>{if(e.target.id=='ctx'){const c=document.getElementById('comp');if(c)c.classList.remove('mini')}});
 app.addEventListener('click',async e=>{
  const t=e.target;
