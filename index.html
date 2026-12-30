@@ -156,6 +156,7 @@ header button#glosBtn{width:40px;padding:0;font-weight:800;border-radius:50%}
 .promo b{display:block;font:800 17px Archivo,sans-serif}.promo small{display:block;color:#B9B9C2;font-size:13px}.promo .pa{margin-left:auto;background:#fff;color:#0F0F12;font-weight:700;font-size:14px;border-radius:20px;padding:7px 14px;flex:none}
 .comp.mini{padding:10px 12px;margin-bottom:12px}.comp.mini #autor,.comp.mini .cprev,.comp.mini .cbar,.comp.mini .small,.comp.mini #reglasBox2,.comp.mini .msg:empty{display:none}.comp.mini textarea{overflow:hidden;white-space:nowrap;min-height:0;height:42px;resize:none;margin:0;border-radius:21px;padding:9px 14px}.comp.mini .av{width:42px;height:42px}
 .promo{padding:10px 14px!important;margin-bottom:12px!important}.promo .pi{width:38px!important;height:38px!important}.promo b{font-size:16px!important}
+.resbtn{display:block;width:100%;margin:12px 0 0;text-align:left;background:var(--gris);color:var(--ink);border:0;border-radius:16px;padding:12px 16px;font:inherit;cursor:pointer}.resbtn b{display:block;font:800 16px Archivo,sans-serif}.resbtn span{font-size:14px;color:var(--soft)}
 .coms{margin:4px 0 6px;padding:10px 12px;background:var(--gris);border-radius:14px}
 .com{font-size:14px;margin:0 0 8px;overflow-wrap:anywhere}.com b{margin-right:6px}.com .lnk{font-size:12px;min-height:0;padding:0 0 0 8px}
 .cin{display:flex;gap:8px}.cin input{flex:1;font:16px Inter,sans-serif;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.cin button{background:none;border:0;color:var(--vio2);font:700 15px Inter,sans-serif;cursor:pointer}
@@ -295,6 +296,7 @@ function render(){
  if(vista!='perfil')pid=null;
  if(vista=='com'){feed();return}
  if(vista=='perfil'){verPerfil();return}
+ if(vista=='resenas'){resenas();return}
  if(!S.tipo){inicio();return}
  document.getElementById('nav').classList.remove('hide');
  const p=cur(),L=pasos();
@@ -403,7 +405,7 @@ const comHTML=()=>{const yo=nombre();return `${est&&est.bloq?'<div class="warn">
  <p class="small" style="margin:8px 0 0">Lo que publicás lo ve toda la comunidad. Si se le ve la cara al cliente, pedile permiso. <button class="lnk" type="button" id="verReglas2">Ver reglas</button></p><div id="reglasBox2" class="hide">${REGLAS_HTML}</div><p class="msg" id="cmsg"></p></div></div>
  <div class="chips">${[['todo','Todo'],['sig','Siguiendo'],['trab','Trabajos'],['tips','Consejos'],['mios','Míos']].concat(esAdmin?[['rev','Revisar']]:[]).map(f=>`<button type="button" class="chip ${filtro==f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
  <div id="feed"></div><p class="small" id="mas" style="text-align:center;padding:16px 0">Cargando…</p>
- <p class="small" style="text-align:center"><button class="lnk" type="button" data-perfil="${esc(user.id)}">Mi perfil</button> · <button class="lnk" type="button" id="salir">Salir de la cuenta</button></p>`};
+ <p class="small" style="text-align:center"><button class="lnk" type="button" data-perfil="${esc(user.id)}">Mi perfil</button> · <button class="lnk" type="button" data-resenas="1">Reseñas</button> · <button class="lnk" type="button" id="salir">Salir de la cuenta</button></p>`};
 function initFeed(){
  off=0;fin=false;cargando=false;cargar();
  if(obs)obs.disconnect();
@@ -442,7 +444,7 @@ async function verPerfil(){
  ${p.bio?`<p>${esc(p.bio)}</p>`:''}
  ${ig?`<p><a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">@${esc(ig)} en Instagram</a></p>`:''}
  <div class="stats" id="pstats"></div>
- ${mio&&p.foto_pendiente?'<p class="est">Tu foto nueva está esperando aprobación.</p>':''}${mio?`<button class="btn sec" type="button" id="peditar">Editar perfil</button>`:`<button class="btn ${SIG.has(pid)?'sec':'pri'}" type="button" id="pseguir" data-u="${esc(pid)}">${SIG.has(pid)?'Siguiendo':'Seguir'}</button>`}</div>
+ ${mio&&p.foto_pendiente?'<p class="est">Tu foto nueva está esperando aprobación.</p>':''}${mio?`<button class="btn sec" type="button" id="peditar">Editar perfil</button><button class="resbtn" type="button" data-resenas="1"><b>Reseñas</b><span>Ayudame a hacer de este un lugar mejor</span></button>`:`<button class="btn ${SIG.has(pid)?'sec':'pri'}" type="button" id="pseguir" data-u="${esc(pid)}">${SIG.has(pid)?'Siguiendo':'Seguir'}</button>`}</div>
  <h2 style="margin:18px 0 0">Publicaciones</h2><div id="feed"></div><p class="small" id="mas" style="text-align:center;padding:16px 0">Cargando…</p>`;
  initFeed();
  stats(pid);
@@ -464,6 +466,26 @@ async function guardarPerfil(){
  if(r.error){mg.textContent='No se pudo guardar. '+errTxt(r.error);return}
  if(n!==nombre())sb.auth.updateUser({data:{nombre:n}});
  afoto=null;editando=false;delete PF[user.id];verPerfil();
+}
+async function resenas(){
+ document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
+ app.innerHTML=`<div class="fhead"><p class="kick" style="margin:0">Reseñas</p><button class="btn sec" type="button" id="rvolver" style="min-height:40px;padding:0 14px">Volver</button></div>
+ <h1>Ayudame a hacer de este un lugar mejor</h1>
+ <p>Kapa la hace un barbero, por y para los barberos. Hoy no se lucra con esta app: la idea es compartir. Contame qué te gustaría que mejoremos o agreguemos, y la vamos armando entre todos.</p>
+ <div class="card acc"><label for="rtx">Tu idea o sugerencia</label><textarea id="rtx" maxlength="1000" rows="5" placeholder="Me gustaría que la app tenga…"></textarea>
+ <button class="btn pri" type="button" id="renviar" style="width:100%">Enviar</button><p class="msg" id="rmsg"></p>
+ <p class="small" style="margin:8px 0 0">Tu mensaje lo lee solo el creador de Kapa. No se publica en el muro.</p></div>
+ ${esAdmin?'<h2>Mensajes recibidos</h2><div id="rlist"><p class="small">Cargando…</p></div>':''}`;
+ if(esAdmin){const r=await sb.from('resenas').select('*').order('created_at',{ascending:false}).limit(200);const el=document.getElementById('rlist');if(!el)return;
+  const L=r.data||[];el.innerHTML=r.error?'<p class="small">No se pudieron cargar. '+esc(r.error.message)+'</p>':L.length?L.map(x=>`<article class="post"><button class="avb" type="button" data-perfil="${esc(x.user_id)}">${avatar(x.user_id,x.autor)}</button><div><p class="ph"><b>${esc(x.autor||'Anónimo')}</b> <span>· ${esc(hace(x.created_at))}</span></p><p class="pt">${esc(x.texto)}</p><button class="lnk del" type="button" data-delr="${esc(x.id)}">Borrar</button></div></article>`).join(''):'<p class="small">Todavía no hay mensajes.</p>'}
+}
+async function enviarResena(){
+ const mg=document.getElementById('rmsg'),tx=(document.getElementById('rtx').value||'').trim().slice(0,1000);
+ if(tx.length<3){mg.textContent='Escribí tu idea.';return}
+ mg.textContent='Enviando…';
+ const r=await sb.from('resenas').insert({autor:nombre()||null,texto:tx});
+ if(r.error){mg.textContent='No se pudo enviar. (Detalle: '+(r.error.message||r.error)+')';return}
+ document.getElementById('rtx').value='';mg.textContent='¡Gracias! Tu mensaje llegó.';
 }
 function abrirPerfil(id){if(vista!='perfil')vistaPrev=vista;pid=id;editando=false;afoto=null;vista='perfil';render();window.scrollTo(0,0)}
 function refreshFeed(){document.getElementById('feed').innerHTML='';const m=document.getElementById('mas');m.textContent='Cargando…';initFeed()}
@@ -521,6 +543,10 @@ app.addEventListener('click',async e=>{
  const t=e.target;
  if(t.closest('#irCom')){irCom();return}
  if(t.closest('#irGuia')){const el=document.getElementById('elegir');if(el){const h=el.classList.toggle('hide');document.querySelector('#irGuia .pa').textContent=h?'Empezar':'Cerrar'}return}
+ if(t.closest('[data-resenas]')){if(vista!='resenas')vistaPrev=vista;vista='resenas';render();window.scrollTo(0,0);return}
+ if(t.id=='rvolver'){vista=vistaPrev=='resenas'?'com':vistaPrev;render();return}
+ if(t.id=='renviar'){enviarResena();return}
+ if(t.dataset.delr){await sb.from('resenas').delete().eq('id',t.dataset.delr);t.closest('.post').remove();return}
  if(t.id=='pcancel'){editando=false;afoto=null;verPerfil();return}
  if(t.id=='pguardar'){guardarPerfil();return}
  if(!document.getElementById('feed'))return;
