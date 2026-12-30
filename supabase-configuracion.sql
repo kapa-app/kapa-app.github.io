@@ -210,6 +210,9 @@ grant execute on function public.aceptar_reglas(), public.moderar_trabajo(uuid,t
 -- ---------- Permisos (quién ve y quién hace qué) ----------
 drop policy if exists "ver si soy admin" on public.admins;
 create policy "ver si soy admin" on public.admins for select to authenticated using (user_id = auth.uid());
+-- Todos pueden ver quiénes son administradores, para mostrar el verificado al lado del nombre
+drop policy if exists "ver administradores" on public.admins;
+create policy "ver administradores" on public.admins for select to authenticated using (true);
 
 drop policy if exists "ver mi estado" on public.usuarios;
 create policy "ver mi estado" on public.usuarios for select to authenticated using (user_id = auth.uid() or public.es_admin());
