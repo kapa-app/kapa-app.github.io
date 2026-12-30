@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kapa: guía de color y comunidad de barberos</title>
-<meta name="claude:search" content="Guía gratis para el celular que acompaña a un barbero durante una decoloración, paso a paso, con botones Siguiente y Atrás. Primero se elige mechas o global, y la guía muestra preparación, elección de agua oxigenada, calculadora de mezcla, cronómetro de espera con charla teórica, control con foto del pelo contra el amarillo pálido, segunda deco, matiz y cierre técnico.">
-<meta name="description" content="Guía gratis paso a paso para hacer mechas y globales blancos, grises o platinados.">
-<meta property="og:title" content="Kapa: guía de color y comunidad de barberos">
-<meta property="og:description" content="Guía gratis para barberos: mechas y globales blancos, grises o platinados, paso a paso desde el celular.">
+<title>Kapa: la red social de los barberos</title>
+<meta name="claude:search" content="Kapa, la red social de los barberos: muro con trabajos (fotos y videos cortos), consejos, me gusta, comentarios, perfiles y moderación. Incluye una guía de color gratis paso a paso para mechas y globales blancos, grises o platinados.">
+<meta name="description" content="La red social de los barberos: mostrá tus trabajos, conectá con otros barberos y usá gratis la guía de color paso a paso.">
+<meta property="og:title" content="Kapa: la red social de los barberos">
+<meta property="og:description" content="Mostrá tus trabajos, conectá con otros barberos y usá gratis la guía de color paso a paso para mechas y globales.">
+<meta property="og:site_name" content="Kapa">
+<meta property="og:image" content="https://kapa-app.github.io/icon-512.png">
 <meta name="theme-color" content="#0F0F12">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Kapa">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,7 +107,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:10px 16px 0}
 textarea{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px;resize:vertical}
 .tip{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}.tip p{margin:0 0 6px;white-space:pre-wrap}.tip button{background:none;border:0;color:#c9561c;font:600 13px Inter,sans-serif;cursor:pointer;padding:0}
 .ctit{font:800 28px/1.1 Archivo,sans-serif;margin:34px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
-.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:0 0 10px;color:var(--ink)}.chk input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:0 0 10px;color:var(--ink)}.chk .lnk{display:inline;padding:0;margin:0;font-size:inherit;min-height:0}.chk input{width:20px;height:20px;margin:2px 0 0;flex:none}
 .reglas li{cursor:default;font-size:15px}.reglas li::before{border-radius:4px}
 .est{margin:0 0 6px;font-size:13px;font-weight:600;color:#c9561c}.mods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.lnk.den{color:var(--soft);margin-left:0;font-size:13px}
 .fhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.fhead h1{margin:0}
@@ -149,6 +151,9 @@ header button#glosBtn{width:40px;padding:0;font-weight:800;border-radius:50%}
 @keyframes burst{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.burst.go{animation:none}}
 .ver{width:.95em;height:.95em;vertical-align:-.1em;margin-left:4px;display:inline-block}
+.promo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--hero);color:#fff;border:0;border-radius:18px;padding:14px 16px;margin:0 0 16px;font:inherit;cursor:pointer}
+.promo .pi{width:44px;height:44px;border-radius:12px;background:var(--vio2);display:flex;align-items:center;justify-content:center;flex:none}.promo .pi svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.promo b{display:block;font:800 17px Archivo,sans-serif}.promo small{display:block;color:#B9B9C2;font-size:13px}.promo .pa{margin-left:auto;background:#fff;color:#0F0F12;font-weight:700;font-size:14px;border-radius:20px;padding:7px 14px;flex:none}
 .coms{margin:4px 0 6px;padding:10px 12px;background:var(--gris);border-radius:14px}
 .com{font-size:14px;margin:0 0 8px;overflow-wrap:anywhere}.com b{margin-right:6px}.com .lnk{font-size:12px;min-height:0;padding:0 0 0 8px}
 .cin{display:flex;gap:8px}.cin input{flex:1;font:16px Inter,sans-serif;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.cin button{background:none;border:0;color:var(--vio2);font:700 15px Inter,sans-serif;cursor:pointer}
@@ -167,7 +172,7 @@ header button#glosBtn{width:40px;padding:0;font-weight:800;border-radius:50%}
 <dt>Matizador</dt><dd>Producto que neutraliza el amarillo que queda después de la deco.</dd>
 <dt>Cierre técnico</dt><dd>Tratamiento final que cierra la cutícula, protege el pelo y hace durar el color.</dd>
 </dl><button class="btn pri" id="glosOk" type="button" style="width:100%;margin-top:16px">Entendido</button></div></div>
-<nav id="tabs" class="hide"><button type="button" data-t="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button><button type="button" data-t="guia"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg>Guía</button><button type="button" data-t="publicar" class="tpub"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Publicar</button><button type="button" data-t="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button></nav>
+<nav id="tabs" class="hide"><button type="button" data-t="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button><button type="button" data-t="guia"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg>Color</button><button type="button" data-t="publicar" class="tpub"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Publicar</button><button type="button" data-t="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button></nav>
 <nav id="nav"><div class="row"><button class="btn sec" id="back" type="button">Atrás</button><button class="btn pri" id="next" type="button">Siguiente</button></div></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
@@ -245,12 +250,11 @@ const pasos=()=>S.tipo=='mechas'
 let ruta=[];
 
 function inicio(){
- app.innerHTML=`<div class="hero"><div><h1>¿Estás por hacer un color?</h1><p>Te guío paso a paso, de la preparación al cierre técnico.</p></div>${marca()}</div>
+ app.innerHTML=`<p class="kick">Herramienta gratis</p><div class="hero"><div><h1>Guía de color</h1><p>Mechas y globales blancos, grises o platinados, paso a paso: de la preparación al cierre técnico.</p></div>${marca()}</div>
  <h2 style="margin-bottom:12px">¿Qué vas a hacer?</h2>
  <div class="big"><button class="pick" type="button" data-tipo="mechas"><b>Mechas</b>Con gorro y aguja</button><button class="pick" type="button" data-tipo="global"><b>Global</b>Toda la cabeza: blanco, gris o platinado</button></div>
  <footer style="padding-bottom:8px">Guía orientativa. Siempre seguí las indicaciones del fabricante de tus productos.<br>¿No entendés una palabra? Tocá el "?" de arriba.</footer>
- ${sb&&user?`<section id="comunidad"><h2 class="ctit">¿Querés participar en la comunidad?</h2><p class="small" style="margin:-4px 0 12px">Mirá los trabajos de otros barberos, compartí los tuyos y dejá consejos.</p>${comHTML()}</section>`:''}`;
- if(sb&&user)initFeed();
+`;
  document.getElementById('nav').classList.add('hide');
  document.getElementById('prog').style.width='0';
 }
@@ -263,10 +267,10 @@ function reglasPant(m){
  document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
 }
 function gate(m){
- app.innerHTML=`<div class="hero"><div><h1>Kapa</h1><p>La guía de color y la comunidad de barberos. Entrá con tu cuenta para usar la guía y guardar tus trabajos.</p></div>${marca()}</div>
+ app.innerHTML=`<div class="hero"><div><h1>La red social de los barberos</h1><p>Mostrá tus trabajos, conectá con barberos de todo el país y usá gratis la guía de color paso a paso.</p></div>${marca()}</div>
  <div class="card acc"><label for="em">Email</label><input id="em" type="email" autocomplete="email">
  <label for="pw">Contraseña (mínimo 6 letras o números)</label><input id="pw" type="password" autocomplete="current-password">
- <label class="chk"><input type="checkbox" id="acepto"> Leí y acepto las <button class="lnk" type="button" id="verReglas">reglas de la comunidad</button> (solo para crear cuenta)</label>
+ <label class="chk"><input type="checkbox" id="acepto"><span>Leí y acepto las <button class="lnk" type="button" id="verReglas">reglas de la comunidad</button> (solo para crear cuenta)</span></label>
  <div id="reglasBox" class="hide">${REGLAS_HTML}</div>
  <div class="row2"><button class="btn pri" type="button" data-a="in">Entrar</button><button class="btn sec" type="button" data-a="up">Crear cuenta</button></div>
  <p class="msg" id="gmsg">${esc(m||'¿Es tu primera vez? Escribí tu email, inventá una contraseña y tocá Crear cuenta.')}</p></div>`;
@@ -274,10 +278,11 @@ function gate(m){
  document.getElementById('prog').style.width='0';
 }
 function tabs(on){const t=document.getElementById('tabs');t.classList.toggle('hide',!on||!sb||!user);document.body.classList.toggle('contabs',on&&!!sb&&!!user);
- t.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t=='inicio'&&(vista=='com'||(vista=='guia'&&!S.tipo)))||(b.dataset.t=='perfil'&&vista=='perfil'&&pid===(user&&user.id))))}
+ t.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t=='inicio'&&vista=='com')||(b.dataset.t=='guia'&&vista=='guia')||(b.dataset.t=='perfil'&&vista=='perfil'&&pid===(user&&user.id))))}
 function render(){
  const cb=document.getElementById('cuentaBtn');
  tabs(false);
+ document.getElementById('reset').classList.add('hide');document.querySelector('header .bar').classList.add('hide');
  if(sb&&!listo){app.innerHTML='<h1>Cargando…</h1>';document.getElementById('nav').classList.add('hide');return}
  if(sb&&!user){cb.classList.add('hide');gate();return}
  if(sb&&!est){cb.classList.add('hide');app.innerHTML='<h1>Cargando…</h1>';return}
@@ -379,7 +384,7 @@ G.addEventListener('click',e=>{if(e.target===G)G.classList.add('hide')});
 const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
 const SOLO_ADMIN_TEXTO=false; // true: solo los administradores pueden publicar textos sin foto
 let pid=null,editando=false,PF={},AV={},afoto=null,vistaPrev='guia';
-let vista='guia',filtro='todo',esAdmin=false,off=0,fin=false,cargando=false,cfoto=null,cvid=null,obs=null;
+let vista=S.tipo?'guia':'com',filtro='todo',esAdmin=false,off=0,fin=false,cargando=false,cfoto=null,cvid=null,obs=null;
 const esVid=p=>/\.(mp4|mov|webm)$/i.test(p||'');
 const VMAX=15.9,VMB=25;
 const media=(u,p,alt)=>esVid(p)?`<video class="pimg" src="${esc(u)}" controls playsinline muted preload="metadata"></video>`:`<img class="pimg" src="${esc(u)}" alt="${alt||''}" loading="lazy">`;
@@ -461,7 +466,7 @@ function abrirPerfil(id){if(vista!='perfil')vistaPrev=vista;pid=id;editando=fals
 function refreshFeed(){document.getElementById('feed').innerHTML='';const m=document.getElementById('mas');m.textContent='Cargando…';initFeed()}
 function feed(){
  document.getElementById('nav').classList.add('hide');document.getElementById('prog').style.width='0';
- app.innerHTML=`<div class="fhead"><h1>Comunidad</h1><button class="btn sec" type="button" id="volver" style="min-height:40px;padding:0 14px">Volver</button></div>`+comHTML();
+ app.innerHTML=`<button class="promo" type="button" id="irGuia"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></span><span><b>Guía de color gratis</b><small>Mechas y globales paso a paso, con cronómetro</small></span><span class="pa">Abrir</span></button>`+comHTML();
  initFeed();
 }
 async function cargar(){
@@ -505,11 +510,12 @@ async function publicar(){
  if(ins.error){if(path)sb.storage.from('trabajos').remove([path]);mg.textContent='No se pudo publicar. '+errTxt(ins.error);return}
  cfoto=null;cvid=null;document.getElementById('ctx').value='';const pv=document.getElementById('cprev');pv.innerHTML='';pv.classList.add('hide');mg.textContent=ins.data&&ins.data.estado=='pendiente'?(/\.(mp4|mov|webm)$/i.test(path||'')?'Como es tu primer video, queda esperando que lo apruebe un administrador. Después vas a publicar directo.':'Como es tu primera foto, queda esperando que la apruebe un administrador. Después vas a publicar directo.'):'¡Publicado!';const ai2=document.getElementById('autor');if(ai2)ai2.remove();refreshFeed();
 }
-function irCom(){const c=document.getElementById('comunidad');if(c&&vista=='guia'&&!S.tipo){c.scrollIntoView({behavior:'smooth'});return}vista='com';render();window.scrollTo(0,0)}
-document.getElementById('cuentaBtn').addEventListener('click',()=>{if(vista=='com'){vista='guia';render()}else irCom()});
+function irCom(){vista='com';render();window.scrollTo(0,0)}
+document.getElementById('cuentaBtn').addEventListener('click',()=>irCom());
 app.addEventListener('click',async e=>{
  const t=e.target;
  if(t.closest('#irCom')){irCom();return}
+ if(t.closest('#irGuia')){vista='guia';render();window.scrollTo(0,0);return}
  if(t.id=='pcancel'){editando=false;afoto=null;verPerfil();return}
  if(t.id=='pguardar'){guardarPerfil();return}
  if(!document.getElementById('feed'))return;
@@ -592,9 +598,9 @@ app.addEventListener('dblclick',e=>{const w=e.target.closest('[data-dbl]');if(w)
 app.addEventListener('touchend',e=>{const w=e.target.closest('[data-dbl]');if(!w)return;const t=Date.now();if(t-ultTap<300){e.preventDefault();corazon(w);ultTap=0}else ultTap=t});
 function corazon(w){const b=w.querySelector('.burst');b.classList.remove('go');void b.offsetWidth;b.classList.add('go');toggleLike(w.dataset.dbl,true)}
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
- if(t=='inicio'){if(S.tipo){vista='com'}else vista='guia';render();window.scrollTo(0,0);const c=document.getElementById('comunidad');if(c&&!S.tipo)c.scrollIntoView();return}
+ if(t=='inicio'){vista='com';render();window.scrollTo(0,0);return}
  if(t=='guia'){vista='guia';render();window.scrollTo(0,0);return}
- if(t=='publicar'){if(S.tipo)vista='com';else vista='guia';render();const x=document.getElementById('ctx');if(x){x.scrollIntoView({block:'center'});x.focus()}return}
+ if(t=='publicar'){vista='com';render();const x=document.getElementById('ctx');if(x){x.scrollIntoView({block:'center'});x.focus()}return}
  if(t=='perfil'){abrirPerfil(user.id)}});
 async function revisar(){
  cargando=true;fin=true;const mas=document.getElementById('mas'),fd=document.getElementById('feed');
