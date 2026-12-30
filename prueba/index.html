@@ -122,7 +122,7 @@ img.av{object-fit:cover;padding:0}.av.big{width:96px;height:96px;font-size:40px}
 .cfile{display:inline-flex;align-items:center;cursor:pointer}.cfile input{display:none}
 .cprev{position:relative;margin-bottom:8px}.cprev video{width:100%;max-height:360px;border-radius:14px;display:block;background:#000}
 .cprev img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;display:block}.cprev button{position:absolute;top:8px;right:8px;background:#000b;color:#fff;border:0;border-radius:20px;padding:6px 12px;font:600 13px Inter,sans-serif}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 12px}.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 0 10px;scrollbar-width:none}.chips .chip{flex:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:40px;padding:0 13px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}.chip.on{background:var(--vio2);border-color:var(--vio2);color:#fff}
 #feed{border-top:1px solid var(--line)}
 .post{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -154,6 +154,8 @@ header button#glosBtn{width:40px;padding:0;font-weight:800;border-radius:50%}
 .promo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--hero);color:#fff;border:0;border-radius:18px;padding:14px 16px;margin:0 0 16px;font:inherit;cursor:pointer}
 .promo .pi{width:44px;height:44px;border-radius:12px;background:var(--vio2);display:flex;align-items:center;justify-content:center;flex:none}.promo .pi svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
 .promo b{display:block;font:800 17px Archivo,sans-serif}.promo small{display:block;color:#B9B9C2;font-size:13px}.promo .pa{margin-left:auto;background:#fff;color:#0F0F12;font-weight:700;font-size:14px;border-radius:20px;padding:7px 14px;flex:none}
+.comp.mini{padding:10px 12px;margin-bottom:12px}.comp.mini #autor,.comp.mini .cprev,.comp.mini .cbar,.comp.mini .small,.comp.mini #reglasBox2,.comp.mini .msg:empty{display:none}.comp.mini textarea{overflow:hidden;white-space:nowrap;min-height:0;height:42px;resize:none;margin:0;border-radius:21px;padding:9px 14px}.comp.mini .av{width:42px;height:42px}
+.promo{padding:10px 14px!important;margin-bottom:12px!important}.promo .pi{width:38px!important;height:38px!important}.promo b{font-size:16px!important}
 .coms{margin:4px 0 6px;padding:10px 12px;background:var(--gris);border-radius:14px}
 .com{font-size:14px;margin:0 0 8px;overflow-wrap:anywhere}.com b{margin-right:6px}.com .lnk{font-size:12px;min-height:0;padding:0 0 0 8px}
 .cin{display:flex;gap:8px}.cin input{flex:1;font:16px Inter,sans-serif;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.cin button{background:none;border:0;color:var(--vio2);font:700 15px Inter,sans-serif;cursor:pointer}
@@ -393,9 +395,9 @@ function achicar(f){return new Promise(ok=>{const r=new FileReader();r.onload=()
 function aBlob(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}
 const hace=d=>{const m=Math.floor((Date.now()-new Date(d))/60000);if(m<1)return 'recién';if(m<60)return 'hace '+m+' min';const h=Math.floor(m/60);if(h<24)return 'hace '+h+' h';const dd=Math.floor(h/24);if(dd<7)return 'hace '+dd+' d';return new Date(d).toLocaleDateString('es-AR')};
 const ini=t=>esc((t||'?').trim().charAt(0).toUpperCase()||'?');
-const comHTML=()=>{const yo=nombre();return `${est&&est.bloq?'<div class="warn">Tu cuenta está bloqueada por no cumplir las reglas. Podés mirar, pero no publicar.</div>':''}<div class="card comp${est&&est.bloq?' hide':''}"><button class="avb" type="button" data-perfil="${esc(user.id)}" aria-label="Mi perfil">${avatar(user.id,yo||user.email)}</button><div>
+const comHTML=()=>{const yo=nombre();return `${est&&est.bloq?'<div class="warn">Tu cuenta está bloqueada por no cumplir las reglas. Podés mirar, pero no publicar.</div>':''}<div class="card comp${cfoto||cvid?'':' mini'}${est&&est.bloq?' hide':''}" id="comp"><button class="avb" type="button" data-perfil="${esc(user.id)}" aria-label="Mi perfil">${avatar(user.id,yo||user.email)}</button><div>
  ${yo?'':'<input type="text" id="autor" maxlength="60" placeholder="Tu nombre o el de tu barbería">'}
- <textarea id="ctx" maxlength="600" rows="2" placeholder="Compartí un trabajo, un consejo o un tip…"></textarea>
+ <textarea id="ctx" maxlength="600" rows="1" placeholder="Compartí un trabajo o un tip…"></textarea>
  <div class="cprev ${cfoto?'':'hide'}" id="cprev">${cfoto?`<img src="${cfoto}" alt="Foto a publicar"><button type="button" id="cquitar">Quitar foto</button>`:''}</div>
  <div class="cbar"><label class="btn sec cfile">Foto o video<input type="file" id="cfoto" accept="image/*,video/*"></label><button class="btn pri" type="button" id="cpub">Publicar</button></div>
  <p class="small" style="margin:8px 0 0">Lo que publicás lo ve toda la comunidad. Si se le ve la cara al cliente, pedile permiso. <button class="lnk" type="button" id="verReglas2">Ver reglas</button></p><div id="reglasBox2" class="hide">${REGLAS_HTML}</div><p class="msg" id="cmsg"></p></div></div>
@@ -512,6 +514,7 @@ async function publicar(){
 }
 function irCom(){vista='com';render();window.scrollTo(0,0)}
 document.getElementById('cuentaBtn').addEventListener('click',()=>irCom());
+app.addEventListener('focusin',e=>{if(e.target.id=='ctx'){const c=document.getElementById('comp');if(c)c.classList.remove('mini')}});
 app.addEventListener('click',async e=>{
  const t=e.target;
  if(t.closest('#irCom')){irCom();return}
